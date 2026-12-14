@@ -32,6 +32,7 @@
 <ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page current"><a href="19-whats-new.html" aria-current="page"><span class="nav-num">19</span> What's new</a><div class="nav-sections"><ul>
 <li><a href="#upgrading-from-12-to-13"
 id="toc-upgrading-from-12-to-13">Upgrading from 1.2 to 1.3</a></li>
+<li><a href="#130-beta6" id="toc-130-beta6">1.3.0-beta.6</a></li>
 <li><a href="#130-beta5" id="toc-130-beta5">1.3.0-beta.5</a></li>
 <li><a href="#130-beta4" id="toc-130-beta4">1.3.0-beta.4</a></li>
 <li><a href="#130-beta3" id="toc-130-beta3">1.3.0-beta.3</a></li>
@@ -41,7 +42,7 @@ id="toc-upgrading-from-12-to-13">Upgrading from 1.2 to 1.3</a></li>
 <li><a href="#120" id="toc-120">1.2.0</a></li>
 </ul></div></li></ol></li></ol>
   </nav>
-  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.6</p>
 </aside>
 
 <div class="page">
@@ -76,6 +77,30 @@ ones.</li>
 <li>Breath data that Breeze averaged before export is not averaged
 again. When such a test is recalculated, its Rest uses the new
 rule.</li>
+</ul>
+<h2 id="130-beta6">1.3.0-beta.6</h2>
+<p>December 14, 2026</p>
+<ul>
+<li>The user guide is rewritten: a contents sidebar, search on every
+page, and diagrams and tables for averaging, Bulk Import, test status
+and the REDCap export. It is also online at <a
+href="https://hansenje.github.io/systole-releases/">hansenje.github.io/systole-releases</a>.</li>
+<li>Fernie predictions for tests recorded as <strong>Recumbent
+Cycle</strong>, <strong>Other</strong> or an unrecognized exercise
+device now use the cycle equation, like every other equation. They had
+used Fernie's treadmill equation, which put predicted peak VO₂ about 18%
+too high. Systole recalculates the stored predictions of these tests by
+itself.</li>
+<li>Tests whose report used Fernie in that case are offered for review:
+see <a
+href="14-data-repairs.html#fernie-predictions-for-recumbent-cycle-and-other-tests">Data
+repairs</a>.</li>
+<li>A test flagged by a data repair shows a banner while it is open,
+with <strong>Mark Reviewed</strong>. A reviewed test is not flagged
+again.</li>
+<li>The Software Updates note in Settings describes how updates install,
+and two messages about choosing a report reference point to the Report
+column of the Reference tab.</li>
 </ul>
 <h2 id="130-beta5">1.3.0-beta.5</h2>
 <p>December 14, 2026</p>

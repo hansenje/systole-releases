@@ -45,7 +45,7 @@ Settings</a></li>
 repairs so far</a></li>
 </ul></div></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
   </nav>
-  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.6</p>
 </aside>
 
 <div class="page">
@@ -207,21 +207,33 @@ look at each test before anything changes.</p>
 <li>On the <strong>Records</strong> tab, open the <strong>Tests</strong>
 list and click the <strong>Data repair review</strong> filter chip. Only
 flagged tests are listed.</li>
-<li>Open a test. A message lists the values the repair proposes to
-change (for example "Flagged for data repair review: Peak HR 0 → blank;
-VE/VCO2 Slope 0 → blank").</li>
-<li>Correct the values by hand on the Exercise or BxB tab, or leave them
-and repair the test from <strong>Settings → Data Repairs</strong>.</li>
+<li>Open a test. A banner above the test lists what the repair found
+(for example "Flagged for data repair review: Peak HR 0 → blank; VE/VCO2
+Slope 0 → blank").</li>
+<li>Correct the values by hand on the Exercise or BxB tab, or repair the
+test from <strong>Settings → Data Repairs</strong>.</li>
+<li>If you have checked the test and want to keep it as it is, click
+<strong>Mark Reviewed</strong> in the banner.</li>
 </ol>
 <p>Flagging doesn't change the test's values, status, last-modified date
-or REDCap export status.</p>
+or REDCap export status. Neither does <strong>Mark
+Reviewed</strong>.</p>
 <p>The flag clears when:</p>
 <ul>
-<li>the test is repaired, or</li>
+<li>you click <strong>Mark Reviewed</strong>. That repair then leaves
+the test alone: it is not flagged or offered for repair again.</li>
+<li>the test is repaired.</li>
 <li>a later check (<strong>Check Records</strong> in Settings) finds the
 test no longer needs the repair, because its values were corrected by
 hand.</li>
 </ul>
+<h3 id="repairs-you-can-only-review">Repairs you can only review</h3>
+<p>Some problems can't be corrected by Systole, because what needs
+checking is something a person wrote. For these repairs the dialog is
+called <strong>Records to review</strong>. It has no <strong>Repair
+Selected</strong> button, all three statuses are ticked, and
+<strong>Flag for Review</strong> is the action. Review each flagged test
+as above and click <strong>Mark Reviewed</strong> when you are done.</p>
 <h2 id="checking-again-from-settings">Checking again from Settings</h2>
 <p><strong>Settings → Data Repairs</strong> lists each repair and what
 was decided for it:</p>
@@ -315,6 +327,46 @@ href="05-breath-data.html">Breath-by-breath data</a>).</td>
 stored value is exactly what Systole's earlier calculation produced from
 that test's breath data. A value typed by hand or taken from the file is
 kept.</p>
+<h3 id="fernie-predictions-for-recumbent-cycle-and-other-tests">Fernie
+predictions for Recumbent Cycle and Other tests</h3>
+<p>This is a review-only repair. For a test recorded as
+<strong>Recumbent Cycle</strong>, <strong>Other</strong>, or with an
+exercise device Systole didn't recognize in the .sum file, the Fernie
+equation used its treadmill version. Its predicted peak VO₂ was too high
+(about 18% for a typical child), so peak VO₂ % predicted against Fernie
+read too low. The other seven equations were not affected.</p>
+<p>Systole recalculates the stored predictions of these tests by itself
+the first time it opens your records, including verified tests. This
+changes no measured value, status or REDCap export.</p>
+<p>What Systole can't correct is a report written while the old numbers
+were on screen. The repair lists the tests whose report reference is
+Fernie, either chosen for the test or as your site's default for its age
+and modality. For each test it shows:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Shown</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fernie predicted peak VO₂ (mL/min) <em>old</em> → <em>new</em></td>
+<td>The prediction before and after the correction</td>
+</tr>
+<tr>
+<td>Peak VO₂ % predicted (Fernie) <em>old</em> → <em>new</em></td>
+<td>The test's peak VO₂ as a percent of each prediction (when the test
+has a peak VO₂)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Flag the tests, open each one, check the impression and narrative
+against the new values on the Report tab, amend the test if the
+interpretation needs to change, and click <strong>Mark
+Reviewed</strong>.</p>
 <h3 id="what-counts-as-significantly-affected">What counts as
 significantly affected</h3>
 <p>A test is listed as significantly affected when the repair changes
