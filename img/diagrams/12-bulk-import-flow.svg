@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img" aria-labelledby="t">
+  <title id="t">What Bulk Import does with each file: if the test is not already in Systole it becomes a new test; if it is, Merge Mode merges it value by value, otherwise the Duplicates setting decides; a verified test goes to Review instead of being overwritten.</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6876"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1d2733">
+    <!-- A: already in Systole? -->
+    <rect x="200" y="16" width="290" height="62" rx="8" fill="#0E4B6E" stroke="#0E4B6E" stroke-width="2"/>
+    <text x="345" y="42" text-anchor="middle" fill="#ffffff" font-weight="600">Is the test already in Systole?</text>
+    <text x="345" y="63" text-anchor="middle" fill="#ffffff" font-size="13">file's test ID, or MRN + date of service</text>
+    <!-- B: new test -->
+    <rect x="560" y="22" width="180" height="50" rx="8" fill="#eef4f8" stroke="#4F8C1F" stroke-width="2"/>
+    <text x="650" y="43" text-anchor="middle" font-weight="600">New test</text>
+    <text x="650" y="61" text-anchor="middle" font-size="13" fill="#5b6876">with the chosen status</text>
+    <path d="M490,47 L556,47" stroke="#5b6876" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+    <text x="523" y="40" text-anchor="middle" font-size="13" fill="#5b6876">No</text>
+    <!-- C: merge mode? -->
+    <rect x="255" y="118" width="180" height="44" rx="8" fill="#0E4B6E" stroke="#0E4B6E" stroke-width="2"/>
+    <text x="345" y="145" text-anchor="middle" fill="#ffffff" font-weight="600">Merge Mode on?</text>
+    <path d="M345,78 L345,114" stroke="#5b6876" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+    <text x="356" y="101" font-size="13" fill="#5b6876">Yes</text>
+    <!-- D: merge -->
+    <rect x="20" y="200" width="330" height="62" rx="8" fill="#eef4f8" stroke="#1D96D5" stroke-width="2"/>
+    <text x="185" y="225" text-anchor="middle" font-weight="600">Merge value by value</text>
+    <text x="185" y="246" text-anchor="middle" font-size="13" fill="#5b6876">if both have breath data, Duplicates decides first</text>
+    <path d="M255,140 L185,140 L185,196" stroke="#5b6876" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+    <text x="220" y="132" text-anchor="middle" font-size="13" fill="#5b6876">Yes</text>
+    <!-- E: duplicates -->
+    <rect x="410" y="200" width="330" height="62" rx="8" fill="#eef4f8" stroke="#7E2C8D" stroke-width="2"/>
+    <text x="575" y="225" text-anchor="middle" font-weight="600">Duplicates setting decides</text>
+    <text x="575" y="246" text-anchor="middle" font-size="13" fill="#5b6876">Review · Skip · Overwrite</text>
+    <path d="M435,140 L575,140 L575,196" stroke="#5b6876" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+    <text x="505" y="132" text-anchor="middle" font-size="13" fill="#5b6876">No</text>
+    <!-- F: verified -->
+    <rect x="130" y="296" width="500" height="50" rx="8" fill="#f6f8fa" stroke="#A72D1E" stroke-width="2"/>
+    <text x="380" y="317" text-anchor="middle" font-weight="600">A verified test goes to Review instead</text>
+    <text x="380" y="336" text-anchor="middle" font-size="13" fill="#5b6876">never overwritten, and its breath data never replaced</text>
+    <path d="M185,262 L185,279 L300,279 L300,292" stroke="#A72D1E" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#a)"/>
+    <path d="M575,262 L575,279 L460,279 L460,292" stroke="#A72D1E" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  </g>
+</svg>

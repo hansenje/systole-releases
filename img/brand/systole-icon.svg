@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Systole">
+<title>Systole</title>
+<defs><linearGradient id="pulse" x1="40" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#4F8C1F"/><stop offset="0.2" stop-color="#1D96D5"/><stop offset="0.4" stop-color="#7E2C8D"/><stop offset="0.6" stop-color="#A72D1E"/><stop offset="0.8" stop-color="#EF7D1A"/><stop offset="1" stop-color="#F2B800"/>
+</linearGradient></defs>
+<rect width="200" height="200" rx="44" fill="#0E4B6E"/>
+<path d="M100,168 C100,168 30,120 30,78 C30,52 50,38 72,38 C86,38 96,47 100,56 C104,47 114,38 128,38 C150,38 170,52 170,78 C170,120 100,168 100,168 Z" fill="#ffffff"/><path d="M40,104 L72,104 L80,112 L90,68 L100,132 L110,96 L118,104 L160,104" fill="none" stroke="url(#pulse)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Exporting and REDCap · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page current"><a href="13-exporting.html" aria-current="page"><span class="nav-num">13</span> Exporting and REDCap</a><div class="nav-sections"><ul>
+<li><a href="#exporting-a-pedal-file"
+id="toc-exporting-a-pedal-file">Exporting a .pedal file</a></li>
+<li><a href="#redcap-export-one-time-setup"
+id="toc-redcap-export-one-time-setup">REDCap export: one-time
+setup</a></li>
+<li><a href="#exporting-a-batch-to-redcap"
+id="toc-exporting-a-batch-to-redcap">Exporting a batch to
+REDCap</a></li>
+<li><a href="#needs-re-export" id="toc-needs-re-export">Needs
+Re-Export</a></li>
+<li><a href="#correcting-a-test-exported-under-the-wrong-patient"
+id="toc-correcting-a-test-exported-under-the-wrong-patient">Correcting a
+test exported under the wrong patient</a></li>
+<li><a href="#troubleshooting"
+id="toc-troubleshooting">Troubleshooting</a></li>
+</ul></div></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 13 · Managing records</p>
+
+    <h1 class="page-title">Exporting and REDCap</h1>
+<p>Systole exports a single test as a <code>.pedal</code> file, and
+sends batches of tests to the PEDAL registry in REDCap as a CSV
+file.</p>
+<p>Everything here happens on the <strong>Data Management</strong>
+tab.</p>
+<p><img src="img/08-data-management.png"
+alt="Data Management tab with the Bulk Import, .pedal File Download, REDCap CSV Export, Site Configuration and Protocol Mappings sections" /></p>
+<h2 id="exporting-a-pedal-file">Exporting a .pedal file</h2>
+<p>A <code>.pedal</code> file is a self-contained copy of one exercise
+test. Use it to share a test with another Systole site, or to keep a
+copy you can import again later.</p>
+<ol type="1">
+<li>Open the test.</li>
+<li>On <strong>Data Management</strong>, under <strong>.pedal File
+Download</strong>, click <strong>Download .pedal</strong>.</li>
+</ol>
+<p>If the test is linked to a patient, Systole also saves it to
+Records.</p>
+<p>The file holds:</p>
+<ul>
+<li>the patient's demographics</li>
+<li>every observed CPET value and the values calculated from them</li>
+<li>breath-by-breath and PFT data, when the test has them (Systole then
+writes format 5.0; a test with summary values only is written as format
+4.0)</li>
+<li>the exercise prescription, if there is one</li>
+<li>the report text and the chosen normative reference</li>
+<li>where the test came from, its dates, and its status. An amended test
+is written as <em>Preliminary</em>. For a verified test, the name of the
+person who verified it is included when one was recorded</li>
+</ul>
+<p>Tests of a control subject are not exported (see <a
+href="10-patients.html">Patients</a>).</p>
+<h2 id="redcap-export-one-time-setup">REDCap export: one-time setup</h2>
+<p>Two things must be in place before your first REDCap export. If
+either is missing, Systole blocks the export and tells you why. Both are
+described in <a href="15-site-setup.html">Setting up your site</a>.</p>
+<ol type="1">
+<li><strong>PEDAL Site ID.</strong> Under <strong>Site
+Configuration</strong>, type the numeric Site ID the PEDAL data
+coordinating center assigned you and click <strong>Save Site
+ID</strong>. It becomes the first part of every REDCap record ID.
+Without it, the export window shows only "PEDAL Site ID is not
+configured" and a <strong>Go to Settings</strong> button.</li>
+<li><strong>Protocol mappings.</strong> REDCap stores each exercise
+protocol as a number, but Breeze and other CPET software record a name.
+Under <strong>Protocol Mappings</strong>, click <strong>Scan
+Database</strong> to list every protocol name in your tests, then give
+each one its modality and its REDCap protocol code from the PEDAL data
+dictionary. Use <strong>+ Add Mapping</strong> for a protocol you expect
+but haven't imported yet. A test whose protocol has no code can't be
+exported; unmapped protocols are shown in red.</li>
+</ol>
+<p>Click <strong>Scan Database</strong> again after a large import to
+catch protocol names you haven't seen before.</p>
+<h2 id="exporting-a-batch-to-redcap">Exporting a batch to REDCap</h2>
+<p><img src="img/diagrams/13-redcap-cycle.svg" class="diagram"
+alt="The export cycle. Select tests and download the CSV; the tests are marked pending. Import the CSV into REDCap. Back in Systole, confirm the batch, or reject it to return the tests to unexported. A later change to a confirmed test marks it Needs Re-Export, and it is offered in the next batch." /></p>
+<p>Each export is one turn of a cycle: export the tests that are new
+since last time, import that file into REDCap, then confirm the batch in
+Systole.</p>
+<h3 id="1-choose-the-tests">1. Choose the tests</h3>
+<ol type="1">
+<li>On <strong>Data Management</strong>, under <strong>REDCap CSV
+Export</strong>, click <strong>Export REDCap CSV</strong>. The
+<strong>Export to REDCap</strong> window opens.</li>
+<li>Use a quick-select button to build the selection, then tick or
+untick individual patients and tests in the list.</li>
+</ol>
+<p><img src="img/10-redcap-export.png"
+alt="Export to REDCap window with the five quick-select buttons, the two Include checkboxes, the list of patients and tests, and a selection summary warning about an unmapped protocol" /></p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Selects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unexported</strong></td>
+<td>Every test not yet confirmed as exported. The usual choice, for data
+added since your last upload</td>
+</tr>
+<tr>
+<td><strong>All</strong></td>
+<td>Every test. Use it for a first upload or a full resend</td>
+</tr>
+<tr>
+<td><strong>None</strong></td>
+<td>Clears the selection</td>
+</tr>
+<tr>
+<td><strong>Current Test</strong></td>
+<td>Only the test that is open, including one not saved yet</td>
+</tr>
+<tr>
+<td><strong>Needs Re-Export</strong></td>
+<td>Tests already in REDCap whose values have changed since they were
+sent (see <a href="#needs-re-export">Needs Re-Export</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Verified tests always export. Two checkboxes add the others:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Test status</th>
+<th>Exported by default</th>
+<th>To include it, tick</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verified</td>
+<td>Yes</td>
+<td>(always included)</td>
+</tr>
+<tr>
+<td>Preliminary or Amended</td>
+<td>No</td>
+<td><strong>Include unverified tests</strong></td>
+</tr>
+<tr>
+<td>Historical</td>
+<td>No</td>
+<td><strong>Include historical tests</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The two checkboxes work separately and keep their setting between
+exports. A test brought in by a checkbox shows a yellow
+<strong>Unverified</strong> or a purple <strong>Historical</strong> tag
+in the list.</p>
+<h3 id="2-download-the-csv">2. Download the CSV</h3>
+<p>Click <strong>Download CSV</strong>. Systole writes one row per
+exercise test: the PEDAL registry is a single form, so each row carries
+the patient's demographics alongside that test's CPET values. Every test
+in the file is marked <strong>pending</strong> until you confirm the
+batch.</p>
+<p>The identifiers are filled in for you:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>REDCap field</th>
+<th>Made from</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>record_id</code></td>
+<td>Site ID, the patient's PEDAL number, and the visit number (each of a
+patient's tests gets the next number)</td>
+<td><code>396-4567-1</code></td>
+</tr>
+<tr>
+<td><code>patient_id</code></td>
+<td>Site ID and PEDAL number</td>
+<td><code>396-4567</code></td>
+</tr>
+<tr>
+<td><code>site_code</code></td>
+<td>Site ID</td>
+<td><code>396</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="3-import-the-csv-into-redcap">3. Import the CSV into REDCap</h3>
+<p>Upload the file with REDCap's Data Import Tool. REDCap flags values
+outside its expected ranges but still imports them. The flags are a
+prompt to check the data. Systole also shows an amber warning for
+out-of-range values during data entry, so most typing errors are caught
+before they reach REDCap.</p>
+<h3 id="4-confirm-or-reject-the-batch-in-systole">4. Confirm or reject
+the batch in Systole</h3>
+<p>Come back to Systole and open the export window again. A banner at
+the top shows the batch "awaiting REDCap confirmation". The <strong>Data
+Management</strong> tab shows the same count under <strong>REDCap CSV
+Export</strong>.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Click</th>
+<th>When</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confirm</strong></td>
+<td>The REDCap import worked</td>
+<td>The tests count as exported, so the next <strong>Unexported</strong>
+selection skips them. They show a green mark in the Records list of
+tests</td>
+</tr>
+<tr>
+<td><strong>Reject</strong></td>
+<td>The REDCap import failed</td>
+<td>The tests go back to unexported, so you can try again</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>Confirm or reject every batch. If you start a new export while a
+batch is still pending, Systole asks you to settle the previous one
+first. An unconfirmed batch is the usual reason
+<strong>Unexported</strong> offers tests you already uploaded.</p>
+</div>
+<h2 id="needs-re-export">Needs Re-Export</h2>
+<p>Systole keeps a copy of the row it sent to REDCap for each test. Each
+time you open the export window it works out again what it would send
+for every exported test and compares that with what was sent. A test is
+flagged when its row has changed because a value was corrected, a
+protocol mapping was edited or a data repair changed it.</p>
+<ul>
+<li>Click <strong>Needs Re-Export</strong> to select every flagged
+test.</li>
+<li>Each flagged test shows a tag in the list. Hover over it to see
+which REDCap fields differ.</li>
+</ul>
+<p>The tag tells you how to fix it:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Re-export (n)</strong></td>
+<td><em>n</em> values differ from what was sent</td>
+<td>Export and upload again as usual. The REDCap import replaces the old
+values</td>
+</tr>
+<tr>
+<td><strong>Blank in REDCap (n)</strong></td>
+<td>A corrected value is now blank, and a standard REDCap import does
+not replace an existing value with a blank</td>
+<td>Enter the correct value in Systole first, or use REDCap's option to
+overwrite with blanks. A plain upload leaves the old wrong value in
+REDCap</td>
+</tr>
+<tr>
+<td><strong>Record moved</strong></td>
+<td>The record ID, patient ID or site changed</td>
+<td>Don't just upload again: that creates a second record instead of
+correcting the first. See <a
+href="#correcting-a-test-exported-under-the-wrong-patient">Correcting a
+test exported under the wrong patient</a></td>
+</tr>
+<tr>
+<td><strong>No snapshot</strong></td>
+<td>The test was confirmed before Systole kept a copy of what it sent,
+or it came back from an older backup</td>
+<td>Its row can't be checked. Nothing is wrong. Exporting it again lets
+Systole check it in future</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The copy of what was sent stays on this computer.</p>
+<h2 id="correcting-a-test-exported-under-the-wrong-patient">Correcting a
+test exported under the wrong patient</h2>
+<p>The patient's PEDAL number is part of the record ID. If you move a
+test that is already in REDCap to a different patient (<strong>Reassign
+to Patient...</strong> in Records admin mode, see <a
+href="10-patients.html">Patients</a>), its record ID changes, for
+example from <code>396-4567-1</code> to <code>396-4571-1</code>. Systole
+sends the test under the new ID, but the old record stays in REDCap
+under the wrong patient, and a CSV import can't delete a record.</p>
+<ol type="1">
+<li>Moving a confirmed test adds a <strong>superseded record</strong> to
+the next export, and a message says so (for example "1 superseded record
+queued for REDCap").</li>
+<li>The next CSV includes a row for the old record ID, marked
+<em>Superseded</em> (record status 2).</li>
+<li>The banner counts these rows as "superseded or delete-requested
+records", and they are confirmed or rejected with the rest of the
+batch.</li>
+</ol>
+<p>The PEDAL registry coordinator uses that row to find and retract the
+old record. You don't create these rows yourself. Merging two patients
+can supersede records in the same way, and the merge window tells you
+how many.</p>
+<p>Marking a patient as a control subject works the same way: every test
+of that patient already in REDCap gets a row marked <em>Delete
+requested</em> (record status 3), because there is no corrected record
+to replace it.</p>
+<div class="note">
+<div class="title">
+<p>Note</p>
+</div>
+<p>For coordinating centers: superseded rows are blank apart from their
+status. The REDCap project's import must not be set to overwrite
+existing values with blanks, or a superseded row would wipe the old
+record's data instead of marking it.</p>
+</div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The export window says "PEDAL Site ID is not configured"</td>
+<td>Enter your Site ID under <strong>Site Configuration</strong> and
+click <strong>Save Site ID</strong></td>
+</tr>
+<tr>
+<td>A test won't export and its protocol shows in red</td>
+<td>Give the protocol a code under <strong>Protocol Mappings</strong>
+(<strong>Scan Database</strong>, then set modality and code)</td>
+</tr>
+<tr>
+<td>A test you expected isn't in the selection</td>
+<td>It is Preliminary, Amended or Historical. Tick <strong>Include
+unverified tests</strong> or <strong>Include historical
+tests</strong></td>
+</tr>
+<tr>
+<td><strong>Unexported</strong> offers tests you already uploaded</td>
+<td>The batch was never confirmed. Open the export window and click
+<strong>Confirm</strong> on the banner</td>
+</tr>
+<tr>
+<td>REDCap flags out-of-range values on import</td>
+<td>The import still went ahead. Check the values in REDCap, or correct
+them in Systole and export again</td>
+</tr>
+<tr>
+<td>Exported tests show a <strong>Re-export</strong> tag</td>
+<td>Click <strong>Needs Re-Export</strong> and upload again. Read the
+tag first: <strong>Blank in REDCap</strong> and <strong>Record
+moved</strong> need different handling (see <a
+href="#needs-re-export">Needs Re-Export</a>)</td>
+</tr>
+<tr>
+<td>A test shows <strong>No snapshot</strong></td>
+<td>Nothing is wrong. Its row can't be checked; exporting it again lets
+Systole check it in future</td>
+</tr>
+</tbody>
+</table>
+</div>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="12-bulk-import.html"><span class="pager-dir">Previous</span><span class="pager-title">Bulk Import in depth</span></a>
+
+      <a class="pager-next" href="14-data-repairs.html"><span class="pager-dir">Next</span><span class="pager-title">Data repairs</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

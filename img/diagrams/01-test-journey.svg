@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t">
+  <title id="t">The usual path of one test through Systole: 1. Bring in or enter the test (Records or Exercise tab). 2. Review breath data (BxB tab). 3. Compare with predicted values (Reference tab). 4. Write the report and prescription (Report and Prescription tabs). 5. Verify the test (Verify button in the summary bar). 6. Export to REDCap (Data Management tab).</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0E4B6E"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- Row 1 -->
+    <g>
+      <rect x="10" y="20" width="215" height="80" rx="8" fill="#eef4f8" stroke="#0E4B6E" stroke-width="1.5"/>
+      <text x="117.5" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2733">1. Bring in or enter</text>
+      <text x="117.5" y="78" text-anchor="middle" font-size="13" fill="#5b6876">Records or Exercise tab</text>
+    </g>
+    <g>
+      <rect x="272" y="20" width="215" height="80" rx="8" fill="#eef4f8" stroke="#0E4B6E" stroke-width="1.5"/>
+      <text x="379.5" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2733">2. Review breath data</text>
+      <text x="379.5" y="78" text-anchor="middle" font-size="13" fill="#5b6876">BxB tab</text>
+    </g>
+    <g>
+      <rect x="535" y="20" width="215" height="80" rx="8" fill="#eef4f8" stroke="#0E4B6E" stroke-width="1.5"/>
+      <text x="642.5" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2733">3. Compare with predicted</text>
+      <text x="642.5" y="78" text-anchor="middle" font-size="13" fill="#5b6876">Reference tab</text>
+    </g>
+    <line x1="227" y1="60" x2="268" y2="60" stroke="#0E4B6E" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <line x1="489" y1="60" x2="531" y2="60" stroke="#0E4B6E" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <!-- Turn down from box 3 to box 4 -->
+    <path d="M642.5,102 L642.5,125 L117.5,125 L117.5,146" fill="none" stroke="#0E4B6E" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <!-- Row 2 -->
+    <g>
+      <rect x="10" y="150" width="215" height="80" rx="8" fill="#eef4f8" stroke="#0E4B6E" stroke-width="1.5"/>
+      <text x="117.5" y="182" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2733">4. Report and prescription</text>
+      <text x="117.5" y="208" text-anchor="middle" font-size="13" fill="#5b6876">Report and Prescription tabs</text>
+    </g>
+    <g>
+      <rect x="272" y="150" width="215" height="80" rx="8" fill="#eef4f8" stroke="#4F8C1F" stroke-width="2"/>
+      <text x="379.5" y="182" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2733">5. Verify</text>
+      <text x="379.5" y="208" text-anchor="middle" font-size="13" fill="#5b6876">Verify in the summary bar</text>
+    </g>
+    <g>
+      <rect x="535" y="150" width="215" height="80" rx="8" fill="#0E4B6E" stroke="#0E4B6E" stroke-width="1.5"/>
+      <text x="642.5" y="182" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">6. Export to REDCap</text>
+      <text x="642.5" y="208" text-anchor="middle" font-size="13" fill="#ffffff">Data Management tab</text>
+    </g>
+    <line x1="227" y1="190" x2="268" y2="190" stroke="#0E4B6E" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <line x1="489" y1="190" x2="531" y2="190" stroke="#0E4B6E" stroke-width="1.8" marker-end="url(#arrow)"/>
+  </g>
+</svg>

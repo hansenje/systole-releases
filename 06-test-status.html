@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Test status and verification · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page current"><a href="06-test-status.html" aria-current="page"><span class="nav-num">6</span> Test status and verification</a><div class="nav-sections"><ul>
+<li><a href="#the-four-statuses" id="toc-the-four-statuses">The four
+statuses</a></li>
+<li><a href="#verifying-a-test" id="toc-verifying-a-test">Verifying a
+test</a></li>
+<li><a href="#amending-a-verified-test"
+id="toc-amending-a-verified-test">Amending a verified test</a></li>
+<li><a href="#changes-that-amend-a-verified-test"
+id="toc-changes-that-amend-a-verified-test">Changes that amend a
+verified test</a></li>
+<li><a href="#what-each-status-allows"
+id="toc-what-each-status-allows">What each status allows</a></li>
+<li><a href="#the-tests-history" id="toc-the-tests-history">The test's
+history</a></li>
+</ul></div></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 6 · Working with a test</p>
+
+    <h1 class="page-title">Test status and verification</h1>
+<p>Every test has a status that says whether a clinician has signed off
+on it. Verifying a test locks its values so the reported results can't
+change by accident. Amending it reopens the test for a recorded
+reason.</p>
+<h2 id="the-four-statuses">The four statuses</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>What it means</th>
+<th>How a test gets it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Preliminary</strong></td>
+<td>Data entry or review is still in progress.</td>
+<td>Every new test starts here, and so does an import unless you choose
+another status.</td>
+</tr>
+<tr>
+<td><strong>Historical</strong></td>
+<td>An older test brought in for comparison, which hasn't been reviewed
+in Systole.</td>
+<td>Bulk Import with <strong>Import Status</strong> set to
+<strong>Historical</strong>, prior tests found in MedGraphics, or a
+<code>.pedal</code> file that says Historical.</td>
+</tr>
+<tr>
+<td><strong>Verified</strong></td>
+<td>A clinician has reviewed the test and confirmed it. Its values are
+locked.</td>
+<td><strong>Verify</strong> on the test, or an import as Verified.</td>
+</tr>
+<tr>
+<td><strong>Amended</strong></td>
+<td>A verified test reopened for a correction. It is not signed off
+until someone verifies it again.</td>
+<td><strong>Amend</strong> on a verified test, or an action that changes
+a verified test (see <a
+href="#changes-that-amend-a-verified-test">Changes that amend a verified
+test</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The status shows as a colored badge in the summary bar above an open
+test and in the Status column of the Records Tests list. The <strong>Not
+verified</strong> chip on Records lists every Preliminary, Amended and
+Historical test.</p>
+<p><img src="img/diagrams/06-status-lifecycle.svg" class="diagram"
+alt="Test status lifecycle: a new or Preliminary import starts as Preliminary, a Historical import as Historical, a Verified import as Verified. Verify moves Preliminary or Historical to Verified. Amend, with a reason, moves Verified to Amended. Verify moves Amended back to Verified. Bulk Import&#39;s Overwrite can switch a test between Preliminary and Historical." /></p>
+<p>A test moves between statuses only along these paths:</p>
+<ul>
+<li><strong>Verify</strong> takes a Preliminary, Historical or Amended
+test to Verified.</li>
+<li><strong>Amend</strong> takes a Verified test to Amended. It is the
+only way out of Verified.</li>
+<li>A test never goes back to Preliminary or Historical once it has been
+verified.</li>
+<li>Bulk Import's <strong>Overwrite</strong> can switch a Preliminary
+test to Historical or the other way round, to match the import status
+you chose.</li>
+</ul>
+<h2 id="verifying-a-test">Verifying a test</h2>
+<p>Verify a test when you have checked that its data are complete and
+correct.</p>
+<ol type="1">
+<li>Open the test.</li>
+<li>Click <strong>Verify</strong> in the summary bar.</li>
+<li>If the BxB tab has changes you haven't applied, Systole asks about
+them first. <strong>Apply &amp; Verify</strong> applies them and goes
+on; cancelling stops the verification.</li>
+<li>The <strong>Verify Test</strong> dialog asks who is verifying.
+<strong>Verified by</strong> is optional and is filled in with the last
+name used on this computer. Change it if needed.</li>
+<li>Click <strong>Verify</strong>. Click <strong>Cancel</strong> to
+leave the test as it was.</li>
+</ol>
+<p>When the test is verified:</p>
+<ul>
+<li>A "Verified — click Amend to edit" banner appears on each locked
+section, and the fields on the Exercise, Reference and Report tabs
+become read-only. On the BxB tab, <strong>Apply Changes to Test</strong>
+is blocked.</li>
+<li>The verifier's name, if you gave one, appears when you hover over
+the <strong>Verified</strong> badge.</li>
+<li>The normative reference shown on the report is fixed to the test. If
+the test was using the site default, changing the site default later
+doesn't change it.</li>
+<li>If the test had no diagnosis of its own and was showing the
+patient's, that diagnosis is saved onto the test and labeled
+<strong>(from patient profile)</strong>. Later edits to the patient's
+diagnosis no longer change this test.</li>
+</ul>
+<p>The exercise prescription stays editable on a verified test: use
+<strong>Modify Prescription</strong> on the Prescription tab.</p>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>A verified test's values change only through an amendment. Patient
+edits, Bulk Import and recalculation tools leave verified tests alone
+unless you choose to amend them.</p>
+</div>
+<h2 id="amending-a-verified-test">Amending a verified test</h2>
+<ol type="1">
+<li>Open the test.</li>
+<li>Click <strong>Amend</strong> in the summary bar.</li>
+<li>In the <strong>Amend Test</strong> dialog, type the reason for the
+change, for example "Corrected peak VO2 value".</li>
+<li>Click <strong>Amend</strong>.</li>
+</ol>
+<p>The test becomes Amended and its fields unlock. Systole reloads the
+test as it was saved, so anything typed into a locked field, or a BxB
+change you hadn't applied, is dropped. The verifier's name is
+cleared.</p>
+<p>If you leave the reason blank, Systole records "No reason provided".
+Write a real reason, because a reviewer sees it later.</p>
+<h3 id="verifying-again">Verifying again</h3>
+<p>An amended test stays Amended until you click <strong>Verify</strong>
+again. Follow the steps in <a href="#verifying-a-test">Verifying a
+test</a>. The dialog asks for the verifier's name again.</p>
+<div class="warning">
+<div class="title">
+<p>Warning</p>
+</div>
+<p>An Amended test is treated like a Preliminary one: it isn't exported
+to REDCap unless you tick <strong>Include unverified tests</strong>, and
+a <code>.pedal</code> file of it says Preliminary. Verify it again when
+the correction is done.</p>
+</div>
+<h2 id="changes-that-amend-a-verified-test">Changes that amend a
+verified test</h2>
+<p>Some actions outside the test change a verified test's values. Each
+one asks you first, records your reason, and either leaves the test
+Amended or verifies it again for you.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Where</th>
+<th>What happens to the verified test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edit a patient's name, MRN, date of birth, sex or race</td>
+<td><a href="10-patients.html#editing-a-patient">Patients</a></td>
+<td>Systole lists the verified tests that kept the old values and offers
+to amend them. They stay Amended until you verify them.</td>
+</tr>
+<tr>
+<td>Reassign tests to another patient</td>
+<td><a href="10-patients.html#admin-mode">Admin mode</a></td>
+<td>Asks for one reason. The tests stay Amended.</td>
+</tr>
+<tr>
+<td>Merge two patients</td>
+<td><a href="10-patients.html#merging-two-patients">Merging two
+patients</a></td>
+<td>Amended with your reason, then verified again by the same
+verifier.</td>
+</tr>
+<tr>
+<td><strong>Apply … and re-verify</strong> on a verified test with no
+diagnosis of its own</td>
+<td><a href="04-entering-data.html">Entering CPET data</a></td>
+<td>Records the diagnosis, then verified again.</td>
+</tr>
+<tr>
+<td>Patch values from a spreadsheet</td>
+<td><a href="12-bulk-import.html">Bulk Import in depth</a></td>
+<td>Amended with your reason, changed, then verified again by the same
+verifier.</td>
+</tr>
+<tr>
+<td><strong>Apply Extended Data</strong> (fill blanks from extended
+values)</td>
+<td><a href="12-bulk-import.html">Bulk Import in depth</a></td>
+<td>Amended with your reason, blanks filled, then verified again.</td>
+</tr>
+<tr>
+<td>Apply a data repair</td>
+<td><a href="14-data-repairs.html">Data repairs</a></td>
+<td>Amended, repaired, then verified again.</td>
+</tr>
+<tr>
+<td><strong>Overwrite</strong> a duplicate from the Review queue</td>
+<td><a href="11-importing.html">Importing tests</a></td>
+<td>Asks for a reason and leaves the test Amended.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="what-each-status-allows">What each status allows</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Preliminary</th>
+<th>Historical</th>
+<th>Verified</th>
+<th>Amended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edit values on the Exercise, BxB, Reference and Report tabs</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No. Amend first</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Exported to REDCap</td>
+<td>Only with <strong>Include unverified tests</strong></td>
+<td>Only with <strong>Include historical tests</strong></td>
+<td>Yes, always offered</td>
+<td>Only with <strong>Include unverified tests</strong></td>
+</tr>
+<tr>
+<td>Bulk Import can change its values</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No. A file's differing values are kept as extended data, and an
+overwrite goes to Review</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Recalculate Summaries from Breath Data</strong> (Data
+Management)</td>
+<td>Yes, if chosen</td>
+<td>Yes, if chosen</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Re-averaged when you apply a new site averaging default</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Patient edits (name, MRN, date of birth, sex, race) applied
+automatically</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No. Systole offers to amend</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Shown in trends across tests on the Report tab</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For export details see <a href="13-exporting.html">Exporting and
+REDCap</a>. For Bulk Import's rules see <a
+href="12-bulk-import.html">Bulk Import in depth</a>.</p>
+<h2 id="the-tests-history">The test's history</h2>
+<p>Systole keeps a history for every test. Each change of status adds an
+entry with the date and time, the change (for example Verified to
+Amended), and the reason. A verification also records who verified, when
+a name was given. Some entries carry a note, such as "Imported as
+finalized" for a test imported as Verified, or that the diagnosis was
+recorded from the patient profile at verification.</p>
+<p>Where you see it:</p>
+<ul>
+<li>Hover over the <strong>Verified</strong> badge to see who verified
+the test.</li>
+<li>A <code>.pedal</code> export carries the test's status and, for a
+verified test, the verifier's name.</li>
+<li>When a patient merge sends a duplicate to the Review queue, the
+expanded row shows that copy's status history.</li>
+</ul>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="05-breath-data.html"><span class="pager-dir">Previous</span><span class="pager-title">Breath-by-breath data</span></a>
+
+      <a class="pager-next" href="07-predicted-values.html"><span class="pager-dir">Next</span><span class="pager-title">Predicted values</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

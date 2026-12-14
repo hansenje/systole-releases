@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Entering CPET data · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page current"><a href="04-entering-data.html" aria-current="page"><span class="nav-num">4</span> Entering CPET data</a><div class="nav-sections"><ul>
+<li><a href="#the-summary-bar" id="toc-the-summary-bar">The summary
+bar</a></li>
+<li><a href="#test-details" id="toc-test-details">Test details</a></li>
+<li><a href="#diagnosis-on-this-test"
+id="toc-diagnosis-on-this-test">Diagnosis on this test</a></li>
+<li><a href="#values-carried-forward-from-an-earlier-visit"
+id="toc-values-carried-forward-from-an-earlier-visit">Values carried
+forward from an earlier visit</a></li>
+<li><a href="#the-cpet-fields" id="toc-the-cpet-fields">The CPET
+fields</a></li>
+<li><a href="#values-systole-calculates-for-you"
+id="toc-values-systole-calculates-for-you">Values Systole calculates for
+you</a></li>
+<li><a href="#exercise-time-and-reason-for-stopping"
+id="toc-exercise-time-and-reason-for-stopping">Exercise time and reason
+for stopping</a></li>
+<li><a href="#ecg-findings" id="toc-ecg-findings">ECG findings</a></li>
+<li><a href="#fill-missing-and-recompute-from-bxb"
+id="toc-fill-missing-and-recompute-from-bxb">Fill Missing and Recompute
+from BxB</a></li>
+<li><a href="#extended-data" id="toc-extended-data">Extended
+data</a></li>
+<li><a href="#saving-and-recovery" id="toc-saving-and-recovery">Saving
+and recovery</a></li>
+</ul></div></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 4 · Working with a test</p>
+
+    <h1 class="page-title">Entering CPET data</h1>
+<p>The <strong>Exercise</strong> tab holds everything recorded about one
+test: the visit details, the Rest, AT, Peak and Recovery values,
+exercise time, the reason for stopping and the ECG findings. Use it to
+type a test in by hand, or to check and complete a test that came in
+from a file.</p>
+<p><img src="img/03-exercise-tab.png"
+alt="Exercise tab with a verified test open: the summary bar at the top, the test details, and the four CPET columns" /></p>
+<h2 id="the-summary-bar">The summary bar</h2>
+<p>When a test is open, a two-line summary bar runs across the top of
+the tab.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Patient</td>
+<td>Name, age, MRN, height and weight, BMI, diagnosis</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>Date of service, modality, protocol, peak VO₂, peak HR, peak
+RER</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To the right are the test's status badge (Preliminary, Historical,
+Verified or Amended) and these buttons:</p>
+<ul>
+<li><strong>Verify</strong> or <strong>Amend</strong>. See <a
+href="06-test-status.html">Test status and verification</a>.</li>
+<li><strong>Extended data (n)</strong>, only when another source offered
+values that were not applied. See <a href="#extended-data">Extended
+data</a>.</li>
+<li><strong>Edit Patient</strong> opens the patient's details (name,
+MRN, date of birth, sex, race, CNU network IDs). Changes show on the
+open test straight away. From a test, the dialog shows the patient's
+current diagnosis read-only, with any follow-up answer that was never
+given marked <em>not recorded</em>. <strong>Edit this test's
+diagnosis</strong> switches to this test's own diagnosis dialog, and
+offers to save your patient changes first.</li>
+<li><strong>Close Test</strong> returns you to Records.</li>
+</ul>
+<h2 id="test-details">Test details</h2>
+<p>The fields under the summary bar describe this visit.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date of Service</td>
+<td>The date of the test.</td>
+</tr>
+<tr>
+<td>Height (cm), Weight (kg)</td>
+<td>Measured at this visit. They are entered per test because children
+grow between visits. Height feeds the predicted values; weight feeds VO₂
+per kg and BMI.</td>
+</tr>
+<tr>
+<td>ICD / Pacemaker</td>
+<td><strong>No, neither</strong>, <strong>Yes, Pacemaker only</strong>,
+<strong>Yes, ICD only</strong> or <strong>Yes, Both Pacemaker &amp;
+ICD</strong>. Usually filled in from an earlier visit (see <a
+href="#values-carried-forward-from-an-earlier-visit">below</a>).</td>
+</tr>
+<tr>
+<td>Modality</td>
+<td><strong>Cycle Ergometry</strong>, <strong>Treadmill</strong>,
+<strong>Recumbent Cycle</strong> or <strong>Other</strong> (a box
+appears to describe it).</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>The protocol name as free text. Each name is matched to a REDCap
+protocol code in the protocol mappings (<a
+href="15-site-setup.html">Setting up your site</a>).</td>
+</tr>
+<tr>
+<td>Test Indication</td>
+<td><strong>Surveillance / Functional / Risk screening</strong>,
+<strong>Symptom reproduction / provocation</strong> or
+<strong>Other</strong>. Symptom reproduction shows a checklist of
+symptoms (Syncope / Dizziness, Chest Pain, Palpitations, Dyspnea /
+Exercise Intolerance, Other). Other asks for a description.</td>
+</tr>
+<tr>
+<td>Cardiac Medications</td>
+<td><strong>Yes — prescribed &amp; taking</strong> or
+<strong>No</strong>. Yes shows a checklist of medication classes: Beta
+blocker, ACE inhibitor / ARB, Antiarrhythmic, Pulmonary vasodilator,
+Advanced heart failure, Other (with a description box).</td>
+</tr>
+<tr>
+<td>Diagnosis</td>
+<td>The diagnosis on this test's date, with an <strong>Edit</strong>
+button. See the next section.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="diagnosis-on-this-test">Diagnosis on this test</h2>
+<p>Each test keeps the diagnosis that applied on its own date. That may
+differ from the patient's diagnosis today: a patient whose Fontan
+circulation was later replaced by a transplant keeps "Fontan" on the
+earlier tests. The REDCap export sends each test's own diagnosis.</p>
+<p>The <strong>Diagnosis</strong> line shows the diagnosis and its
+follow-up answers in short form, for example <em>Fontan · RV dominant ·
+Non-fenestrated</em>. An "Other" diagnosis shows its description.
+Follow-ups that were never answered are left out; hover over the
+diagnosis to see them all, with the missing ones marked <em>not
+recorded</em>.</p>
+<p>To change it:</p>
+<ol type="1">
+<li>Click <strong>Edit</strong> on the Diagnosis line. On a verified
+test, click <strong>Amend</strong> first.</li>
+<li>In the <em>Diagnosis for this test</em> dialog, choose the primary
+diagnosis and answer any follow-ups (Fontan ventricular morphology and
+fenestration, TOF repair status, CAA type, or an "Other"
+description).</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p>The change applies to this test only, except on the patient's latest
+test: there it also becomes the patient's current diagnosis, the one
+shown in Records and offered to new tests. To change the patient's
+current diagnosis directly, use <strong>Edit Patient</strong> from
+Records with no test open. Nothing else you do on a test changes the
+patient's diagnosis, including editing other fields, correcting the date
+of service or importing a file over the test.</p>
+<p>A label after the diagnosis tells you where it came from:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(none)</td>
+<td>Set on this test.</td>
+</tr>
+<tr>
+<td><strong>(carried forward)</strong></td>
+<td>Taken from an earlier visit. It goes away once you set the diagnosis
+yourself.</td>
+</tr>
+<tr>
+<td><em>(patient default)</em></td>
+<td>The test has no diagnosis of its own and shows the patient's current
+one.</td>
+</tr>
+<tr>
+<td><strong>(from patient profile)</strong></td>
+<td>The test was verified while showing the patient's diagnosis, so that
+diagnosis was saved onto the test. Later changes to the patient's
+diagnosis no longer affect this test, its report or its REDCap
+record.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="a-verified-test-showing-the-patients-diagnosis">A verified test
+showing the patient's diagnosis</h3>
+<p>If a verified test has no diagnosis of its own, a notice appears
+above the Diagnosis line, for example: <em>This test has no diagnosis of
+its own; it is showing the patient's (Fontan · RV dominant).</em> It
+offers three buttons:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apply</strong> <em>(diagnosis)</em> <strong>and
+re-verify</strong></td>
+<td>Saves the suggested diagnosis on the test and verifies it again in
+one step. The test's history records the amendment, the reason and the
+re-verification.</td>
+</tr>
+<tr>
+<td><strong>Edit diagnosis…</strong></td>
+<td>Amends the test (you give a reason) and opens the diagnosis dialog
+with the suggestion filled in. Verify the test again when you are
+done.</td>
+</tr>
+<tr>
+<td><strong>Not now</strong></td>
+<td>Hides the notice until you next start Systole.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The suggestion is the diagnosis in force on the test's date: the most
+recent earlier visit's, if one has its own, otherwise the patient's.
+When it is the patient's and a later visit has its own diagnosis, the
+notice warns that it may describe that later visit (after a transplant,
+for example), so check it before you apply it. To list all such tests,
+use the <strong>Dx not on test</strong> filter in Records (<a
+href="03-records.html">Finding patients and tests</a>).</p>
+<h2 id="values-carried-forward-from-an-earlier-visit">Values carried
+forward from an earlier visit</h2>
+<p><strong>ICD / Pacemaker</strong> and <strong>Diagnosis</strong> fill
+themselves in from the patient's earlier visits, so you don't have to
+enter them every time. While the value comes from another visit, the
+field shows <strong>(carried forward)</strong>.</p>
+<ul>
+<li>The value comes from the most recent test on or before this test's
+date that recorded one. A device implanted in 2026 never appears on a
+2020 test. Visits that left the field blank are skipped.</li>
+<li>ICD / Pacemaker comes from earlier tests only. Diagnosis falls back
+to the patient's current diagnosis, but not when a <em>later</em> test
+has a different one.</li>
+<li><strong>No, neither</strong> is an answer and is carried forward
+like any other. A blank field means nobody has recorded an answer
+yet.</li>
+<li>A value you pick yourself stays. If you clear a carried-forward
+value, it stays cleared and is not filled in again when the test is
+saved.</li>
+</ul>
+<h2 id="the-cpet-fields">The CPET fields</h2>
+<p>The CPET Data section has four columns, one per phase, and a row of
+lung function fields below them. A dash in a box means the field does
+not apply to that phase.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Rest</th>
+<th>Anaerobic Threshold</th>
+<th>Peak Exercise</th>
+<th>Recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VO2 (mL/min)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td>HR (BPM)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td><strong>HR 1 min</strong></td>
+</tr>
+<tr>
+<td>SpO2 (%)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td><strong>SpO2 1 min</strong></td>
+</tr>
+<tr>
+<td>Blood Pressure (mm Hg), SBP / DBP</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td><strong>BP 2–5 min</strong></td>
+</tr>
+<tr>
+<td>RR (br/min)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td>RER</td>
+<td>yes</td>
+<td></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td>Work (watts)</td>
+<td></td>
+<td>yes</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td>VCO2 (mL/min)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td>VE (L/min)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td>VD/VT</td>
+<td>yes</td>
+<td></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td>VE/VCO2 Slope</td>
+<td></td>
+<td>slope to AT</td>
+<td>slope to peak</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>VO₂ per kg and O₂ pulse appear in each column too, but Systole
+calculates them (next section).</p>
+<p>Under the columns, <strong>Pre-Exercise PFTs</strong> and
+<strong>Post-Exercise PFTs (2–5 min)</strong> take spirometry if it was
+done: FEV1 (L), FVC (L), FEF 25-75 (L/s), <strong>ATS Grade</strong>
+(for example <code>AA</code>) and <strong>ATS Codes</strong> (for
+example <code>BR1R2</code>), graded by the ATS/ERS 2019 acceptability
+criteria.</p>
+<p>The heading reads, for example, <em>CPET Data (30s averaging by the
+metabolic cart)</em>, so you can see how the values were averaged. Hover
+over it to see the averaging settings behind them.</p>
+<h2 id="values-systole-calculates-for-you">Values Systole calculates for
+you</h2>
+<p>These boxes are grey and read-only. They update as soon as the values
+they depend on change.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>How Systole gets it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Age</td>
+<td>From the date of birth and the date of service.</td>
+</tr>
+<tr>
+<td>BMI</td>
+<td>Weight ÷ height² (height in meters).</td>
+</tr>
+<tr>
+<td>VO₂ (mL/kg/min) at Rest, AT and Peak</td>
+<td>VO₂ in mL/min ÷ this test's weight.</td>
+</tr>
+<tr>
+<td>O₂ pulse (mL/beat) at Rest, AT and Peak</td>
+<td>VO₂ in mL/min ÷ heart rate in the same column.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="exercise-time-and-reason-for-stopping">Exercise time and reason
+for stopping</h2>
+<p>The <strong>Test Completion</strong> section sits above the CPET
+columns.</p>
+<ul>
+<li><strong>Exercise Duration</strong>: minutes in the first box and
+seconds in the second (for example <code>12</code> :
+<code>34</code>).</li>
+<li><strong>Test Termination</strong>: General / Volitional Fatigue, Leg
+Fatigue, Dizziness, Shortness of Breath, Chest Pain, Administrator
+Discretion (Non-Arrhythmia), Administrator Discretion (Arrhythmia),
+Patient Request, or Other (a box appears to describe it).</li>
+</ul>
+<h2 id="ecg-findings">ECG findings</h2>
+<p>The <strong>ECG Findings</strong> section asks five questions. Two
+appear only when they apply.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sustained atrial tachycardia during exercise? (&gt;30 sec)</td>
+<td>Yes / No</td>
+</tr>
+<tr>
+<td>Ventricular ectopy during exercise?</td>
+<td>None observed / Monomorphic only / Polymorphic</td>
+</tr>
+<tr>
+<td>↳ Sustained or non-sustained? (when ectopy was seen)</td>
+<td>Sustained (≥30 sec) / Non-sustained</td>
+</tr>
+<tr>
+<td>Ventricular ectopy during recovery?</td>
+<td>None observed / Monomorphic only / Polymorphic</td>
+</tr>
+<tr>
+<td>↳ Sustained or non-sustained? (when ectopy was seen)</td>
+<td>Sustained (≥30 sec) / Non-sustained</td>
+</tr>
+<tr>
+<td>Clinically significant ST changes with exercise? (≥2mm from
+baseline)</td>
+<td>Yes / No</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The answers feed the suggested impression on the Report tab (<a
+href="08-report.html">The clinical report</a>).</p>
+<h2 id="fill-missing-and-recompute-from-bxb">Fill Missing and Recompute
+from BxB</h2>
+<p>When the test has breath-by-breath data, two buttons appear at the
+right of the CPET Data heading. Both calculate the summary values (Rest,
+AT, Peak, 1-minute recovery, exercise time and the VE/VCO₂ slopes) from
+the breath data, the same way the BxB tab does (<a
+href="05-breath-data.html#how-the-summary-values-are-picked">how the
+values are picked</a>). They use the test's averaging method, or your
+site's default if none was chosen for the test.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Fill Missing from BxB</strong></th>
+<th><strong>Recompute from BxB</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it changes</td>
+<td>Only empty fields.</td>
+<td>Every Rest, AT, Peak and Recovery value the breath data can give,
+plus exercise time and both VE/VCO₂ slopes. A heart rate, SpO₂ or O₂
+pulse of 0 (the cart's "no signal") is cleared.</td>
+</tr>
+<tr>
+<td>What it leaves alone</td>
+<td>Every value already there, imported or typed.</td>
+<td>Fields the breath data can't give, such as blood pressure,
+spirometry and VD/VT. An AT you typed is kept when the test has no AT
+time on the BxB tab.</td>
+</tr>
+<tr>
+<td>AT</td>
+<td>Taken at the test's AT time, if it has one.</td>
+<td>Taken at the test's AT time, if it has one.</td>
+</tr>
+<tr>
+<td>Works on</td>
+<td>Preliminary, Historical and Amended tests. On a verified test, click
+<strong>Amend</strong> first.</td>
+<td>The same.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If the metabolic cart already averaged the breath data (a Breeze
+<code>.sum</code> file exported with any method other than
+<em>Unaveraged</em>), both buttons use those values as they are and do
+not average them again.</p>
+<p>To recalculate many tests at once, use <strong>Recalculate Summaries
+from Breath Data</strong> on the Data Management tab, or the matching
+option when you merge breath data in Bulk Import (<a
+href="12-bulk-import.html">Bulk Import in depth</a>).</p>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>When breath data is merged onto a <strong>verified</strong> test
+(Bulk Import's Merge Mode, Merge in the Review queue, or fetching
+missing breath data from MedGraphics), the file's exercise and recovery
+markers and its AT time are held back. A blank AT on a verified test may
+be the reader's decision that no AT could be found. The held timing
+takes effect the first time you click either button while the test is
+amended.</p>
+</div>
+<h2 id="extended-data">Extended data</h2>
+<p>Extended data are values another source offered for this test that
+Systole did not apply. That happens when a file brings a value for a
+verified test, a value that differs from one the test already has, or a
+value replaced when you chose to overwrite. Systole keeps them, with
+their source, so you can look at them later. They are never part of the
+test's record: the report, predictions, prescription, REDCap export and
+<code>.pedal</code> export ignore them. <a
+href="12-bulk-import.html">Bulk Import in depth</a> explains when
+imports keep them.</p>
+<p>When the open test has some, <strong>Extended data (n)</strong>
+appears in the summary bar, with the number of fields.</p>
+<p>To see them in the form, click <strong>Show extended data</strong> at
+the right end of the tab bar. Each extended value appears in its blank
+box in purple with a dashed border. Typing in the box or leaving it does
+not save the extended value. Systole remembers this choice on this
+computer.</p>
+<p>To make an extended value part of the test:</p>
+<ol type="1">
+<li>Click <strong>Extended data (n)</strong> in the summary bar. The
+dialog lists every field that has an extended value, next to the test's
+own value. Values the test already has are listed for reference and are
+not changed.</li>
+<li>Blank fields are ticked. Untick any you don't want to fill. Where
+sources disagree, choose the value from the list.</li>
+<li>On an amended test, type a reason. It is recorded with each
+value.</li>
+<li>Click <strong>Apply selected</strong>.</li>
+</ol>
+<p>On a verified test you can look but not apply: click
+<strong>Amend</strong> first. <strong>Discard selected</strong> removes
+the extended values you ticked; the test itself does not change. If the
+AT values offered don't match any point in this test's breath data, the
+dialog warns that they may come from a different AT. To fill many tests
+at once, use <strong>Apply Extended Data</strong> on the Data Management
+tab.</p>
+<h2 id="saving-and-recovery">Saving and recovery</h2>
+<p>There is no Save button. Systole saves your entries as you go.</p>
+<p>If Systole closes unexpectedly while you are working on a test that
+isn't in Records yet, a <strong>Recover unsaved session</strong> banner
+appears the next time you open it. Click <strong>Load</strong> to carry
+on where you were, or <strong>Dismiss</strong> to start fresh. Tests
+already saved in Records don't need the banner.</p>
+<p>Verifying a test locks it. Verifying, amending and the test's history
+are covered in <a href="06-test-status.html">Test status and
+verification</a>.</p>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="03-records.html"><span class="pager-dir">Previous</span><span class="pager-title">Finding patients and tests</span></a>
+
+      <a class="pager-next" href="05-breath-data.html"><span class="pager-dir">Next</span><span class="pager-title">Breath-by-breath data</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

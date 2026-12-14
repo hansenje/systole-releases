@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Data repairs · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page current"><a href="14-data-repairs.html" aria-current="page"><span class="nav-num">14</span> Data repairs</a><div class="nav-sections"><ul>
+<li><a href="#when-systole-asks" id="toc-when-systole-asks">When Systole
+asks</a></li>
+<li><a href="#the-records-to-repair-dialog"
+id="toc-the-records-to-repair-dialog">The Records to repair
+dialog</a></li>
+<li><a href="#your-choices" id="toc-your-choices">Your choices</a></li>
+<li><a href="#tests-flagged-for-review"
+id="toc-tests-flagged-for-review">Tests flagged for review</a></li>
+<li><a href="#checking-again-from-settings"
+id="toc-checking-again-from-settings">Checking again from
+Settings</a></li>
+<li><a href="#the-repairs-so-far" id="toc-the-repairs-so-far">The
+repairs so far</a></li>
+</ul></div></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 14 · Managing records</p>
+
+    <h1 class="page-title">Data repairs</h1>
+<p>When an update to Systole fixes a problem that stored wrong values,
+the fix only changes tests saved from then on. A data repair goes back
+over the tests already in your records, finds the values that problem
+stored, and offers to correct them.</p>
+<h2 id="when-systole-asks">When Systole asks</h2>
+<p>Systole checks your records for each data repair once, the first time
+an updated version opens your clinical records.</p>
+<ul>
+<li>If no test is affected, Systole records that and says nothing.</li>
+<li>If tests are affected, the <strong>Records to repair</strong> dialog
+opens after launch.</li>
+<li>You are asked once per repair. After you repair, flag or decline,
+Systole does not ask about that repair again at launch.</li>
+<li><strong>Remind Me Later</strong> closes the dialog without a
+decision, and Systole asks again at the next launch.</li>
+<li>Demo mode is never checked.</li>
+</ul>
+<p>You can run the check yourself at any time from <strong>Settings →
+Data Repairs</strong> (see <a
+href="#checking-again-from-settings">Checking again from
+Settings</a>).</p>
+<h2 id="the-records-to-repair-dialog">The Records to repair dialog</h2>
+<p>The dialog starts with <strong>Checking records…</strong> and a count
+while it reads through your tests. Then it shows:</p>
+<ul>
+<li>The repair's title and a short description of the problem and what
+the repair changes.</li>
+<li>A summary line with how many tests are affected, and how many have a
+headline value wrong (peak HR, AT, SpO₂, VE/VCO₂ slope or OUES). If some
+affected tests were already sent to REDCap, the line says so, because
+they will show as <strong>Needs Re-Export</strong> after a repair.</li>
+<li>Checkboxes for <strong>Preliminary</strong>,
+<strong>Historical</strong> and <strong>Verified</strong>, each with the
+number of affected tests. A status with no affected tests is greyed
+out.</li>
+<li><strong>Significantly affected</strong>: a list of the tests with a
+headline value wrong, with patient, MRN, date, status and up to three of
+the changes (for example "Peak HR 0 → blank"). A test already sent to
+REDCap carries a <strong>REDCap</strong> tag beside its status.</li>
+<li><strong>All affected tests</strong>: click to expand the full list,
+with every change for each test.</li>
+</ul>
+<p>Tests with a headline value wrong are listed first, then the rest by
+date, newest first.</p>
+<h3 id="saving-the-report">Saving the report</h3>
+<p>Click <strong>Save Report (CSV)</strong> to save a spreadsheet with
+one row per value the repair would change: patient, MRN, date of
+service, status, whether the test was sent to REDCap, whether the change
+is significant, the value, what it was, what it would become, why, and
+which repair proposes it. Save it before you decide if you want a record
+of what was proposed, or if someone else should review the tests.</p>
+<div class="warning">
+<div class="title">
+<p>Warning</p>
+</div>
+<p>The report lists patient names and MRNs. Store it where you would
+store any other patient information, and delete it when you no longer
+need it.</p>
+</div>
+<h2 id="your-choices">Your choices</h2>
+<p>First tick the statuses to include. By default
+<strong>Preliminary</strong> and <strong>Historical</strong> are ticked
+and <strong>Verified</strong> is not. An amended test counts as Verified
+here, because it was signed off. <strong>Repair Selected</strong> and
+<strong>Flag for Review</strong> stay greyed out until at least one
+status is ticked.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What changes</th>
+<th>What is recorded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repair Selected</strong></td>
+<td>The values listed are corrected in every affected test of the ticked
+statuses. A verified test is amended, corrected and verified again (see
+below). Each repaired test is marked to be sent to REDCap again.
+Predicted values are updated from the corrected values.</td>
+<td>Each changed value is logged with the value it replaced and the
+reason. Systole records which statuses were repaired and how many
+tests.</td>
+</tr>
+<tr>
+<td><strong>Flag for Review</strong></td>
+<td>No values change. Affected tests of the ticked statuses are marked
+for review.</td>
+<td>The proposed changes are kept with each test. Systole records which
+statuses were flagged and how many tests.</td>
+</tr>
+<tr>
+<td><strong>Don't Repair</strong></td>
+<td>Nothing.</td>
+<td>Systole records that you declined, and does not ask again at launch.
+You can still repair from Settings.</td>
+</tr>
+<tr>
+<td><strong>Remind Me Later</strong></td>
+<td>Nothing.</td>
+<td>Nothing. You are asked again at the next launch.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Don't Repair</strong> and <strong>Remind Me Later</strong>
+appear only in the dialog Systole opens at launch. When you open the
+dialog from Settings, the last button reads <strong>Close</strong> and
+there is no <strong>Don't Repair</strong>.</p>
+<p>When a repair or flag finishes, a message at the bottom of the window
+says how many tests and values were changed, how many verified tests
+were amended and verified again, and how many tests were skipped and
+why.</p>
+<h3 id="tests-left-alone">Tests left alone</h3>
+<ul>
+<li>A test of a status you did not tick is not changed or flagged. Those
+tests stay on offer in <strong>Settings → Data Repairs</strong>, so you
+can repair them later. For example, you can repair preliminary and
+historical tests at launch, review the verified ones from the saved
+report, and repair those afterwards.</li>
+<li>The test you have open is skipped if it has unsaved changes. If the
+open test is repaired or flagged, Systole reloads it so you see the
+corrected values.</li>
+<li>Each test is checked again just before it is changed. If its values
+were corrected by hand in the meantime, it is left as it is.</li>
+</ul>
+<h3 id="what-happens-to-a-verified-test">What happens to a verified
+test</h3>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>Systole amends a verified test, with the repair named as the reason,
+writes the corrected values, and verifies it again in the name of the
+person who verified it before. The test's history shows the amendment
+and the new verification, and each changed value is logged with the
+value it replaced.</p>
+</div>
+<p>An amended test that was not yet verified again is corrected and
+stays amended. See <a href="06-test-status.html">Test status and
+verification</a> for what amending and verifying mean.</p>
+<p>Any repaired test that was already sent to REDCap shows as
+<strong>Needs Re-Export</strong>, so the corrected values reach the
+PEDAL registry with your next export. See <a
+href="13-exporting.html">Exporting and REDCap</a>.</p>
+<h2 id="tests-flagged-for-review">Tests flagged for review</h2>
+<p><strong>Flag for Review</strong> is for sites that want a person to
+look at each test before anything changes.</p>
+<ol type="1">
+<li>On the <strong>Records</strong> tab, open the <strong>Tests</strong>
+list and click the <strong>Data repair review</strong> filter chip. Only
+flagged tests are listed.</li>
+<li>Open a test. A message lists the values the repair proposes to
+change (for example "Flagged for data repair review: Peak HR 0 → blank;
+VE/VCO2 Slope 0 → blank").</li>
+<li>Correct the values by hand on the Exercise or BxB tab, or leave them
+and repair the test from <strong>Settings → Data Repairs</strong>.</li>
+</ol>
+<p>Flagging doesn't change the test's values, status, last-modified date
+or REDCap export status.</p>
+<p>The flag clears when:</p>
+<ul>
+<li>the test is repaired, or</li>
+<li>a later check (<strong>Check Records</strong> in Settings) finds the
+test no longer needs the repair, because its values were corrected by
+hand.</li>
+</ul>
+<h2 id="checking-again-from-settings">Checking again from Settings</h2>
+<p><strong>Settings → Data Repairs</strong> lists each repair and what
+was decided for it:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Shown</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Not checked yet</td>
+<td>Systole has not checked your records for this repair.</td>
+</tr>
+<tr>
+<td>Nothing to repair (checked <em>date</em>)</td>
+<td>No test was affected when Systole last checked.</td>
+</tr>
+<tr>
+<td>Not repaired (<em>date</em>)</td>
+<td>Someone chose <strong>Don't Repair</strong>.</td>
+</tr>
+<tr>
+<td>Flagged <em>N</em> tests for review: <em>statuses</em>
+(<em>date</em>)</td>
+<td>Tests of these statuses were flagged.</td>
+</tr>
+<tr>
+<td>Repaired <em>N</em> tests: <em>statuses</em> (<em>date</em>)</td>
+<td>Tests of these statuses were repaired.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Click <strong>Check Records</strong> to check all your tests again
+and open the dialog with what is still affected. Use it:</p>
+<ul>
+<li>to repair the statuses you left out the first time,</li>
+<li>after importing older .pedal files, which can carry the old
+values,</li>
+<li>to clear the flags on tests you corrected by hand.</li>
+</ul>
+<p>Repairing more statuses later adds to what was recorded before.</p>
+<h2 id="the-repairs-so-far">The repairs so far</h2>
+<h3 id="values-breeze-marks-as-not-measured">Values Breeze marks as not
+measured</h3>
+<p>Breeze writes some values to mean "not measured". Systole used to
+store three of them as real measurements. This repair finds them and
+clears them, or recalculates them from the breath data.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>What Systole finds</th>
+<th>What the repair does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A heart rate, SpO₂ or O₂ pulse of 0 in the breath data (no monitor
+connected, or a signal dropout) that was averaged in as a real reading,
+pulling the summary value down</td>
+<td>Recalculates the value from the breath data, leaving out the
+no-signal breaths. If no breath has a signal, the value is cleared.</td>
+</tr>
+<tr>
+<td>A heart rate, SpO₂ or O₂ pulse of 0 stored as a summary value (at
+rest, AT, peak or in recovery)</td>
+<td>Clears it.</td>
+</tr>
+<tr>
+<td>An AT time before the start of exercise or after the start of
+recovery (usually because the exercise markers were never set)</td>
+<td>Clears every value at AT, because they were all taken from a breath
+outside exercise: VO₂, VO₂/kg, VCO₂, HR, VE, RR, RER, SpO₂, O₂ pulse,
+PETCO₂, PETO₂, VE/VCO₂, VE/VO₂, work rate and the VE/VCO₂ slope to AT.
+Choose the AT again on the BxB tab (<a
+href="05-breath-data.html">Breath-by-breath data</a>).</td>
+</tr>
+<tr>
+<td>A VE/VCO₂ slope, OUES or VO₂/work slope of 0.000 from a .sum file
+(Breeze writes this when it calculated no slope)</td>
+<td>Clears it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A heart rate, SpO₂ or O₂ pulse above 0 is recalculated only when the
+stored value is exactly what Systole's earlier calculation produced from
+that test's breath data. A value typed by hand or taken from the file is
+kept.</p>
+<h3 id="what-counts-as-significantly-affected">What counts as
+significantly affected</h3>
+<p>A test is listed as significantly affected when the repair changes
+one of its headline values:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Significant when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peak HR, resting HR, resting SpO₂, peak SpO₂, peak O₂ pulse</td>
+<td>It was 0, it is cleared, or it changes by 5 or more</td>
+</tr>
+<tr>
+<td>VO₂ at AT</td>
+<td>The AT time was outside exercise</td>
+</tr>
+<tr>
+<td>VE/VCO₂ slope, OUES</td>
+<td>It was 0.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other changes (for example HR at AT, recovery values or the VO₂/work
+slope) are still made, but don't put a test in the significantly
+affected list.</p>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="13-exporting.html"><span class="pager-dir">Previous</span><span class="pager-title">Exporting and REDCap</span></a>
+
+      <a class="pager-next" href="15-site-setup.html"><span class="pager-dir">Next</span><span class="pager-title">Setting up your site</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>The clinical report · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page current"><a href="08-report.html" aria-current="page"><span class="nav-num">8</span> The clinical report</a><div class="nav-sections"><ul>
+<li><a href="#the-reference-equation"
+id="toc-the-reference-equation">The reference equation</a></li>
+<li><a href="#the-impression" id="toc-the-impression">The
+impression</a></li>
+<li><a href="#narrative-fields" id="toc-narrative-fields">Narrative
+fields</a></li>
+<li><a href="#trends-across-a-patients-tests"
+id="toc-trends-across-a-patients-tests">Trends across a patient's
+tests</a></li>
+<li><a href="#getting-the-report-into-the-chart"
+id="toc-getting-the-report-into-the-chart">Getting the report into the
+chart</a></li>
+</ul></div></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 8 · Results</p>
+
+    <h1 class="page-title">The clinical report</h1>
+<p>The <strong>Report</strong> tab writes a numbered impression of the
+test from the measured values, the reference equation and your narrative
+notes. It also charts the patient's earlier tests so you can see the
+trend. Use it when you interpret a test and copy the result into your
+clinical note.</p>
+<p><img src="img/06-report-tab.png"
+alt="The Report tab: the selected reference at the top, the generated impression, and the narrative fields" /></p>
+<h2 id="the-reference-equation">The reference equation</h2>
+<p>The top of the tab shows <strong>Selected Reference Dataset:</strong>
+followed by the equation the impression uses.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>What it shows</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An equation name, such as Blanchard</td>
+<td>You chose this equation on the Reference tab</td>
+</tr>
+<tr>
+<td>A name followed by "(site default)"</td>
+<td>Nobody chose one, so your site's default for this age and modality
+is used</td>
+</tr>
+<tr>
+<td>"None selected"</td>
+<td>No equation chosen and no site default applies, so there is no
+impression</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To change it, open the <strong>Reference</strong> tab and choose
+another equation in the <strong>Report</strong> column. The impression
+and charts update at once. See <a
+href="07-predicted-values.html#choosing-the-reference-for-the-report">Choosing
+the reference for the report</a>.</p>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>A verified test is locked. The tab shows "Verified — click Amend to
+edit", and the reference saved at verification stays in use even if the
+site default changes. Amend the test to change anything (see <a
+href="06-test-status.html">Test status and verification</a>).</p>
+</div>
+<h2 id="the-impression">The impression</h2>
+<p>The impression appears under <strong>Impression Template</strong> and
+updates by itself whenever the measured values, the reference or the
+narrative fields change. Click <strong>Copy to Clipboard</strong> to
+copy it.</p>
+<p>It needs the patient's age and weight, a peak heart rate and a
+reference equation. Until it has them, the box says what is missing, for
+example "Impression will auto-generate when data is available (missing:
+peak heart rate)". It also needs predictions for the reference, so check
+the <a href="07-predicted-values.html">Predicted values</a> page if it
+waits on those.</p>
+<p>The impression reports numbers only. Interpretation, such as calling
+a value "mildly reduced" or a threshold "early", goes in the narrative
+fields and <strong>Other Comments</strong>.</p>
+<h3 id="statements-in-a-test-with-gas-exchange">Statements in a test
+with gas exchange</h3>
+<p>When the test has a peak VO₂, the impression has 10 statements, and
+11 or 12 if the last two narrative fields have text. Percent predicted
+comes from the reference equation. With Blanchard or Amedro as the
+reference, z-scores are shown as well.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Statement</th>
+<th>What it says and when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Maximal test</td>
+<td>"Maximal exercise test by gas analysis" when peak RER is 1.09 or
+higher. "Maximal exercise test by heart rate" when RER is below 1.09 but
+peak heart rate is at least 85% of age-predicted maximum (220 − age).
+Otherwise "submaximal exercise test". The RER and heart rate percent
+follow in brackets</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Peak VO₂</td>
+<td>Peak VO₂ in mL/min and mL/kg/min, and percent predicted. With
+Blanchard or Amedro, also the z-score. "Predicted value not available"
+if the reference gives none</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Anaerobic threshold</td>
+<td>VO₂ at the threshold as a percent of peak VO₂ and of predicted peak
+VO₂. "Unable to be determined" when the test has no VO₂ at AT</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Peak O₂ pulse</td>
+<td>The recorded peak O₂ pulse (or peak VO₂ divided by peak heart rate),
+with percent predicted, or the z-score with Blanchard or Amedro</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Heart rate response</td>
+<td>"Normal" when peak heart rate is above 85% of age-predicted maximum.
+Below that: "chronotropic incompetence" if peak RER is 1.09 or higher,
+otherwise "submaximal". "Adequate" in the remaining case (exactly
+85%)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Blood pressure</td>
+<td>Your <strong>Blood Pressure Response</strong> text, or "Blood
+pressure response data not provided"</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Oxygen saturation</td>
+<td>Your <strong>Oxygen Saturation</strong> text, or "Oxygen saturation
+data not provided"</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Ventilatory efficiency</td>
+<td>The VE/VCO₂ slope from rest to peak, with the z-score for Blanchard
+or Amedro. "Not available" when the test has no slope</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Symptoms</td>
+<td>Your <strong>Symptoms</strong> text, or "No symptoms reported"</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ECG</td>
+<td>Your <strong>ECG Findings</strong> text, or "ECG data not
+provided"</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Other comments</td>
+<td>Your <strong>Other Comments</strong> text, after "Other comments:".
+Left out when empty</td>
+</tr>
+<tr>
+<td>11 or 12</td>
+<td>Comparison</td>
+<td>Your <strong>Comparison to Prior Tests</strong> text. Left out when
+empty</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="warning">
+<div class="title">
+<p>Warning</p>
+</div>
+<p>An empty <strong>Symptoms</strong> field prints "No symptoms
+reported." If the patient had symptoms, write them in, or the impression
+will say there were none.</p>
+</div>
+<h3 id="statements-in-a-test-without-gas-exchange">Statements in a test
+without gas exchange</h3>
+<p>When the test has no peak VO₂ (a graded exercise test), the
+impression is shorter: maximal test (by heart rate alone: maximal at 85%
+of age-predicted maximum or more), "Oxygen consumption was not measured"
+with the endurance time, heart rate response, blood pressure, oxygen
+saturation, symptoms, ECG, then other comments and comparison when
+present.</p>
+<h2 id="narrative-fields">Narrative fields</h2>
+<p>The <strong>Narrative Interpretations</strong> fields hold your
+interpretation. Each is saved with the test when you click or tab out of
+it, and included in exported <code>.pedal</code> files. The helper
+buttons write a sentence you can then edit.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Button</th>
+<th>What it writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blood Pressure Response</strong></td>
+<td><strong>Generate</strong></td>
+<td>From resting and peak systolic pressure: "hypertensive" when peak is
+above 180 mm Hg; "blunted" when the rise is less than 20 mm Hg or 20% of
+resting, whichever is lower; otherwise "normal", with the values. Needs
+both values</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Normal</strong></td>
+<td>"Blood pressure response to exercise was normal."</td>
+</tr>
+<tr>
+<td><strong>Oxygen Saturation</strong></td>
+<td><strong>Generate</strong></td>
+<td>Resting SpO₂, and whether it increased, decreased or was unchanged
+at peak (a change of more than 1 point counts). Needs resting SpO₂</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Normal</strong></td>
+<td>"Oxygen saturation was normal at baseline and was unchanged with
+exercise."</td>
+</tr>
+<tr>
+<td><strong>ECG Findings</strong></td>
+<td><strong>Normal</strong></td>
+<td>"ECG at baseline was sinus rhythm. There was no ectopy. There were
+no pathologic ST segment or QT interval changes."</td>
+</tr>
+<tr>
+<td><strong>Symptoms</strong></td>
+<td><strong>Normal</strong></td>
+<td>"There were no symptoms with exercise."</td>
+</tr>
+<tr>
+<td><strong>Comparison to Prior Tests</strong></td>
+<td>none</td>
+<td>Filled in for you (see below)</td>
+</tr>
+<tr>
+<td><strong>Other Comments</strong></td>
+<td>none</td>
+<td>Your own text, for example lung function results or special
+circumstances</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each field holds up to 500 characters; <strong>Comparison to Prior
+Tests</strong> holds 1,000.</p>
+<p>The ECG statement comes only from the <strong>ECG Findings</strong>
+text. The ECG findings you check on the Exercise tab don't appear in the
+impression, so describe them here.</p>
+<h3 id="comparison-to-prior-tests">Comparison to prior tests</h3>
+<p>When the patient has an earlier test with a peak VO₂ and an earlier
+date of service, Systole fills <strong>Comparison to Prior
+Tests</strong> with a comparison to the most recent one. It says whether
+each of these improved, decreased or is unchanged:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Counted as a change when it differs by more than</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peak VO₂ (mL/min)</td>
+<td>3%</td>
+</tr>
+<tr>
+<td>Peak VO₂, percent predicted</td>
+<td>3 percentage points</td>
+</tr>
+<tr>
+<td>Peak VO₂ z-score (Blanchard or Amedro)</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>VO₂ at AT (mL/min)</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>Peak heart rate</td>
+<td>5 bpm</td>
+</tr>
+<tr>
+<td>Peak RER</td>
+<td>0.05</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>It adds a note when peak effort was lower this time and may explain a
+change in peak VO₂, when the two tests use different reference
+equations, and when the earlier test isn't verified.</p>
+<p>The text updates as the data changes until you edit or clear it.
+After that, Systole leaves it unchanged for that test.</p>
+<h2 id="trends-across-a-patients-tests">Trends across a patient's
+tests</h2>
+<p>When the patient has two or more tests with a date of service,
+<strong>Historical Test Comparison</strong> charts them in date
+order:</p>
+<ul>
+<li><strong>Peak VO2</strong>, in mL/min and mL/kg/min, with percent
+predicted or z-score on the right axis</li>
+<li><strong>VO2 at Anaerobic Threshold</strong></li>
+<li><strong>Peak Heart Rate &amp; RER</strong></li>
+<li><strong>VE/VCO2 Slope</strong></li>
+</ul>
+<p>The open circle marks the test you have open, which may be an earlier
+one. Tests without a date of service are left out. Notes under the
+charts name the reference equations used and say when some tests have
+none.</p>
+<p>Hover over a point on the Peak VO₂ chart to see the observed peak
+VO₂, percent predicted or z-score, and the reference equation.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apply current reference to all tests</strong></td>
+<td>Recalculates percent predicted or z-score for every test with the
+reference shown at the top of the tab, using each test's own age, height
+and weight. Use it when a patient has crossed an age where the default
+changes, for example from Blanchard to Hansen/Wasserman. It changes the
+charts only and saves nothing to the tests</td>
+</tr>
+<tr>
+<td><strong>Copy Charts</strong></td>
+<td>Copies the four charts as one picture, to paste into a report or
+note</td>
+</tr>
+<tr>
+<td><strong>Find Prior Tests in MedGraphics</strong></td>
+<td>Searches MedGraphics for this patient's earlier tests. Shown only
+when a MedGraphics connection is set up (see <a
+href="11-importing.html">Importing tests</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="getting-the-report-into-the-chart">Getting the report into the
+chart</h2>
+<p>The Report tab has no print button. To put the report in the medical
+record:</p>
+<ol type="1">
+<li>Click <strong>Copy to Clipboard</strong> beside the impression and
+paste it into your note.</li>
+<li>If you want the trend, click <strong>Copy Charts</strong> and paste
+the picture.</li>
+</ol>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="07-predicted-values.html"><span class="pager-dir">Previous</span><span class="pager-title">Predicted values</span></a>
+
+      <a class="pager-next" href="09-prescription.html"><span class="pager-dir">Next</span><span class="pager-title">Exercise prescription</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

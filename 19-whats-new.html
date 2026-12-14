@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>What's new · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page current"><a href="19-whats-new.html" aria-current="page"><span class="nav-num">19</span> What's new</a><div class="nav-sections"><ul>
+<li><a href="#upgrading-from-12-to-13"
+id="toc-upgrading-from-12-to-13">Upgrading from 1.2 to 1.3</a></li>
+<li><a href="#130-beta5" id="toc-130-beta5">1.3.0-beta.5</a></li>
+<li><a href="#130-beta4" id="toc-130-beta4">1.3.0-beta.4</a></li>
+<li><a href="#130-beta3" id="toc-130-beta3">1.3.0-beta.3</a></li>
+<li><a href="#130-beta2" id="toc-130-beta2">1.3.0-beta.2</a></li>
+<li><a href="#130-beta1" id="toc-130-beta1">1.3.0-beta.1</a></li>
+<li><a href="#121" id="toc-121">1.2.1</a></li>
+<li><a href="#120" id="toc-120">1.2.0</a></li>
+</ul></div></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 19 · Reference</p>
+
+    <h1 class="page-title">What's new</h1>
+<p>Releases are listed newest first, with the changes that affect how
+you use Systole. The upgrade notes for moving a site from 1.2 to 1.3 say
+what happens to your averaging and to values already saved.</p>
+<h2 id="upgrading-from-12-to-13">Upgrading from 1.2 to 1.3</h2>
+<ul>
+<li>The first time Systole 1.3 opens your clinical records, it shows
+your current averaging settings beside the PEDAL recommended ones and
+offers <strong>Keep Current Settings</strong>, <strong>Use PEDAL
+Recommended</strong> or <strong>Adjust in Settings</strong>. It asks
+once, and never in Demo mode. A new installation starts on PEDAL
+recommended without asking. See <a href="16-averaging.html">Averaging
+breath data</a>.</li>
+<li><strong>Keep Current Settings</strong> keeps the way 1.2 averaged
+(30-second window centered on each breath, every breath counted equally,
+a value at every breath, recovery centered).</li>
+<li><strong>Rest changes whichever you choose.</strong> Rest is the last
+averaged value before exercise, made only of breaths from before
+exercise. 1.2's Rest could include the first seconds of exercise.</li>
+<li>Saved values don't change until you recalculate a test. Tests
+calculated in 1.2 keep 1.2's rules until you apply your site's averaging
+to them. Recalculated values shift slightly: on 102 de-identified tests
+averaged over 30 seconds with the PEDAL settings, peak VO₂ changed by a
+median of -0.7%. Take care when comparing a recalculated test with older
+ones.</li>
+<li>Breath data that Breeze averaged before export is not averaged
+again. When such a test is recalculated, its Rest uses the new
+rule.</li>
+</ul>
+<h2 id="130-beta5">1.3.0-beta.5</h2>
+<p>December 14, 2026</p>
+<ul>
+<li><strong>Data repairs.</strong> When an update fixes a problem that
+stored wrong values, Systole checks your clinical records once at launch
+and lists the affected tests. You can repair them, flag them for review,
+or leave them, separately for Preliminary, Historical and Verified
+tests. <strong>Settings → Data Repairs</strong> shows past decisions and
+checks again. See <a href="14-data-repairs.html">Data repairs</a>.</li>
+<li>The first repair covers Breeze's "not measured" values: an HR, SpO₂
+or O₂ pulse of 0 read as a measurement, an AT taken outside the exercise
+window, and a slope of 0.000. It changes only values that match what the
+old version would have stored, so a value typed by hand is left
+alone.</li>
+<li>An HR, SpO₂ or O₂ pulse of 0 in breath-by-breath data counts as no
+signal, so it no longer lowers peak HR or shows a resting SpO₂ of 0.
+<strong>Recompute from BxB</strong> clears an old 0.</li>
+<li>The AT is taken only inside the exercise window.</li>
+<li>Recumbent cycle and Other modalities get predictions (using the
+cycle equations) and a default reference. Ages 18.0 to 18.99 get a
+default reference.</li>
+<li>Predictions are removed when an input goes out of range or is
+cleared. A warning shows when the date of service is before the date of
+birth.</li>
+<li>Edits typed right before leaving a test or quitting are saved.
+Saving an MRN that another patient already has asks first.</li>
+<li>The prescription's heart rate reserve and zones are rounded, and the
+report impression's placeholder says what is missing.</li>
+</ul>
+<h2 id="130-beta4">1.3.0-beta.4</h2>
+<p>December 13, 2026</p>
+<ul>
+<li><strong>Merge 2 Patients.</strong> In Admin mode, check two records
+of the same person on the Patients sub-tab to combine them. A preview
+shows both side by side and suggests which to keep. Every test moves to
+the kept record, and verified tests that change are amended with your
+reason and verified again. See <a
+href="10-patients.html">Patients</a>.</li>
+<li><strong>MRN aliases.</strong> The retired record's name and MRN stay
+with the kept one, so imports and searches under them still find the
+patient.</li>
+<li>If both records hold the same study, the copy goes to the Review
+queue as a duplicate, marked <em>from a patient merge</em>.</li>
+<li><strong>Patch Records from a Spreadsheet</strong> (Data Management)
+fills in or corrects network memberships and IDs, sex, gender identity,
+a test's diagnosis and its medications from a CSV file in REDCap column
+names. A preview shows every change first, and a blank cell does not
+clear a value. See <a href="12-bulk-import.html">Bulk Import in
+depth</a>.</li>
+<li>Dragging the exercise window markers on the 9-panel is more reliable
+after the plot redraws.</li>
+</ul>
+<h2 id="130-beta3">1.3.0-beta.3</h2>
+<p>December 11, 2026</p>
+<ul>
+<li><strong>Copy to Clipboard</strong> on the Prescription tab copies a
+confirmed prescription as plain text for the medical record. It leaves
+out the patient's name, MRN, date of birth and test date.</li>
+<li>Each prescription section has its own <strong>Include</strong> box
+in its heading. Unchecking one folds it and keeps its values.</li>
+<li>A confirmed prescription fills the tab, and <strong>Show
+Details</strong> brings the entry sections back, read-only.</li>
+<li>Records shows an <strong>ExRx</strong> pill on tests with a
+confirmed prescription, and an <strong>ExRx</strong> filter chip.</li>
+<li>The Heart Rate section shows Observed and Alternate heart rates in
+two rows. The Budts table matches the FORCE one, with each domain's
+definitions behind its ⓘ.</li>
+<li>The 9-panel shows the averaging settings in use as a short line
+under the method buttons. A method button changes only the method, and
+<strong>Use Site Default</strong> brings in your site's settings.</li>
+<li>Data averaged by the metabolic cart reads <em>Averaged by the
+metabolic cart (30s), shown as exported</em>.</li>
+</ul>
+<h2 id="130-beta2">1.3.0-beta.2</h2>
+<p>December 11, 2026</p>
+<ul>
+<li>Every averaging method uses one Rest rule: the last averaged value
+made only of breaths before Start Exercise, with a full window. It is no
+longer a setting. A test too short before exercise for a full window has
+no Rest.</li>
+<li>1-minute recovery HR and SpO₂ has its own setting, centered or
+trailing, separate from the window position for AT and Peak.</li>
+<li>The <strong>Systole 1.2</strong> quick choice was removed from
+Averaging Settings.</li>
+<li>The Prescription tab was rebuilt as one data entry with a choice of
+output under <strong>Print As</strong>: heart rate zones, an effort
+guide by RPE and talk test (suggested when the patient takes a beta
+blocker or has a pacemaker), or five training zones.</li>
+<li>You can change the target intensity from the one the risk category
+suggests, set the program's start and goal, enter alternate resting or
+peak heart rates, and set zones by heart rate reserve or % of peak heart
+rate.</li>
+<li>Verify asks who is verifying. The name is optional, shown on the
+Verified badge and kept in the test's history.</li>
+<li><code>.pedal</code> files carry the test's status and verifier, so a
+verified test exported and imported elsewhere with <strong>Use status
+from file</strong> stays verified.</li>
+</ul>
+<h2 id="130-beta1">1.3.0-beta.1</h2>
+<p>December 9, 2026</p>
+<ul>
+<li><strong>Extended data.</strong> A test keeps the values another
+source offered that were not applied, with where each came from.
+<strong>Show extended data</strong> shows them in blank boxes, marked.
+<strong>Extended data (n)</strong> on a test, or <strong>Data Management
+→ Apply Extended Data</strong>, fills blanks from them. They are never
+exported or used for predictions unless applied. See <a
+href="04-entering-data.html">Entering CPET data</a>.</li>
+<li>The Review queue offers <strong>Keep as extended data</strong>, and
+Records has a <strong>Has extended data</strong> filter.</li>
+<li><strong>Averaging Settings</strong> (in Settings) let your site
+choose how the 10- to 30-second methods work, with a short explanation
+and picture for each, and <strong>Quick select</strong> buttons for
+PEDAL recommended and MedGraphics (Breeze). Each test records the method
+and settings it was averaged with. See <a
+href="16-averaging.html">Averaging breath data</a>.</li>
+<li>Median of 7 is offered as an averaging method.</li>
+<li>An import asks which averaging method to use when a file doesn't
+state one. A bulk import asks once for all such files.</li>
+<li>An <em>Unaveraged</em> Breeze file's Rest, AT and Peak values are
+recalculated from its breaths with your site's averaging instead of
+being offered as single-breath values. A warning appears when the AT
+values waiting on a test don't fit its AT.</li>
+<li>The report impression gives the VE/VCO₂ slope.</li>
+<li>After a date of birth correction, closed tests keep the age at their
+visit, and the date of birth dialog's <strong>Amend</strong> and
+<strong>Keep</strong> cover only the verified tests it lists.</li>
+</ul>
+<h2 id="121">1.2.1</h2>
+<p>November 2026 (betas 1 to 4 and the release)</p>
+<ul>
+<li><strong>In-app updates.</strong> Install 1.2.1 by hand over 1.2.0.
+Later releases arrive in the app with <strong>Restart to
+update</strong>. Systole saves the open test and backs up your clinical
+records first, and doesn't install if your work could not be saved.</li>
+<li>Patient details belong to the patient record. Name, MRN, date of
+birth, sex and race are taken from the patient for every unverified
+test, and editing a patient or saving a test no longer erases or
+misplaces a test's date of birth or sex.</li>
+<li>A corrected date of birth recalculates age and predictions. If it
+reaches verified tests, Edit Patient lists them with their age and %
+predicted before and after, and offers <strong>Amend Verified
+Tests</strong>, <strong>Keep as Reported</strong> or
+<strong>Cancel</strong>.</li>
+<li>Predictions: a test with no modality gets no predictions (it is no
+longer assumed to be cycle), and an unrecorded race is labelled as
+assumed on the equations that use race.</li>
+<li>Diagnosis: verifying a test records its diagnosis on it, and older
+verified tests without one offer to record it. New Records filter chips:
+<strong>No diagnosis</strong>, <strong>Diagnosis incomplete</strong> and
+<strong>Dx not on test</strong>.</li>
+<li>BxB: work rate, speed and grade are never averaged. The time-down
+table shows every breath or every 10 s, with exact AT, Peak and Peak
+Work rows that match the Exercise tab.</li>
+<li>The user guide is searchable. File names use the local date, and
+Windows backups are dated when they're made.</li>
+<li>On the Mac, closing the window keeps Systole running, and ⌘Q
+quits.</li>
+</ul>
+<h2 id="120">1.2.0</h2>
+<p>October 31, 2026</p>
+<ul>
+<li><strong>Records</strong> is the name for your own list of patients
+and tests. The PEDAL registry is the one in REDCap.</li>
+<li><strong>Test / biologic control subject</strong> on the patient
+keeps calibration and control tests out of REDCap exports, marks them
+with a <strong>Control</strong> badge, and asks the coordinating center
+to remove any already sent.</li>
+<li><strong>Merge Mode</strong> merges every matching file, filling
+blanks and leaving the test's existing values as they are. Review offers
+<strong>Merge</strong> for a duplicate test, and keeps the status the
+import would have applied.</li>
+<li>MedGraphics direct import reads breath data the way Breeze 8.6
+calculates it, so values for new imports differ slightly from earlier
+imports. A test whose MedGraphics record lacks a calculation input fails
+to import with the reason, instead of using a default.</li>
+<li>A predicted peak VO₂ that is not a positive number is marked
+inappropriate, with a note to check height and weight units.</li>
+<li>The REDCap export's age in days is no longer one day short across
+daylight saving time.</li>
+<li>Systole requires macOS 13 (Ventura) or later, or 64-bit Windows 10
+or later.</li>
+</ul>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="18-glossary.html"><span class="pager-dir">Previous</span><span class="pager-title">Glossary</span></a>
+
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

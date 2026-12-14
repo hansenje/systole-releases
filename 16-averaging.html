@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Averaging breath data · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page current"><a href="16-averaging.html" aria-current="page"><span class="nav-num">16</span> Averaging breath data</a><div class="nav-sections"><ul>
+<li><a href="#why-averaging-matters" id="toc-why-averaging-matters">Why
+averaging matters</a></li>
+<li><a href="#averaging-methods" id="toc-averaging-methods">Averaging
+methods</a></li>
+<li><a href="#averaging-settings" id="toc-averaging-settings">Averaging
+settings</a></li>
+<li><a href="#how-rest-at-and-peak-are-taken"
+id="toc-how-rest-at-and-peak-are-taken">How Rest, AT and Peak are
+taken</a></li>
+<li><a href="#averaging-for-each-test"
+id="toc-averaging-for-each-test">Averaging for each test</a></li>
+</ul></div></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 16 · Settings</p>
+
+    <h1 class="page-title">Averaging breath data</h1>
+<p>Systole averages breath-by-breath data before it reads Rest, AT, Peak
+and the 1-minute recovery values from it. The method and the settings in
+<strong>Settings → Averaging Settings</strong> decide those values, and
+each test keeps the averaging it was calculated with. Use this page when
+you set up your site, and when two tests' values don't agree.</p>
+<h2 id="why-averaging-matters">Why averaging matters</h2>
+<p>Single breaths are noisy: one deep breath or one swallow can move VO₂
+by several hundred mL/min. Systole therefore smooths the breaths first
+and picks the summary values from the smoothed data. The averaging
+method and its settings decide which numbers become Rest, AT and Peak. A
+shorter window usually gives a higher peak VO₂, so compare tests that
+were averaged the same way.</p>
+<h2 id="averaging-methods">Averaging methods</h2>
+<p>You choose a method for your site in <strong>Settings → Averaging
+Settings → Default averaging method</strong>, and for one test with the
+method buttons on the BxB tab (see <a
+href="05-breath-data.html">Breath-by-breath data</a>). The buttons use
+the short names in the second column.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Button</th>
+<th>How each averaged value is made</th>
+<th>Typical use</th>
+<th>Settings that apply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>30-second rolling</strong></td>
+<td>30s</td>
+<td>The average of the breaths in a 30-second window.</td>
+<td>The default for new sites, and the PEDAL recommendation.</td>
+<td>All four (below)</td>
+</tr>
+<tr>
+<td><strong>20-second rolling</strong></td>
+<td>20s</td>
+<td>The same, with a 20-second window.</td>
+<td>Following faster changes.</td>
+<td>All four</td>
+</tr>
+<tr>
+<td><strong>15-second rolling</strong></td>
+<td>15s</td>
+<td>The same, with a 15-second window.</td>
+<td>Following faster changes. A Breeze file can state this method.</td>
+<td>All four</td>
+</tr>
+<tr>
+<td><strong>10-second rolling</strong></td>
+<td>10s</td>
+<td>The same, with a 10-second window.</td>
+<td>Following the fastest changes while still smoothing.</td>
+<td>All four</td>
+</tr>
+<tr>
+<td><strong>8-breath mean</strong></td>
+<td>8-breath</td>
+<td>The average of each block of 8 breaths in a row. Blocks don't
+overlap, so there is one value per 8 breaths.</td>
+<td>A Breeze file can state this method.</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Middle 5 of 7</strong></td>
+<td>Mid5/7</td>
+<td>For each breath, that breath and the 3 on either side. For each
+variable, the highest and lowest of the 7 are dropped and the other 5
+averaged.</td>
+<td>A Breeze file can state this method.</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Median of 7</strong></td>
+<td>Median 7</td>
+<td>For each breath, the middle value of the same 7 breaths.</td>
+<td>A Breeze file can state this method.</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Raw (no averaging)</strong></td>
+<td>Raw</td>
+<td>Each breath as recorded.</td>
+<td>Looking at single breaths. Values read from it are noisy.</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The settings apply only to the 10- to 30-second methods. With any
+other method chosen, they are greyed out in Settings.</p>
+<p><img src="img/diagrams/16-breath-count.svg" class="diagram"
+alt="Seven breaths with VO₂ values 1180, 1240, 1030, 1210, 1460, 1225 and 1190 mL/min, the fourth being the point averaged. Middle 5 of 7 drops the highest (1460) and lowest (1030) and averages the other five, giving 1209. Median of 7 takes the middle value of all seven, 1210." /></p>
+<p>In the example above, the 7 breaths around a point have VO₂ values of
+1180, 1240, 1030, 1210, 1460, 1225 and 1190 mL/min. <strong>Middle 5 of
+7</strong> drops 1460 and 1030 and averages the rest: 1209.
+<strong>Median of 7</strong> takes the middle value of all 7: 1210.</p>
+<p>These rules apply to every method:</p>
+<ul>
+<li>Breaths that are physically impossible (for example, VO₂ or VCO₂ of
+zero or less) are left out before averaging. See <a
+href="05-breath-data.html">Breath-by-breath data</a>.</li>
+<li>RER, VE/VO₂ and VE/VCO₂ are calculated from the averaged VO₂, VCO₂
+and VE, not by averaging each breath's ratio.</li>
+<li>Work rate, speed and grade are never averaged. They are settings of
+the ergometer, so each averaged value carries the setting in effect at
+that time.</li>
+</ul>
+<h2 id="averaging-settings">Averaging settings</h2>
+<p>The settings are in <strong>Settings → Averaging Settings</strong>.
+Each one has an <strong>i</strong> button that opens a short explanation
+with a picture. A change is saved as soon as you make it.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+<th>What each choice does</th>
+<th>PEDAL recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Default averaging method</strong></td>
+<td>The eight methods above</td>
+<td>The method used for new tests, and for any test that has no method
+of its own.</td>
+<td>30-second rolling</td>
+</tr>
+<tr>
+<td><strong>Window position</strong></td>
+<td>Centered: either side of each point</td>
+<td>The window covers half its length before each point and half
+after.</td>
+<td>Centered</td>
+</tr>
+<tr>
+<td></td>
+<td>Trailing: the seconds before each point</td>
+<td>The window covers only the seconds leading up to the point. This is
+how MedGraphics (Breeze) averages.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Weighting</strong></td>
+<td>By breath duration (time-weighted)</td>
+<td>For VO₂, VCO₂ and VE, a long breath counts for longer than a short
+one, which gives the true amount per minute over the window.</td>
+<td>By breath duration</td>
+</tr>
+<tr>
+<td></td>
+<td>Every breath counts equally</td>
+<td>Each breath has the same weight, so a run of short, fast breaths can
+pull the average.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>New value every</strong></td>
+<td>Breath</td>
+<td>A new averaged value at every breath.</td>
+<td>Breath</td>
+</tr>
+<tr>
+<td></td>
+<td>10 seconds</td>
+<td>A new averaged value every 10 seconds. This is how Breeze
+reports.</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>1-minute recovery HR and SpO₂</strong></td>
+<td>Centered: either side of 1 minute</td>
+<td>The recovery window is centered on 1 minute after Start
+Recovery.</td>
+<td>Centered</td>
+</tr>
+<tr>
+<td></td>
+<td>Trailing: the seconds before 1 minute</td>
+<td>The recovery window ends at 1 minute after Start Recovery.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Heart rate, SpO₂, tidal volume and end-tidal gases are plain averages
+with either <strong>Weighting</strong> choice.</p>
+<p>Below the settings, <strong>Don't ask about averaging on import. Use
+the default above when a file doesn't state a method.</strong> is off
+unless you tick it. See <a href="#files-that-dont-state-a-method">Files
+that don't state a method</a>.</p>
+<h3 id="window-position">Window position</h3>
+<p><img src="img/diagrams/16-window-position.svg" class="diagram"
+alt="A row of breaths along a time axis with one point marked at 10:00. A 30-second centered window covers 9:45 to 10:15, 15 seconds either side. A 30-second trailing window covers 9:30 to 10:00, the 30 seconds before it." /></p>
+<p>With a 30-second method, the value at 10:00 averages the breaths from
+9:45 to 10:15 when the window is <strong>Centered</strong>, and from
+9:30 to 10:00 when it is <strong>Trailing</strong>. While VO₂ is rising,
+a trailing value at a given time is lower than a centered one, so AT and
+Peak can differ between the two.</p>
+<p>A trailing window with a new value at every breath starts only once a
+full window of breaths has been recorded.</p>
+<h3 id="new-value-every">New value every</h3>
+<p><img src="img/diagrams/16-new-value-every.svg" class="diagram"
+alt="The same averaged VO₂ trace near peak exercise, sampled two ways. Top: a value at every breath, so one falls at the top of the trace and becomes Peak. Bottom: a value every 10 seconds, which can step over the top, so the highest value, and Peak, is the same or a little lower." /></p>
+<p>Peak is the highest averaged VO₂. With a value at every breath, one
+value falls at or very near the top of the averaged trace. With a value
+every 10 seconds, the top can fall between two values, so Peak VO₂ is
+the same or slightly lower.</p>
+<h3 id="1-minute-recovery-hr-and-spo₂">1-minute recovery HR and
+SpO₂</h3>
+<p>This setting is separate from <strong>Window position</strong>, which
+applies to AT and Peak. Heart rate falls quickly after exercise, so
+where the window sits matters.</p>
+<p><img src="img/diagrams/16-recovery.svg" class="diagram"
+alt="Heart rate falling after Start Recovery, with the 1-minute point marked. With a 30-second method, a trailing window covers 30 to 60 seconds of recovery and its average reads higher than the heart rate at 1 minute. A centered window covers 45 to 75 seconds, and its average is close to the heart rate at 1 minute." /></p>
+<p>With a 30-second method, a <strong>Trailing</strong> window covers 30
+to 60 seconds after Start Recovery. Its average reads several beats
+higher than the heart rate at 1 minute, which makes heart rate recovery
+look smaller. A <strong>Centered</strong> window covers 45 to 75
+seconds, and the faster and slower sides balance out.</p>
+<h3 id="quick-select">Quick select</h3>
+<p><strong>Quick select</strong> sets the method and all four settings
+at once. The line under the settings says whether yours match one of
+them ("These are the PEDAL recommended settings.") or are your site's
+own.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Method</th>
+<th>Window position</th>
+<th>Weighting</th>
+<th>New value every</th>
+<th>1-minute recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PEDAL recommended</strong></td>
+<td>30-second rolling</td>
+<td>Centered</td>
+<td>By breath duration</td>
+<td>Breath</td>
+<td>Centered</td>
+</tr>
+<tr>
+<td><strong>MedGraphics (Breeze)</strong></td>
+<td>30-second rolling</td>
+<td>Trailing</td>
+<td>By breath duration</td>
+<td>10 seconds</td>
+<td>Trailing</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>PEDAL recommended</strong> follows the PEDAL Operating
+Definitions v1.0: a 30-second average centered on each breath, with Rest
+from the last 30-second window before exercise. The definitions don't
+state a weighting; Systole weights by breath duration. A new
+installation starts with these settings.</p>
+<p><strong>MedGraphics (Breeze)</strong> matches BreezeSuite's "30
+Second Rolling". Small differences can remain, because Breeze and
+Systole leave out impossible breaths by different rules, and the VE/VCO₂
+slope isn't expected to match.</p>
+<h2 id="how-rest-at-and-peak-are-taken">How Rest, AT and Peak are
+taken</h2>
+<p>Systole averages the breaths first, then reads each summary value
+from the averaged data. The exercise window markers and the AT you set
+decide where it looks (see <a
+href="05-breath-data.html">Breath-by-breath data</a>).</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rest</strong></td>
+<td>The last averaged value before Start Exercise that is made only of
+breaths from before exercise, with a full window. This is the same rule
+for every method and is not a setting. See below.</td>
+</tr>
+<tr>
+<td><strong>AT</strong></td>
+<td>The averaged value nearest the AT time you set. The AT time must be
+inside the exercise window.</td>
+</tr>
+<tr>
+<td><strong>Peak</strong></td>
+<td>The averaged value with the highest VO₂ from Start Exercise to Start
+Recovery, markers included. If two are equal, the earlier one. Peak HR,
+VE, RER and the other peak values are read at that same time, so peak HR
+is the heart rate at peak VO₂, not the highest heart rate of the
+test.</td>
+</tr>
+<tr>
+<td><strong>Peak work</strong></td>
+<td>The highest work rate recorded during exercise (cycle tests). It is
+not averaged and can be at a different time from peak VO₂.</td>
+</tr>
+<tr>
+<td><strong>1-minute recovery HR and SpO₂</strong></td>
+<td>For the 10- to 30-second methods, the average of the breaths in a
+window at 1 minute after Start Recovery, placed by the <strong>1-minute
+recovery HR and SpO₂</strong> setting. For the other methods, the
+averaged value nearest 1 minute.</td>
+</tr>
+<tr>
+<td><strong>VE/VCO₂ slopes</strong></td>
+<td>A straight-line fit of VE against VCO₂ through the averaged values,
+from Start Exercise to AT and from Start Exercise to Start
+Recovery.</td>
+</tr>
+<tr>
+<td><strong>Exercise time</strong></td>
+<td>Start Exercise to Start Recovery.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="rest">Rest</h3>
+<p>Rest is always the last full averaged value before exercise, so it
+follows the method:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Rest is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10- to 30-second methods</td>
+<td>The last full window that ends before Start Exercise. With a
+centered 30-second window, that is roughly the last 30 seconds before
+exercise.</td>
+</tr>
+<tr>
+<td>8-breath mean</td>
+<td>The last full block of 8 breaths before Start Exercise.</td>
+</tr>
+<tr>
+<td>Middle 5 of 7, Median of 7</td>
+<td>The value made from the last 7 breaths before Start Exercise.</td>
+</tr>
+<tr>
+<td>Raw</td>
+<td>The last breath before Start Exercise.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If no full window fits before Start Exercise, Rest is not calculated.
+If Start Exercise isn't set, exercise is taken to start 60 seconds into
+the recording. A test calculated with an older Rest rule keeps it until
+you apply your site's averaging to that test; the line under the BxB
+tab's method buttons then names the rule it used.</p>
+<h3 id="when-the-recording-is-short">When the recording is short</h3>
+<p>If Start Recovery isn't set, Peak is searched for to the end of the
+recording. If the recording stops less than 30 seconds before the
+1-minute point, the recovery values are read at its end. If it stops
+earlier, there are no 1-minute recovery values.</p>
+<h2 id="averaging-for-each-test">Averaging for each test</h2>
+<h3 id="which-averaging-a-test-uses">Which averaging a test uses</h3>
+<p>Each test records the method and settings it was averaged with, and
+so does its <code>.pedal</code> file. A test uses, in order:</p>
+<ol type="1">
+<li>The method chosen for it on the BxB tab and applied, with the
+settings recorded with it.</li>
+<li>Otherwise, the method its file stated.</li>
+<li>Otherwise, your site's default method and settings.</li>
+</ol>
+<p>A test that has its own method keeps its own settings. Changing the
+site's settings later doesn't change it.</p>
+<h3 id="seeing-a-tests-averaging">Seeing a test's averaging</h3>
+<ul>
+<li>On the <strong>Exercise</strong> tab, the CPET Data heading shows
+the averaging in brackets, for example <em>(30s averaging, PEDAL
+recommended)</em>. Hold the pointer over it to see each setting.</li>
+<li>On the <strong>BxB</strong> tab, the method in use is marked on the
+method buttons, and a line under them lists the settings in a few words,
+for example <em>Centered window · time-weighted · every breath · 1-min
+recovery centered</em>.</li>
+</ul>
+<h3 id="changing-one-tests-averaging">Changing one test's averaging</h3>
+<ol type="1">
+<li>Open the test and go to the <strong>BxB</strong> tab.</li>
+<li>Click a method button. The panels show the test averaged that way,
+as a preview. A method button changes only the method; the test's other
+settings stay as they are.</li>
+<li>If the test's settings differ from your site's, each differing
+setting is highlighted in the line under the buttons. Hold the pointer
+over one to see your site's choice. Click <strong>Use Site
+Default</strong> to preview the test with your site's settings. It
+changes the settings, not the method.</li>
+<li>Click <strong>Apply Changes to Test</strong> to recalculate the
+test's summary values with this averaging. Until then nothing is
+saved.</li>
+</ol>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>A verified test is locked. Click <strong>Amend</strong> and give a
+reason before changing its averaging. See <a
+href="06-test-status.html">Test status and verification</a>.</p>
+</div>
+<h3 id="when-you-change-the-site-settings">When you change the site
+settings</h3>
+<p>Changing <strong>Averaging Settings</strong> affects new calculations
+only. <strong>Values already saved on a test don't change.</strong>
+Changing settings can shift AT, Peak, Rest and recovery values slightly,
+so take care when comparing a test with the patient's earlier ones.</p>
+<p>To bring existing tests in line:</p>
+<ul>
+<li>For preliminary tests, a button appears under the settings when some
+with breath data were averaged differently from your new settings, for
+example <strong>Apply 30s averaging (PEDAL recommended) to 4 preliminary
+tests</strong>. Click it and confirm with <strong>Recompute</strong>.
+Their Rest, AT and Peak values are recalculated, replacing any method
+chosen on the BxB tab. A test open with unsaved changes is skipped.</li>
+<li>For historical tests, or to see every change first, use <strong>Data
+Management → Recalculate Summaries from Breath Data</strong>. It
+previews each test and value before changing anything, and uses each
+test's own recorded method and settings (your site's when a test has
+none). See <a href="12-bulk-import.html">Bulk Import in depth</a>.</li>
+<li>For one test, open it, and on the BxB tab click your site's method
+button and, if it appears, <strong>Use Site Default</strong>. Then click
+<strong>Apply Changes to Test</strong>. <strong>Recompute from
+BxB</strong> on the Exercise tab recalculates with the test's own
+averaging instead (<a href="04-entering-data.html">Entering CPET
+data</a>).</li>
+</ul>
+<p>Verified and amended tests, and tests whose breath data the metabolic
+cart already averaged, are never changed by these bulk options.</p>
+<h3 id="breath-data-averaged-by-the-metabolic-cart">Breath data averaged
+by the metabolic cart</h3>
+<p>A Breeze <code>.sum</code> file exported with a method other than
+<em>Unaveraged</em> holds breath data that Breeze has already averaged.
+Systole does not average them again. On the BxB tab the method buttons
+are locked and the line reads, for example, <em>Averaged by the
+metabolic cart (30s), shown as exported</em>. The Exercise tab heading
+reads <em>(30s averaging by the metabolic cart)</em>.</p>
+<h3 id="files-that-dont-state-a-method">Files that don't state a
+method</h3>
+<p>When an imported file has summary or breath data but doesn't say how
+it was averaged, Systole asks which method to use (<strong>Averaging
+method not stated</strong>). In a bulk import it asks once, and your
+answer covers every such file in that import. Tick <strong>Don't ask
+again</strong> in that dialog, or the matching box in <strong>Averaging
+Settings</strong>, to use the site default without asking.</p>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="15-site-setup.html"><span class="pager-dir">Previous</span><span class="pager-title">Setting up your site</span></a>
+
+      <a class="pager-next" href="17-maintenance.html"><span class="pager-dir">Next</span><span class="pager-title">Backups, updates and troubleshooting</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

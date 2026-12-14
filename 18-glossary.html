@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Glossary · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page current"><a href="18-glossary.html" aria-current="page"><span class="nav-num">18</span> Glossary</a><div class="nav-sections"><ul>
+<li><a href="#terms" id="toc-terms">Terms</a></li>
+<li><a href="#abbreviations"
+id="toc-abbreviations">Abbreviations</a></li>
+</ul></div></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 18 · Reference</p>
+
+    <h1 class="page-title">Glossary</h1>
+<p>The terms Systole uses for its own features are listed
+alphabetically, each with a link to the page that explains it.
+Abbreviations used in the app are listed at the end.</p>
+<h2 id="terms">Terms</h2>
+<p><strong>.pedal file</strong>: Systole's own file for one test. It
+carries the patient's details, the CPET values, breath-by-breath data if
+any, the report text, the exercise prescription, the test's status and
+its averaging. Use it to move a test between Systole installations. See
+<a href="13-exporting.html">Exporting and REDCap</a>.</p>
+<p><strong>.sum file</strong>: the summary file exported by Breeze
+(MedGraphics) software for one test, sometimes with its breath-by-breath
+data. See <a href="11-importing.html">Importing tests</a>.</p>
+<p><strong>Admin mode</strong>: a mode on the Records tab, turned on
+with <strong>Admin</strong>, that adds checkboxes for deleting tests or
+patients, reassigning tests and merging two patients. See <a
+href="10-patients.html">Patients</a>.</p>
+<p><strong>Amended</strong>: the status of a verified test that has been
+unlocked with <strong>Amend</strong> for correction. You give a reason,
+which is kept in the test's history. Verify the test again when you are
+done. See <a href="06-test-status.html">Test status and
+verification</a>.</p>
+<p><strong>Apply Changes to Test</strong>: the button on the BxB tab
+that saves your changes to the averaging method, the AT or the exercise
+window. Until you click it, those changes are only a preview. See <a
+href="05-breath-data.html">Breath-by-breath data</a>.</p>
+<p><strong>Averaging method</strong>: how Systole smooths
+breath-by-breath data before reading Rest, AT and Peak from it, for
+example 30-second rolling or Median of 7. Each test keeps the method it
+was calculated with. See <a href="16-averaging.html">Averaging breath
+data</a>.</p>
+<p><strong>Averaging settings</strong>: your site's choices for how the
+10- to 30-second methods work: window position, weighting, how often a
+value is calculated, and where the 1-minute recovery window sits. See <a
+href="16-averaging.html#averaging-settings">Averaging breath
+data</a>.</p>
+<p><strong>Carried forward</strong>: a value filled in from an earlier
+visit rather than entered on this one. Diagnosis and ICD / Pacemaker can
+be carried forward. See <a href="04-entering-data.html">Entering CPET
+data</a>.</p>
+<p><strong>Clinical mode</strong>: the mode that works with your real
+patient records. Compare Demo mode. See <a
+href="01-welcome.html">Welcome to Systole</a>.</p>
+<p><strong>Control subject</strong>: a person whose tests are
+calibration runs or biologic controls rather than patient tests. Ticking
+<strong>Test / biologic control subject</strong> on the patient keeps
+their tests out of REDCap exports. See <a
+href="10-patients.html">Patients</a>.</p>
+<p><strong>Current diagnosis</strong>: the patient's diagnosis today,
+shown in Records and used to start new tests. Each test also keeps the
+diagnosis that applied on its own date. See <a
+href="04-entering-data.html">Entering CPET data</a>.</p>
+<p><strong>Data repair</strong>: a check Systole runs after an update
+that fixed a problem which had stored wrong values. It lists the
+affected tests and lets you repair them, flag them for review, or leave
+them. See <a href="14-data-repairs.html">Data repairs</a>.</p>
+<p><strong>Data repair review</strong>: the Records filter that lists
+tests a data repair flagged for review instead of repairing. See <a
+href="14-data-repairs.html">Data repairs</a>.</p>
+<p><strong>Delete-requested record</strong>: an entry Systole adds to
+the next REDCap export to ask the PEDAL coordinating center to remove a
+test that is already in REDCap, for example after its patient is marked
+as a control subject. See <a href="13-exporting.html">Exporting and
+REDCap</a>.</p>
+<p><strong>Demo mode</strong>: the mode that works with a separate set
+of fictional patients for training and trying things out. Changes made
+in Demo mode do not affect your clinical records. See <a
+href="01-welcome.html">Welcome to Systole</a>.</p>
+<p><strong>Dry Run</strong>: a Bulk Import button that runs the import
+with your settings, reports what would happen to each file, then undoes
+it, so nothing is saved. See <a href="12-bulk-import.html">Bulk Import
+in depth</a>.</p>
+<p><strong>Duplicates</strong>: the Bulk Import setting for a file that
+matches a test already in Systole: <strong>Review</strong>,
+<strong>Skip</strong> or <strong>Overwrite</strong>. A verified test is
+never overwritten. It goes to the Review queue. See <a
+href="12-bulk-import.html">Bulk Import in depth</a>.</p>
+<p><strong>Exercise window</strong>: the part of the recording between
+the <strong>Start Exercise</strong> and <strong>Start Recovery</strong>
+markers on the BxB tab. Peak and AT are looked for inside it, and Rest
+just before it. See <a href="05-breath-data.html">Breath-by-breath
+data</a>.</p>
+<p><strong>Extended data</strong>: values another source offered for a
+test that Systole kept but did not apply, each with the file it came
+from. They are never exported, used for predictions or saved into the
+test unless you apply them. See <a href="04-entering-data.html">Entering
+CPET data</a>.</p>
+<p><strong>Fill Missing from BxB</strong>: an Exercise tab button that
+calculates summary values from the test's breath-by-breath data and
+fills only the empty fields. Compare Recompute from BxB. See <a
+href="04-entering-data.html">Entering CPET data</a>.</p>
+<p><strong>Flag for Review</strong>: a choice in the data repair dialog
+that changes no values and lists the selected tests under <strong>Data
+repair review</strong> in Records, for you to check by hand. See <a
+href="14-data-repairs.html">Data repairs</a>.</p>
+<p><strong>Historical</strong>: the status for older tests brought in
+mainly for trend charts. Historical tests are left out of REDCap exports
+unless you tick <strong>Include historical tests</strong>. See <a
+href="06-test-status.html">Test status and verification</a>.</p>
+<p><strong>Merge 2 Patients</strong>: an Admin mode action that combines
+two records of the same person into one. See <a
+href="10-patients.html">Patients</a>.</p>
+<p><strong>Merge Mode</strong>: a Bulk Import option for files that add
+data to tests you already have. It fills the test's blanks and leaves
+existing values as they are. See <a href="12-bulk-import.html">Bulk
+Import in depth</a>.</p>
+<p><strong>Metabolic cart averaging</strong>: breath data that Breeze
+had already averaged when it exported the file. Systole shows and uses
+it as exported and does not average it again. See <a
+href="16-averaging.html#breath-data-averaged-by-the-metabolic-cart">Averaging
+breath data</a>.</p>
+<p><strong>MRN alias</strong>: an earlier MRN kept on a patient after
+two records were merged, so imports and searches under the old MRN still
+find the patient. See <a href="10-patients.html">Patients</a>.</p>
+<p><strong>MRN Digit Length</strong>: a site setting that tells Systole
+how many digits your MRNs have, so an MRN with or without leading zeros
+matches the same patient. See <a href="15-site-setup.html">Setting up
+your site</a>.</p>
+<p><strong>Name alias</strong>: another spelling of a patient's name,
+kept in <strong>Also Known As</strong> so imports and searches under
+that spelling find the patient. See <a
+href="10-patients.html">Patients</a>.</p>
+<p><strong>Needs Re-Export</strong>: tests already sent to REDCap whose
+values have changed since, so the copy in REDCap is out of date. The
+REDCap export dialog has a <strong>Needs Re-Export</strong> button that
+selects them. See <a href="13-exporting.html">Exporting and
+REDCap</a>.</p>
+<p><strong>PEDAL recommended</strong>: the averaging settings that
+follow the PEDAL Operating Definitions. A new installation starts with
+them. See <a href="16-averaging.html#quick-select">Averaging breath
+data</a>.</p>
+<p><strong>PEDAL registry</strong>: the PEDAL Network's REDCap project
+that sites send their tests to. Your own list of patients and tests in
+Systole is called Records. See <a href="13-exporting.html">Exporting and
+REDCap</a>.</p>
+<p><strong>PEDAL Site ID</strong>: the number the PEDAL coordinating
+center gives your site. It starts every REDCap record ID, and REDCap
+export is blocked until it is set. See <a
+href="15-site-setup.html">Setting up your site</a>.</p>
+<p><strong>Pending</strong>: a REDCap export batch you have downloaded
+but not yet confirmed. Click <strong>Confirm</strong> once the REDCap
+import worked, or <strong>Reject</strong> if it failed. See <a
+href="13-exporting.html">Exporting and REDCap</a>.</p>
+<p><strong>Preliminary</strong>: the status of a test still being
+entered or not yet reviewed. It can be edited freely. See <a
+href="06-test-status.html">Test status and verification</a>.</p>
+<p><strong>Protocol mapping</strong>: the link between your lab's name
+for an exercise protocol and its REDCap protocol code. Every protocol in
+a test must be mapped before the test can be exported. See <a
+href="15-site-setup.html">Setting up your site</a>.</p>
+<p><strong>Recalculate Summaries from Breath Data</strong>: a Data
+Management tool that recalculates Rest, AT and Peak from breath data for
+many preliminary or historical tests at once, with a preview first. See
+<a href="12-bulk-import.html">Bulk Import in depth</a>.</p>
+<p><strong>Recompute from BxB</strong>: an Exercise tab button that
+recalculates every summary value the test's breath data can give,
+replacing what is there. Compare Fill Missing from BxB. See <a
+href="04-entering-data.html">Entering CPET data</a>.</p>
+<p><strong>Records</strong>: Systole's list of your patients and tests,
+on this computer, and the tab that shows it. See <a
+href="03-records.html">Finding patients and tests</a>.</p>
+<p><strong>Reference</strong>: the prediction equation chosen to compare
+a test with, used in the report. If you don't choose one, the site
+default for the patient's age is used. See <a
+href="07-predicted-values.html">Predicted values</a>.</p>
+<p><strong>Review queue</strong>: the <strong>Review</strong> sub-tab in
+Records, where Systole puts imports that need your decision, such as a
+patient who only partly matches or a test that may be a duplicate. It
+appears only when something is waiting. See <a
+href="11-importing.html">Importing tests</a>.</p>
+<p><strong>Status colors</strong>: the green, yellow and red dots on the
+Reference tab. Green means the equation is appropriate for this patient,
+yellow means use it with caution, and red means it is not appropriate.
+See <a href="07-predicted-values.html">Predicted values</a>.</p>
+<p><strong>Superseded record</strong>: an entry Systole adds to the next
+REDCap export when a test already in REDCap moves to another patient, so
+the coordinating center can remove the old copy. See <a
+href="13-exporting.html">Exporting and REDCap</a>.</p>
+<p><strong>Use Site Default</strong>: a button on the BxB tab, shown
+when a test's averaging settings differ from your site's. It previews
+the test with your site's settings until you apply them. See <a
+href="16-averaging.html#changing-one-tests-averaging">Averaging breath
+data</a>.</p>
+<p><strong>Use status from file</strong>: a Bulk Import option that
+gives each <code>.pedal</code> file the status it carries (Preliminary,
+Historical or Verified) instead of the one chosen for the import. See <a
+href="12-bulk-import.html">Bulk Import in depth</a>.</p>
+<p><strong>Verified</strong>: the status of a test a clinician has
+reviewed and signed off. Its values are locked until someone amends it
+with a reason. See <a href="06-test-status.html">Test status and
+verification</a>.</p>
+<p><strong>Working draft</strong>: your unsaved changes on the BxB tab
+(averaging method, AT, exercise window). They show on the plots but
+change nothing until you click <strong>Apply Changes to Test</strong>.
+See <a href="05-breath-data.html">Breath-by-breath data</a>.</p>
+<h2 id="abbreviations">Abbreviations</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Abbreviation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AT</td>
+<td>Anaerobic threshold</td>
+</tr>
+<tr>
+<td>ATS</td>
+<td>American Thoracic Society (spirometry grades and codes)</td>
+</tr>
+<tr>
+<td>BMI</td>
+<td>Body mass index</td>
+</tr>
+<tr>
+<td>BP, SBP, DBP</td>
+<td>Blood pressure, systolic, diastolic</td>
+</tr>
+<tr>
+<td>BxB</td>
+<td>Breath-by-breath</td>
+</tr>
+<tr>
+<td>CNU</td>
+<td>Collaborating network (ACTION, NPC-QIC, FON, PC4 Family,
+SV-ONE)</td>
+</tr>
+<tr>
+<td>CPET</td>
+<td>Cardiopulmonary exercise testing</td>
+</tr>
+<tr>
+<td>DOB</td>
+<td>Date of birth</td>
+</tr>
+<tr>
+<td>DOS</td>
+<td>Date of service (the test date)</td>
+</tr>
+<tr>
+<td>Dx</td>
+<td>Diagnosis</td>
+</tr>
+<tr>
+<td>ECG</td>
+<td>Electrocardiogram</td>
+</tr>
+<tr>
+<td>ExRx</td>
+<td>Exercise prescription</td>
+</tr>
+<tr>
+<td>FEF 25-75%</td>
+<td>Forced expiratory flow between 25% and 75% of FVC</td>
+</tr>
+<tr>
+<td>FEV₁</td>
+<td>Forced expiratory volume in 1 second</td>
+</tr>
+<tr>
+<td>FVC</td>
+<td>Forced vital capacity</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>Heart rate</td>
+</tr>
+<tr>
+<td>ICD</td>
+<td>Implantable cardioverter-defibrillator</td>
+</tr>
+<tr>
+<td>METS</td>
+<td>Metabolic equivalents</td>
+</tr>
+<tr>
+<td>MRN</td>
+<td>Medical record number</td>
+</tr>
+<tr>
+<td>O₂ pulse</td>
+<td>Oxygen pulse (VO₂ divided by heart rate)</td>
+</tr>
+<tr>
+<td>OUES</td>
+<td>Oxygen uptake efficiency slope</td>
+</tr>
+<tr>
+<td>PC4</td>
+<td>Pediatric Cardiac Critical Care Consortium</td>
+</tr>
+<tr>
+<td>PETCO₂, PETO₂</td>
+<td>End-tidal carbon dioxide, end-tidal oxygen</td>
+</tr>
+<tr>
+<td>PFT</td>
+<td>Pulmonary function test (spirometry)</td>
+</tr>
+<tr>
+<td>RER</td>
+<td>Respiratory exchange ratio</td>
+</tr>
+<tr>
+<td>RPE</td>
+<td>Rating of perceived exertion</td>
+</tr>
+<tr>
+<td>RR</td>
+<td>Respiratory rate</td>
+</tr>
+<tr>
+<td>SpO₂</td>
+<td>Oxygen saturation by pulse oximetry</td>
+</tr>
+<tr>
+<td>VCO₂</td>
+<td>Carbon dioxide output</td>
+</tr>
+<tr>
+<td>VD/VT</td>
+<td>Dead space to tidal volume ratio</td>
+</tr>
+<tr>
+<td>VE</td>
+<td>Minute ventilation</td>
+</tr>
+<tr>
+<td>VE/VCO₂, VE/VO₂</td>
+<td>Ventilatory equivalents for carbon dioxide and for oxygen</td>
+</tr>
+<tr>
+<td>VO₂</td>
+<td>Oxygen uptake</td>
+</tr>
+</tbody>
+</table>
+</div>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="17-maintenance.html"><span class="pager-dir">Previous</span><span class="pager-title">Backups, updates and troubleshooting</span></a>
+
+      <a class="pager-next" href="19-whats-new.html"><span class="pager-dir">Next</span><span class="pager-title">What's new</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

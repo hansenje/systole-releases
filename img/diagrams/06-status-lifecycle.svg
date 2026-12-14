@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t">
+  <title id="t">Test status lifecycle. A new test, or one imported as Preliminary, starts as Preliminary. A test imported as Historical starts as Historical. A test imported as Verified starts as Verified. Verify moves a Preliminary or Historical test to Verified. Amend, with a reason, moves a Verified test to Amended. Verify moves an Amended test back to Verified. Bulk Import's Overwrite can switch a test between Preliminary and Historical.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0E4B6E"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- entry points -->
+    <text x="10" y="77" font-size="13" fill="#5b6876">New test, or</text>
+    <text x="10" y="93" font-size="13" fill="#5b6876">imported as Preliminary</text>
+    <line x1="160" y1="81" x2="186" y2="81" stroke="#0E4B6E" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="10" y="229" font-size="13" fill="#5b6876">Imported as Historical</text>
+    <line x1="160" y1="225" x2="186" y2="225" stroke="#0E4B6E" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="465" y="22" font-size="13" fill="#5b6876" text-anchor="middle">Imported as Verified</text>
+    <line x1="465" y1="29" x2="465" y2="53" stroke="#0E4B6E" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- states -->
+    <rect x="190" y="56" width="130" height="50" rx="8" fill="#f6f8fa" stroke="#EF7D1A" stroke-width="2"/>
+    <text x="255" y="86" font-size="15" font-weight="600" fill="#1d2733" text-anchor="middle">Preliminary</text>
+    <rect x="190" y="200" width="130" height="50" rx="8" fill="#f6f8fa" stroke="#7E2C8D" stroke-width="2"/>
+    <text x="255" y="230" font-size="15" font-weight="600" fill="#1d2733" text-anchor="middle">Historical</text>
+    <rect x="400" y="56" width="130" height="50" rx="8" fill="#eef4f8" stroke="#4F8C1F" stroke-width="2"/>
+    <text x="465" y="86" font-size="15" font-weight="600" fill="#1d2733" text-anchor="middle">Verified</text>
+    <rect x="610" y="56" width="130" height="50" rx="8" fill="#f6f8fa" stroke="#A72D1E" stroke-width="2"/>
+    <text x="675" y="86" font-size="15" font-weight="600" fill="#1d2733" text-anchor="middle">Amended</text>
+
+    <!-- Preliminary to Verified -->
+    <line x1="320" y1="81" x2="396" y2="81" stroke="#0E4B6E" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="358" y="72" font-size="13" fill="#1d2733" text-anchor="middle">Verify</text>
+    <!-- Historical to Verified -->
+    <path d="M320,225 L440,225 L440,110" fill="none" stroke="#0E4B6E" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="378" y="216" font-size="13" fill="#1d2733" text-anchor="middle">Verify</text>
+    <!-- Verified to Amended -->
+    <line x1="530" y1="81" x2="606" y2="81" stroke="#0E4B6E" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="568" y="72" font-size="13" fill="#1d2733" text-anchor="middle">Amend</text>
+    <text x="568" y="98" font-size="12" fill="#5b6876" text-anchor="middle">with a reason</text>
+    <!-- Amended back to Verified -->
+    <path d="M675,106 L675,150 L490,150 L490,110" fill="none" stroke="#0E4B6E" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="582" y="170" font-size="13" fill="#1d2733" text-anchor="middle">Verify again</text>
+
+    <!-- footnote -->
+    <text x="10" y="288" font-size="13" fill="#5b6876">Bulk Import's Overwrite can switch a test between Preliminary and Historical.</text>
+  </g>
+</svg>

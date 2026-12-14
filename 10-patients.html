@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Patients · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page current"><a href="10-patients.html" aria-current="page"><span class="nav-num">10</span> Patients</a><div class="nav-sections"><ul>
+<li><a href="#creating-a-patient" id="toc-creating-a-patient">Creating a
+patient</a></li>
+<li><a href="#editing-a-patient" id="toc-editing-a-patient">Editing a
+patient</a></li>
+<li><a href="#control-subjects" id="toc-control-subjects">Control
+subjects</a></li>
+<li><a href="#name-and-mrn-aliases" id="toc-name-and-mrn-aliases">Name
+and MRN aliases</a></li>
+<li><a href="#admin-mode" id="toc-admin-mode">Admin mode</a></li>
+<li><a href="#merging-two-patients"
+id="toc-merging-two-patients">Merging two patients</a></li>
+</ul></div></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 10 · Managing records</p>
+
+    <h1 class="page-title">Patients</h1>
+<p>Each test in Systole belongs to a patient, and the patient record
+holds what stays the same from visit to visit: name, MRN, date of birth,
+sex, race, ethnicity and network IDs.</p>
+<h2 id="creating-a-patient">Creating a patient</h2>
+<ol type="1">
+<li>On the <strong>Records</strong> tab, click <strong>+ New
+Patient</strong>.</li>
+<li>Fill in the form (see the table below).</li>
+<li>Click <strong>Save Patient</strong>.</li>
+</ol>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MRN</td>
+<td>Required. If another patient already has this MRN, Systole warns
+you: two patients with one MRN make imports link to the wrong one.
+<strong>Save Anyway</strong> saves it regardless. If it is the same
+person, cancel and use the existing patient, or merge the two.</td>
+</tr>
+<tr>
+<td>First Name, Last Name</td>
+<td></td>
+</tr>
+<tr>
+<td>Date of Birth</td>
+<td>Marked required. Each test's age is calculated from it and the
+test's date of service.</td>
+</tr>
+<tr>
+<td>PEDAL #</td>
+<td>Assigned by Systole. Read-only.</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Male or Female. Marked required, because the prediction equations
+need it.</td>
+</tr>
+<tr>
+<td>Race</td>
+<td>White / Caucasian, Black / African American, Native American, Asian,
+Pacific Islander / Hawaiian, Other (asks for a description) or
+Unknown.</td>
+</tr>
+<tr>
+<td>Hispanic / Latino</td>
+<td>Yes or No, with nothing selected at first. Some prediction equations
+use it.</td>
+</tr>
+<tr>
+<td>Gender</td>
+<td>Cisgender, Transgender, Other (asks for a description) or Unknown.
+Separate from sex.</td>
+</tr>
+<tr>
+<td>Diagnosis</td>
+<td>The patient's current diagnosis, from a list of 18. Some choices ask
+follow-up questions: Fontan asks for ventricular morphology and
+fenestration status, tetralogy of Fallot for the most recent repair,
+coronary artery abnormality for its type. "Other" asks for a
+description.</td>
+</tr>
+<tr>
+<td>CNU Network IDs</td>
+<td>Tick each network the patient belongs to (ACTION, NPC-QIC, FON, PC4
+Family, SV-ONE) and type the ID in the box that appears. Tick
+<strong>Not aware of any CNU ID</strong> when that applies.</td>
+</tr>
+<tr>
+<td>Test / biologic control subject</td>
+<td>In the <strong>PEDAL Registry</strong> section. See <a
+href="#control-subjects">Control subjects</a>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="leaving-an-answer-blank">Leaving an answer blank</h3>
+<p>Hispanic / Latino, race and gender each distinguish "not asked" from
+a recorded answer. Record only what you know.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>You choose</th>
+<th>REDCap receives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hispanic / Latino left blank</td>
+<td>Unknown (<code>99</code>)</td>
+</tr>
+<tr>
+<td>Hispanic / Latino <strong>No</strong></td>
+<td>No. This states that the patient is not Hispanic or Latino.</td>
+</tr>
+<tr>
+<td>Race left on "Select..."</td>
+<td>Blank</td>
+</tr>
+<tr>
+<td>Race <strong>Unknown</strong></td>
+<td>Unknown (<code>99</code>)</td>
+</tr>
+<tr>
+<td>Gender left blank</td>
+<td>Blank</td>
+</tr>
+<tr>
+<td>Gender <strong>Unknown</strong></td>
+<td>Unknown (<code>99</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <strong>Clear</strong> link beside Hispanic / Latino and beside
+Gender returns the field to blank after a mis-click.</p>
+<h2 id="editing-a-patient">Editing a patient</h2>
+<p>Open the patient's details in any of these ways:</p>
+<ul>
+<li>On the <strong>Records</strong> tab, click <strong>Edit
+Patient</strong> and choose the patient.</li>
+<li>Double-click the patient's row on the <strong>Patients</strong>
+sub-tab.</li>
+<li>Select a test and click its <strong>Profile</strong> button.</li>
+<li>With a test open, click <strong>Edit Patient</strong> in the summary
+bar.</li>
+</ul>
+<p>Change what you need and click <strong>Save Patient</strong>.</p>
+<h3 id="what-an-edit-changes-on-the-patients-tests">What an edit changes
+on the patient's tests</h3>
+<p>Name, MRN, date of birth, sex and race belong to the patient. When
+you save a change to any of them, Systole copies it to every
+Preliminary, Historical and Amended test of that patient, including a
+test you have open, and recalculates their predictions. A new date of
+birth also recalculates each test's age.</p>
+<p>Verified tests are not changed without asking, because sex, race and
+age feed the predicted values on a signed-off report.</p>
+<ul>
+<li>Date of birth: before saving, Systole lists each verified test with
+its age before and after and, where it can, the % predicted peak VO₂
+before and after. Choose <strong>Amend Verified Tests</strong> (you give
+a reason, and the tests take the new date of birth and the rest of your
+edit), <strong>Keep as Reported</strong> (the patient is saved; the
+verified tests keep what they were verified with) or
+<strong>Cancel</strong> (nothing is saved).</li>
+<li>Any other identity change: Systole saves the patient, then lists the
+verified tests that kept the old values and offers to amend them.
+<strong>Amend Them</strong> asks for a reason. If you decline, the
+patient record is corrected and the verified tests keep what was
+reported.</li>
+</ul>
+<p>Amended tests stay Amended until you verify them again (see <a
+href="06-test-status.html">Test status and verification</a>).</p>
+<h3 id="the-diagnosis">The diagnosis</h3>
+<p>The diagnosis on the patient record is the current one, which new
+tests start with. Each test keeps the diagnosis that applied on its own
+date, so the patient's diagnosis is never copied onto older tests.</p>
+<p>When you open Edit Patient from an open test, the diagnosis is shown
+read-only, because inside a test the diagnosis means that visit's.
+<strong>Edit this test's diagnosis</strong> takes you to the test's own
+diagnosis instead. Editing the diagnosis on the patient's latest test
+also updates the patient's current diagnosis. See <a
+href="04-entering-data.html">Entering CPET data</a>.</p>
+<h3 id="values-filled-in-from-an-import">Values filled in from an
+import</h3>
+<p>When an imported file has a date of birth, sex, race or ethnicity and
+the patient record is blank for it, Systole fills the record in from the
+file. An import never replaces a value already on the patient
+record.</p>
+<h2 id="control-subjects">Control subjects</h2>
+<p>Calibration runs and biologic-control tests are not patients, but
+imports bring them in with real tests. To mark one, open the subject's
+details, tick <strong>Test / biologic control subject</strong> in the
+<strong>PEDAL Registry</strong> section and click <strong>Save
+Patient</strong>. The mark applies to all of the subject's tests:</p>
+<ul>
+<li>The subject and each test show a yellow <strong>Control</strong> tag
+on both Records lists, and the <strong>Control</strong> chip lists
+them.</li>
+<li>Their tests are never offered for REDCap export. The export summary
+says how many control subjects were left out.</li>
+<li>Downloading a <code>.pedal</code> file for one of their tests asks
+you first.</li>
+<li>Any of their tests already submitted to REDCap get a delete request
+on the next export, so the coordinating center can remove them. See <a
+href="13-exporting.html">Exporting and REDCap</a>.</li>
+</ul>
+<p>Unticking the box withdraws any delete request that hasn't been
+exported yet. A request that has already gone out stays with the
+coordinating center. Tell them if it was a mistake.</p>
+<h2 id="name-and-mrn-aliases">Name and MRN aliases</h2>
+<p>An alias is another name or MRN the same patient is known by. Aliases
+appear under <strong>Also Known As</strong> in the patient's
+details.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Alias</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>You link an imported test whose name is spelled differently from the
+patient's. The <strong>Which spelling is current?</strong> dialog asks
+which name to keep; the other becomes an alias.</td>
+</tr>
+<tr>
+<td>MRN</td>
+<td>You merge two patients. The MRN the kept record gives up stays on it
+as an alias.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img src="img/02-name-choice.png"
+alt="The Which spelling is current? dialog, offering the name in Records or the incoming spelling" /></p>
+<p>Aliases affect imports and searches:</p>
+<ul>
+<li>An import with an aliased name and the patient's MRN, or with an
+aliased MRN, links to the patient without going to Review.</li>
+<li>Searching for an alias on either Records list finds the patient. The
+Patient column adds <code>aka</code> and the alias so you can see why
+the row matched.</li>
+</ul>
+<p>To remove an alias, click the × on its tag. Later imports under that
+name or MRN go to Review again.</p>
+<div class="note">
+<div class="title">
+<p>Note</p>
+</div>
+<p>Changing a name doesn't combine two records. If one person has two
+patient records, merge them (see <a href="#merging-two-patients">Merging
+two patients</a>).</p>
+</div>
+<h2 id="admin-mode">Admin mode</h2>
+<p>Admin mode adds bulk tools to the Records lists.</p>
+<p><img src="img/02-registry-admin-mode.png"
+alt="Admin mode: a checkbox column, the selected count, and the Delete Selected and Reassign to Patient... buttons" /></p>
+<ol type="1">
+<li>Click <strong>Admin</strong> on the Records tab and click
+<strong>Enable</strong>.</li>
+<li>Systole saves a safety copy of all your records. If it can't, it
+tells you, and you can go on without one or stop.</li>
+<li>The button changes to <strong>Exit Admin</strong>. Each row gets a
+checkbox, and a toolbar shows how many rows are selected.</li>
+</ol>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Sub-tab</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Delete Selected</strong></td>
+<td>Tests or Patients</td>
+<td>Deletes the selected tests, or the selected patients with all of
+their tests and breath-by-breath data.</td>
+</tr>
+<tr>
+<td><strong>Reassign to Patient...</strong></td>
+<td>Tests</td>
+<td>Moves the selected tests to the patient you choose. A verified test
+among them needs one reason and becomes Amended.</td>
+</tr>
+<tr>
+<td><strong>Merge 2 Patients...</strong></td>
+<td>Patients</td>
+<td>Combines two records of the same person. See <a
+href="#merging-two-patients">Merging two patients</a>.</td>
+</tr>
+<tr>
+<td><strong>Restore Pre-Admin Snapshot</strong></td>
+<td>Either</td>
+<td>Puts all patients and tests back as they were when you turned on
+Admin mode. Systole shows what will change and restarts.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Click <strong>Exit Admin</strong> to leave Admin mode. This clears
+your selections.</p>
+<div class="warning">
+<div class="title">
+<p>Warning</p>
+</div>
+<p><strong>Restore Pre-Admin Snapshot</strong> is the only undo for
+Admin mode. It undoes everything since you entered Admin mode, not only
+the last action. There is no snapshot if saving one failed when you
+entered. Settings → Database Management has <strong>Restore Last Admin
+Snapshot</strong> for the most recent one.</p>
+</div>
+<h3 id="reassigning-a-test-that-is-already-in-redcap">Reassigning a test
+that is already in REDCap</h3>
+<p>A test's REDCap record ID includes its patient, so moving a test to
+another patient leaves its old REDCap record behind. When you reassign a
+test whose export was confirmed, Systole adds a "superseded" row to your
+next REDCap export so the coordinating center can remove the old record.
+A message confirms how many were queued. See <a
+href="13-exporting.html">Exporting and REDCap</a>.</p>
+<h2 id="merging-two-patients">Merging two patients</h2>
+<p>Use a merge when one person has two patient records, for example
+after being registered twice or imported under two MRNs.</p>
+<ol type="1">
+<li>Click <strong>Admin</strong> and go to the <strong>Patients</strong>
+sub-tab.</li>
+<li>Tick exactly the two records.</li>
+<li>Click <strong>Merge 2 Patients...</strong>. The dialog shows both
+records side by side.</li>
+<li>Choose the record to keep. Systole suggests the one whose tests are
+already in REDCap, because each test that moves gets a new REDCap record
+ID. The dialog says how many REDCap records each choice would
+supersede.</li>
+<li>Check the <strong>Patient details</strong> table. Where the two
+records disagree, the kept value stays unless you tick <strong>Use the
+retired value</strong>.</li>
+<li>Leave <strong>Keep the retired name and MRN as aliases
+(AKA)</strong> ticked unless you have a reason not to.</li>
+<li>If any verified test will change, type a reason.</li>
+<li>Click <strong>Merge into #<em>n</em></strong> and confirm.</li>
+</ol>
+<h3 id="what-a-merge-does-with-each-kind-of-information">What a merge
+does with each kind of information</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Information</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kept record</td>
+<td>Stays, with its PEDAL #. Its blanks are filled from the retired
+record (<strong>Fills a blank</strong>). Where both have a value and
+they differ, its own value stays unless you tick <strong>Use the retired
+value</strong>.</td>
+</tr>
+<tr>
+<td>Retired record</td>
+<td>Removed after its tests move.</td>
+</tr>
+<tr>
+<td>Network IDs</td>
+<td>The memberships from both records are kept (<strong>Both
+kept</strong>).</td>
+</tr>
+<tr>
+<td>Current diagnosis</td>
+<td>Follows the most recent test that has a diagnosis.</td>
+</tr>
+<tr>
+<td>Name and MRN aliases</td>
+<td>With the alias box ticked, the retired name and MRN, and the retired
+record's own aliases, are kept on the kept record. If you chose the
+retired name or MRN, the kept record's old one becomes the alias.</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Every test of the retired record moves to the kept one and takes its
+name, MRN, date of birth and sex. A test whose age or sex changes gets
+new predictions; the dialog lists them.</td>
+</tr>
+<tr>
+<td>Verified tests</td>
+<td>Amended with your reason and verified again by the same person.</td>
+</tr>
+<tr>
+<td>Tests already in REDCap</td>
+<td>A moved test whose export was confirmed gets a new record ID, and
+its old REDCap record is marked superseded on the next export.</td>
+</tr>
+<tr>
+<td>The same study on both records</td>
+<td>A retired test with the same date (or the same Breeze study ID) as a
+kept test isn't added as a second visit. It goes to the
+<strong>Review</strong> queue as a duplicate, marked <em>from a patient
+merge</em>, where you choose <strong>Merge</strong>,
+<strong>Overwrite</strong>, <strong>Keep as extended data</strong> or
+<strong>Skip</strong>. <strong>Overwrite</strong> keeps the copy's
+status and its history; the other choices don't.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Systole blocks the merge, and says why, when:</p>
+<ul>
+<li>one record is a control subject and the other is not (change the
+mark on one first);</li>
+<li>both records have a verified test of the same study (resolve one of
+them first);</li>
+<li>an MRN that would become an alias already belongs to a third
+patient.</li>
+</ul>
+<p>To undo a merge, use <strong>Restore Pre-Admin Snapshot</strong>. It
+also undoes everything else done since you turned on Admin mode (see <a
+href="#admin-mode">Admin mode</a>).</p>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="09-prescription.html"><span class="pager-dir">Previous</span><span class="pager-title">Exercise prescription</span></a>
+
+      <a class="pager-next" href="11-importing.html"><span class="pager-dir">Next</span><span class="pager-title">Importing tests</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Exercise prescription · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page current"><a href="09-prescription.html" aria-current="page"><span class="nav-num">9</span> Exercise prescription</a><div class="nav-sections"><ul>
+<li><a href="#how-the-tab-is-laid-out"
+id="toc-how-the-tab-is-laid-out">How the tab is laid out</a></li>
+<li><a href="#choosing-what-to-print"
+id="toc-choosing-what-to-print">Choosing what to print</a></li>
+<li><a href="#heart-rates" id="toc-heart-rates">Heart rates</a></li>
+<li><a href="#rating-physiologic-risk"
+id="toc-rating-physiologic-risk">Rating physiologic risk</a></li>
+<li><a href="#intensity-targets" id="toc-intensity-targets">Intensity
+targets</a></li>
+<li><a href="#adjusting-the-target"
+id="toc-adjusting-the-target">Adjusting the target</a></li>
+<li><a href="#the-program" id="toc-the-program">The program</a></li>
+<li><a href="#confirming-and-printing"
+id="toc-confirming-and-printing">Confirming and printing</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul></div></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 9 · Results</p>
+
+    <h1 class="page-title">Exercise prescription</h1>
+<p>The <strong>Prescription</strong> tab turns the test's heart rates
+and your physiologic risk ratings into an individual exercise
+prescription, with target heart rate zones, effort cues and a program.
+Use it after the test is entered, to print a handout for the patient or
+copy the prescription into a note.</p>
+<p><img src="img/07-prescription-tab.png"
+alt="The Prescription tab: the five entry sections on the left; Print As and the report preview on the right" /></p>
+<h2 id="how-the-tab-is-laid-out">How the tab is laid out</h2>
+<p>You enter the prescription once, in five numbered sections, whatever
+you print:</p>
+<ol type="1">
+<li><strong>Heart Rate</strong>: how the zones are set, and the heart
+rates they use</li>
+<li><strong>Physiologic Risk</strong>: FORCE or Budts ratings, which
+give the category</li>
+<li><strong>Target</strong>: the intensity, with its heart rates, RPE
+and talk test</li>
+<li><strong>Program</strong>: the phase, and minutes and days to start
+at and work up to</li>
+<li><strong>Prescriber and Notes</strong></li>
+</ol>
+<p>Sections 2 to 4 each have an <strong>Include</strong> box in their
+heading, and section 5 has <strong>Include notes</strong>. Uncheck it
+for a section this patient doesn't need: the section folds to its
+heading and isn't printed. Its values are kept and come back when you
+check it again. The prescriber is always required.</p>
+<p>On the right, <strong>Print As</strong> chooses the kind of handout,
+and a preview updates as you work. This column stays in view while you
+scroll, with the confirm and print buttons at its top.</p>
+<h2 id="choosing-what-to-print">Choosing what to print</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th><strong>Print As</strong></th>
+<th>Use it for</th>
+<th>What it prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Heart rate zones</strong></td>
+<td>A standard prescription</td>
+<td>Low, moderate and high heart rate zones, with the target marked</td>
+</tr>
+<tr>
+<td><strong>Effort guide</strong></td>
+<td>A patient whose heart rate response is unreliable, for example on a
+beta blocker or with a pacemaker</td>
+<td>The same zones described by RPE and breathing, with no heart
+rates</td>
+</tr>
+<tr>
+<td><strong>Training zones</strong></td>
+<td>Training guidance that doesn't prescribe one zone</td>
+<td>Five training zones, each with heart rates, RPE and how it
+feels</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every output starts with all sections included, and choosing an
+output checks them all again.</p>
+<p>If the Exercise tab records a beta blocker or a pacemaker, Print As
+suggests the Effort guide. Click <strong>Use the Effort guide</strong>
+to switch. The Effort guide prints no heart rates, so the Heart Rate
+section dims and is marked <em>Not printed on the Effort guide</em>.</p>
+<p>If you turn off Physiologic Risk while the target still uses the
+category's intensity, the section stays open and is marked <em>Sets the
+target, not printed</em>: its ratings are still needed to set the
+target.</p>
+<h2 id="heart-rates">Heart rates</h2>
+<p>Choose how the zones are set:</p>
+<ul>
+<li><strong>Heart rate reserve</strong> (the default) uses the peak and
+resting heart rates.</li>
+<li><strong>% of peak heart rate</strong> uses only the peak, so the
+resting heart rate is dimmed.</li>
+</ul>
+<p>The section shows resting HR, peak HR and HR reserve. The
+<strong>Observed</strong> row comes from the Exercise tab.</p>
+<h3 id="using-alternate-heart-rates">Using alternate heart rates</h3>
+<p>If the test's heart rates don't represent the patient, type a
+different value in the <strong>Alternate</strong> row:</p>
+<ul>
+<li><strong>Alt Peak</strong>, for example after a submaximal test</li>
+<li><strong>Alt Resting</strong>, for example when the patient was
+anxious and the baseline was high</li>
+</ul>
+<p>You can use either or both. Leave a box blank to use the observed
+value. Alternates change this prescription's zones only: the test
+results stay as recorded, and the printout doesn't say which heart rates
+were used. Once you enter an alternate, the row shows the HR reserve the
+zones use.</p>
+<p>Instead of a preview, Systole shows a message if the alternate
+resting HR is below 30, the alternate peak HR is below 60 or above 230,
+or the peak isn't above the resting HR. With % of peak, only the peak is
+checked.</p>
+<p>If an observed heart rate changes after you confirm the prescription,
+a warning asks you to review and confirm it again.</p>
+<h2 id="rating-physiologic-risk">Rating physiologic risk</h2>
+<ol type="1">
+<li>In <strong>Physiologic Risk</strong>, choose <strong>FORCE
+criteria</strong> or <strong>Budts criteria</strong>.</li>
+<li>For each domain, click the description that fits the patient. Hover
+over or tab to the ⓘ beside a domain for its note or definitions.</li>
+<li>Read the result beside <strong>Physiologic Category</strong>, for
+example "Suggests Moderate intensity · static component Moderate".</li>
+</ol>
+<p>The highest-risk rating among the domains you rated sets the
+category. You can rate the domains before the heart rates are available.
+The targets appear once they are.</p>
+<h3 id="force-criteria">FORCE criteria</h3>
+<p>FORCE (Gauthier and colleagues, 2022) is a risk tool for pediatric
+cardiac rehabilitation and fitness programs. Each of its nine domains is
+rated FORCE 1, 2 or 3.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>FORCE 1</th>
+<th>FORCE 2</th>
+<th>FORCE 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventricular Anatomy</td>
+<td>Normal</td>
+<td>Single V or Systemic RV</td>
+<td>(not used)</td>
+</tr>
+<tr>
+<td>Ventricular Dysfunction (biventricular or single RV/LV)</td>
+<td>None to Mild</td>
+<td>Moderate</td>
+<td>Severe</td>
+</tr>
+<tr>
+<td>Oxygen Saturation (during exercise)</td>
+<td>≥90%</td>
+<td>84–89%</td>
+<td>≤83%</td>
+</tr>
+<tr>
+<td>Rhythm</td>
+<td>No/Low grade arrhythmia</td>
+<td>Moderate, but stable arrhythmia</td>
+<td>High grade arrhythmia</td>
+</tr>
+<tr>
+<td>Aortic Dilation</td>
+<td>&lt;35 mm (z-score &lt; 4)</td>
+<td>36–49 mm (z-score ≥ 4 to ≤ 6)</td>
+<td>&gt;50 mm (z-score &gt; 6)</td>
+</tr>
+<tr>
+<td>Hypertrophy (wall thickness)</td>
+<td>Normal to Mild (z-score &lt; 4)</td>
+<td>Moderate (z-score ≥ 4 to ≤ 6)</td>
+<td>Severe (z-score &gt; 6)</td>
+</tr>
+<tr>
+<td>Pressure Load (peak outflow gradient of either ventricle)</td>
+<td>Normal to Mild</td>
+<td>Moderate</td>
+<td>Severe</td>
+</tr>
+<tr>
+<td>Pulmonary Hypertension</td>
+<td>Normal to Mild (≤ 50% systemic)</td>
+<td>Moderate (51–75% systemic)</td>
+<td>Severe (&gt;75% systemic)</td>
+</tr>
+<tr>
+<td>Ventricular Volume Load (EDV z-score)</td>
+<td>Normal to Mild (z-score &lt; 4)</td>
+<td>Moderate (z-score ≥ 4 to ≤ 6)</td>
+<td>Severe (z-score &gt; 6)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="budts-criteria">Budts criteria</h3>
+<p>The Budts criteria (2013) are for adolescents and adults with
+congenital heart disease. Each of ten domains is graded A to E, though
+no domain uses every grade. The ⓘ beside each domain shows its
+definition from the paper's Table 2, such as the ejection fraction or
+aortic size for each grade. Coronary Anatomy and Function has no
+definition in the paper.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventricular Anatomy</td>
+<td>Normal</td>
+<td></td>
+<td>Single V or Systemic RV</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ventricular Dysfunction</td>
+<td>None</td>
+<td></td>
+<td>Mild</td>
+<td>Moderate</td>
+<td>Severe</td>
+</tr>
+<tr>
+<td>Hypertrophy</td>
+<td>Normal</td>
+<td></td>
+<td>Mild</td>
+<td>Moderate</td>
+<td>Severe</td>
+</tr>
+<tr>
+<td>Pressure Load</td>
+<td>Normal</td>
+<td>Mild</td>
+<td></td>
+<td>Moderate</td>
+<td>Severe</td>
+</tr>
+<tr>
+<td>Volume Load</td>
+<td>Normal</td>
+<td>Mild</td>
+<td></td>
+<td>Moderate</td>
+<td>Severe</td>
+</tr>
+<tr>
+<td>Pulmonary Artery Pressure</td>
+<td>Normal</td>
+<td></td>
+<td>Mildly Elevated</td>
+<td></td>
+<td>Moderate/Severely Elevated</td>
+</tr>
+<tr>
+<td>Aortic Dilation</td>
+<td>None/Mild</td>
+<td>Moderate</td>
+<td>Severe</td>
+<td></td>
+<td>Needs Repair</td>
+</tr>
+<tr>
+<td>Coronary Anatomy and Function</td>
+<td>Normal</td>
+<td>Low Concern</td>
+<td></td>
+<td></td>
+<td>High Concern</td>
+</tr>
+<tr>
+<td>Arrhythmias</td>
+<td>None</td>
+<td></td>
+<td>Mild/Non-Malignant</td>
+<td></td>
+<td>Significant/Malignant</td>
+</tr>
+<tr>
+<td>Arterial Saturation with Exercise</td>
+<td>No Cyanosis</td>
+<td></td>
+<td></td>
+<td>Central Cyanosis</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="intensity-targets">Intensity targets</h2>
+<p>The category suggests an intensity. Each intensity is a band of
+percentages. With <strong>Heart rate reserve</strong>, a heart rate is
+the resting heart rate plus that percentage of the reserve (peak minus
+resting), the Karvonen method. With <strong>% of peak heart
+rate</strong>, it is that percentage of the peak. Heart rates are
+rounded to the nearest 5 bpm.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Suggested intensity</th>
+<th>Static component</th>
+<th>Percentage</th>
+<th>RPE (0–10)</th>
+<th>Talk test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FORCE 1, Budts A</td>
+<td>High</td>
+<td>High</td>
+<td>75–90%</td>
+<td>7–9</td>
+<td>Breathing too hard to talk</td>
+</tr>
+<tr>
+<td>Budts B</td>
+<td>High</td>
+<td>Moderate</td>
+<td>75–90%</td>
+<td>7–9</td>
+<td>Breathing too hard to talk</td>
+</tr>
+<tr>
+<td>FORCE 2, Budts C</td>
+<td>Moderate</td>
+<td>Moderate</td>
+<td>60–75%</td>
+<td>4–6</td>
+<td>Breathing harder but can still have a conversation</td>
+</tr>
+<tr>
+<td>Budts D</td>
+<td>Low</td>
+<td>Moderate</td>
+<td>50–60%</td>
+<td>2–3</td>
+<td>Breathing easy, can talk and sing</td>
+</tr>
+<tr>
+<td>FORCE 3, Budts E</td>
+<td>Low</td>
+<td>Low</td>
+<td>50–60%</td>
+<td>2–3</td>
+<td>Breathing easy, can talk and sing</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both methods use the same percentages, so <strong>% of peak gives
+lower heart rates than heart rate reserve</strong> for the same zone.
+Its lowest zone can fall near or below the patient's resting heart
+rate.</p>
+<p><strong>Training zones</strong> uses five bands in 10% steps from 50%
+to 100%. The top of the highest zone is the peak heart rate itself, not
+rounded.</p>
+<h3 id="choosing-a-different-intensity">Choosing a different
+intensity</h3>
+<p>In <strong>Target</strong>, click <strong>Low</strong>,
+<strong>Moderate</strong> or <strong>High</strong> to start the patient
+lower or higher than the category suggests, for example a FORCE 1
+patient started at Moderate. Each button shows its percentages and, when
+the zones use heart rates, its heart rates.</p>
+<p>When your choice differs from the category's, the category's button
+keeps a dashed outline and "Category suggests High" (or whichever it is)
+appears beside it. Click <strong>Reset to category</strong> to go back.
+The printout shows the intensity you chose and the category as rated. If
+you leave the category out of the printout, a target with a chosen
+intensity needs no ratings.</p>
+<h2 id="adjusting-the-target">Adjusting the target</h2>
+<p><strong>Lower HR</strong>, <strong>Upper HR</strong>,
+<strong>RPE</strong> and <strong>Talk test</strong> show the values for
+the chosen intensity. Type or pick a different value to individualize
+one. A changed box is highlighted. Clear it, or choose
+<strong>Calculated</strong>, to go back to the calculated value.</p>
+<p>Your value replaces the calculated one in the target zone of the
+printout. If you set your own heart rate limits, the zone below them
+prints as "Warm-up and cool-down" and the zone above as "Above
+prescribed level". The Effort guide uses only the RPE and talk test.</p>
+<h2 id="the-program">The program</h2>
+<p>Choose the phase that fits the patient's current activity. The phase
+sets where the patient starts and what to work up to:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Start at</th>
+<th>Work up to</th>
+<th>Typical patient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Beginner</strong></td>
+<td>15–20 min/day, 4–5 days/week</td>
+<td>30 min/day, 4–5 days/week</td>
+<td>New to structured exercise, deconditioned</td>
+</tr>
+<tr>
+<td><strong>Intermediate</strong></td>
+<td>30 min/day, 4–5 days/week</td>
+<td>45 min/day, 4–5 days/week</td>
+<td>Building fitness, some exercise experience</td>
+</tr>
+<tr>
+<td><strong>Advanced</strong></td>
+<td>45–60 min/day, 4–5 days/week</td>
+<td>The same: maintain</td>
+<td>Established exercise routine</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You can change any of the four values under <strong>Start at</strong>
+and <strong>Work up to</strong>, for example to start a deconditioned
+patient on 2–3 days a week. Choosing a phase again resets all four. The
+printout shows <strong>Start with</strong> and <strong>Work up
+to</strong> side by side. A goal the same as the start prints once, as
+<strong>Keep doing</strong>.</p>
+<h2 id="confirming-and-printing">Confirming and printing</h2>
+<ol type="1">
+<li>Enter the <strong>Prescriber</strong> name (required).</li>
+<li>Add <strong>Prescriber's notes</strong>: what the test showed,
+goals, contraindications. They print unless you uncheck <strong>Include
+notes</strong>. An empty box prints nothing.</li>
+<li>Check the preview, then click <strong>Confirm Prescription</strong>.
+The entry sections fold away and the prescription fills the tab.</li>
+<li>Click <strong>Print Prescription</strong> for a handout for the
+patient.</li>
+<li>Or click <strong>Copy to Clipboard</strong> to copy the prescription
+as plain text and paste it into a note in the medical record.</li>
+</ol>
+<p>The prescription is saved with the test and included in exported
+<code>.pedal</code> files.</p>
+<p><strong>Copy to Clipboard</strong> copies what the printout says, as
+set by Print As and the Include boxes. It writes one line per zone, so
+it pastes cleanly into Epic, including through Citrix. It leaves out the
+patient's name, MRN, date of birth and test date, because the note is
+already in the patient's chart. It includes the heart rates the zones
+are based on, the prescriber and the date of the prescription. RPE is on
+the 0–10 scale, as on the printout. For example:</p>
+<pre><code>EXERCISE PRESCRIPTION
+
+Physiologic risk: FORCE 2
+Target intensity: Moderate
+
+Heart rate zones (HR reserve method; rest 72 bpm, peak 168 bpm)
+- Low: 120-130 bpm, RPE 2-3, breathing easy, can talk and sing
+- Moderate (TARGET): 130-145 bpm, RPE 4-6, breathing harder but can still have a conversation
+- High: 145-160 bpm, RPE 7-9, breathing too hard to talk
+
+Program: Beginner
+- Start with: 15-20 minutes a day, 4-5 days a week
+- Work up to: 30 minutes a day, 4-5 days a week</code></pre>
+<h3 id="reviewing-or-changing-a-confirmed-prescription">Reviewing or
+changing a confirmed prescription</h3>
+<ul>
+<li>Click <strong>Show Details</strong> to see what the prescription was
+written from (heart rates, ratings, target, program and notes),
+read-only. <strong>Hide Details</strong> folds them again.</li>
+<li>Click <strong>Modify Prescription</strong> to unlock the sections
+and make changes, then confirm again.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li>Budts W, Börjesson M, Chessa M, et al. Physical activity in
+adolescents and adults with congenital heart defects: individualized
+exercise prescription. <em>Eur Heart J.</em> 2013;34(47):3669–3674.</li>
+<li>Gauthier N, Reynolds L, Curran T, O'Neill J, Gauvreau K, Alexander
+ME. FORCE risk stratification tool for pediatric cardiac rehabilitation
+and fitness programs. <em>Pediatr Cardiol.</em> 2022. doi:<a
+href="https://doi.org/10.1007/s00246-022-03010-y">10.1007/s00246-022-03010-y</a></li>
+</ul>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="08-report.html"><span class="pager-dir">Previous</span><span class="pager-title">The clinical report</span></a>
+
+      <a class="pager-next" href="10-patients.html"><span class="pager-dir">Next</span><span class="pager-title">Patients</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

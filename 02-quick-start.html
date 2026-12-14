@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Quick start · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page current"><a href="02-quick-start.html" aria-current="page"><span class="nav-num">2</span> Quick start</a><div class="nav-sections"><ul>
+<li><a href="#install-systole" id="toc-install-systole">Install
+Systole</a></li>
+<li><a href="#first-time-setup" id="toc-first-time-setup">First-time
+setup</a></li>
+<li><a href="#your-first-test" id="toc-your-first-test">Your first
+test</a></li>
+</ul></div></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 2 · Getting started</p>
+
+    <h1 class="page-title">Quick start</h1>
+<p>These steps take you from installing Systole to exporting your first
+test. Each one links to the page that covers it in full.</p>
+<h2 id="install-systole">Install Systole</h2>
+<p>Download Systole from the <strong>Releases</strong> page at <a
+href="https://github.com/hansenje/systole-releases/releases">github.com/hansenje/systole-releases/releases</a>.
+The newest version is at the top. Builds labeled
+<strong>Pre-release</strong> are test builds. A clinical site should
+install the newest release without that label, unless the coordinating
+center has asked you to test one.</p>
+<h3 id="macos">macOS</h3>
+<ol type="1">
+<li>Download the <code>.dmg</code> file (named like
+<code>Systole-1.3.0-arm64.dmg</code>).</li>
+<li>Double-click it and drag <strong>Systole</strong> into the
+<strong>Applications</strong> folder.</li>
+<li>Open Systole from Applications.</li>
+</ol>
+<p>The Mac build is signed and notarized by Apple, so it opens without a
+warning. If you see a Gatekeeper message saying Apple cannot check the
+app, right-click Systole, choose <strong>Open</strong>, then
+<strong>Open</strong> again, or contact your site coordinator.</p>
+<h3 id="windows">Windows</h3>
+<ol type="1">
+<li>Download the installer (named like
+<code>Systole-Setup-1.3.0.exe</code>).</li>
+<li>Run it. If Windows SmartScreen appears, click <strong>More
+info</strong>, then <strong>Run anyway</strong>.</li>
+<li>Open Systole from the Start menu.</li>
+</ol>
+<p>Systole checks for new versions itself and offers to install them.
+See <a href="17-maintenance.html">Backups, updates and
+troubleshooting</a>.</p>
+<h2 id="first-time-setup">First-time setup</h2>
+<h3 id="try-demo-mode">Try Demo mode</h3>
+<p>A new installation opens in Demo mode, with fictional patients and
+tests you can change freely. Use it to look around before you enter real
+data. When you are ready, go to <strong>Settings → Application
+Mode</strong> and choose <strong>Clinical</strong>. Systole restarts
+with your clinical records, which are empty on a new installation. The
+two modes keep separate records. See <a
+href="01-welcome.html#demo-mode-and-clinical-mode">Demo mode and
+Clinical mode</a>.</p>
+<h3 id="enter-your-license-key">Enter your license key</h3>
+<p>Your license key comes from the PEDAL coordinating center. Paste it
+into <strong>Settings → License</strong> and click <strong>Verify &amp;
+Apply</strong>. The key is checked on your computer, without an internet
+connection.</p>
+<p>Until a valid key is entered, an amber banner at the top of the
+window counts down the days left. After that, creating tests, importing
+and exporting are turned off until you enter a key. Tests already in
+Systole stay readable.</p>
+<h3 id="set-up-your-site">Set up your site</h3>
+<p>Before you export to REDCap, enter your PEDAL Site ID and map your
+lab's protocol names to REDCap codes on the Data Management tab. You can
+also set your MRN length, the default prediction equations and, if your
+lab uses BreezeSuite, the MedGraphics connection. <a
+href="15-site-setup.html">Setting up your site</a> covers each
+setting.</p>
+<h2 id="your-first-test">Your first test</h2>
+<ol type="1">
+<li>On the Records tab, click <strong>Import</strong> and choose a
+Breeze <code>.sum</code> or Systole <code>.pedal</code> file. Systole
+matches the patient by MRN or creates a new patient. To type a test in,
+click <strong>+ New Patient</strong>, then <strong>+ New Test</strong>.
+See <a href="11-importing.html">Importing tests</a> and <a
+href="10-patients.html">Patients</a>.</li>
+<li>Open the Exercise tab and check the demographics, test details and
+the Rest, AT, Peak and Recovery values. See <a
+href="04-entering-data.html">Entering CPET data</a>.</li>
+<li>If the test has breath-by-breath data, the BxB tab shows the 9-panel
+plot. Adjust the AT and exercise window if needed, then click
+<strong>Apply Changes to Test</strong>. See <a
+href="05-breath-data.html">Breath-by-breath data</a>.</li>
+<li>On the Reference tab, select the equation to use in the report. A
+colored dot shows whether each equation suits this patient. See <a
+href="07-predicted-values.html">Predicted values</a>.</li>
+<li>On the Report tab, review the impression and fill in the narrative
+fields. See <a href="08-report.html">The clinical report</a>.</li>
+<li>If the patient needs an exercise prescription, rate the risk
+criteria, review the targets and click <strong>Confirm
+Prescription</strong> on the Prescription tab. See <a
+href="09-prescription.html">Exercise prescription</a>.</li>
+<li>Click <strong>Verify</strong> in the summary bar, add your name if
+you wish, and click <strong>Verify</strong> in the dialog. A verified
+test is locked until you amend it. See <a
+href="06-test-status.html">Test status and verification</a>.</li>
+<li>On the Data Management tab, click <strong>Export REDCap
+CSV</strong>, select the tests, click <strong>Download CSV</strong> and
+import the file into REDCap. Once REDCap accepts it, come back to the
+same dialog and click <strong>Confirm</strong>. See <a
+href="13-exporting.html">Exporting and REDCap</a>.</li>
+</ol>
+<p>When you have many files to load at once, use Bulk Import on the Data
+Management tab instead of step 1. See <a href="12-bulk-import.html">Bulk
+Import in depth</a>. Terms you meet along the way are explained in the
+<a href="18-glossary.html">Glossary</a>.</p>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="01-welcome.html"><span class="pager-dir">Previous</span><span class="pager-title">Welcome to Systole</span></a>
+
+      <a class="pager-next" href="03-records.html"><span class="pager-dir">Next</span><span class="pager-title">Finding patients and tests</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

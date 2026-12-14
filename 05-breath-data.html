@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Breath-by-breath data · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page current"><a href="05-breath-data.html" aria-current="page"><span class="nav-num">5</span> Breath-by-breath data</a><div class="nav-sections"><ul>
+<li><a href="#the-9-panel-plot" id="toc-the-9-panel-plot">The 9-panel
+plot</a></li>
+<li><a href="#invalid-breaths" id="toc-invalid-breaths">Invalid
+breaths</a></li>
+<li><a href="#the-working-draft-and-apply-changes-to-test"
+id="toc-the-working-draft-and-apply-changes-to-test">The working draft
+and Apply Changes to Test</a></li>
+<li><a href="#averaging-method" id="toc-averaging-method">Averaging
+method</a></li>
+<li><a href="#choosing-the-at" id="toc-choosing-the-at">Choosing the
+AT</a></li>
+<li><a href="#exercise-window-markers"
+id="toc-exercise-window-markers">Exercise window markers</a></li>
+<li><a href="#how-the-summary-values-are-picked"
+id="toc-how-the-summary-values-are-picked">How the summary values are
+picked</a></li>
+<li><a href="#the-time-down-table" id="toc-the-time-down-table">The
+time-down table</a></li>
+</ul></div></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 5 · Working with a test</p>
+
+    <h1 class="page-title">Breath-by-breath data</h1>
+<p>The <strong>BxB</strong> tab shows a test's breath-by-breath data as
+a Wasserman 9-panel plot and a time-down table. Use it to review the
+breath data, choose the anaerobic threshold (AT), set where exercise
+starts and ends, and decide how the Rest, AT and Peak values on the
+Exercise tab are taken from the breaths.</p>
+<p><img src="img/04-bxb-tab.png"
+alt="BxB tab: the 9-panel plot with the averaging method buttons, Adjust Exercise Window, the AT line on the V-slope panel, and Apply Changes to Test" /></p>
+<p>Breath data reaches Systole from a Breeze <code>.sum</code> file, a
+Systole <code>.pedal</code> file, or a MedGraphics direct import (<a
+href="11-importing.html">Importing tests</a>). A test without breath
+data shows <em>No breath-by-breath data available for this test.</em> on
+this tab.</p>
+<h2 id="the-9-panel-plot">The 9-panel plot</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Plots</th>
+<th>What Systole uses it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VO2 &amp; VCO2 vs Time</td>
+<td>VO₂ and VCO₂ against time</td>
+<td>Shows the exercise window markers and the predicted peak VO₂
+line.</td>
+</tr>
+<tr>
+<td>HR &amp; O2 Pulse vs Time</td>
+<td>Heart rate and O₂ pulse against time</td>
+<td>Reviewing heart rate around the markers.</td>
+</tr>
+<tr>
+<td>VO2 vs Work Rate</td>
+<td>VO₂ against work rate</td>
+<td>Drawn to a fixed scale so tests can be compared by eye (see
+below).</td>
+</tr>
+<tr>
+<td>VE vs Time</td>
+<td>Ventilation against time</td>
+<td>Reviewing ventilation across the test.</td>
+</tr>
+<tr>
+<td>V-Slope (VCO2 vs VO2)</td>
+<td>VCO₂ against VO₂</td>
+<td>Where you set and drag the AT line.</td>
+</tr>
+<tr>
+<td>VE/VCO2 Slope</td>
+<td>VE against VCO₂</td>
+<td>Shows the data behind the VE/VCO₂ slopes.</td>
+</tr>
+<tr>
+<td>VE/VO2 &amp; VE/VCO2 vs Time</td>
+<td>Ventilatory equivalents against time</td>
+<td>Shows breaths left out as invalid (drawn faint).</td>
+</tr>
+<tr>
+<td>RER vs Time</td>
+<td>RER against time</td>
+<td>Reviewing RER across the test.</td>
+</tr>
+<tr>
+<td>PETO2 &amp; PETCO2 vs Time</td>
+<td>End-tidal O₂ and CO₂ against time</td>
+<td>Reviewing end-tidal gases.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The Start Exercise and Start Recovery markers appear as vertical
+lines. They come from the file's own timing; if the file has none,
+Systole finds them from the breath data. Recovery breaths are left off
+the V-Slope and VO2 vs Work Rate panels. The horizontal predicted peak
+VO₂ line follows the equation chosen on the Reference tab (<a
+href="07-predicted-values.html">Predicted values</a>). Every panel
+updates as soon as you move the AT, the markers or the averaging
+method.</p>
+<h3 id="the-vo2-vs-work-rate-panel">The VO2 vs Work Rate panel</h3>
+<p>This panel does not stretch to fit the data. Its axes always keep the
+same proportion (the VO₂ span is 10 times the watts span, both starting
+at zero), so a rise of 10 mL/min per watt has the same angle on screen
+for a 60 W child and a 300 W adult. A dashed line at 10 mL/min/W starts
+from the resting VO₂ (the median of the breaths before exercise), so a
+shallow response shows as a trace falling away from it.</p>
+<p>On a treadmill there is no measured work rate. The x-axis is then
+estimated from speed and grade with the ACSM formula and is labelled
+<strong>Work (watts, est.)</strong>. Read that panel as a rough guide on
+treadmill tests.</p>
+<h3 id="saving-the-plot-as-a-picture">Saving the plot as a picture</h3>
+<p><strong>Download 9-Panel</strong> (above the time-down table) saves
+the nine panels as a PNG sized for print. The line under the figure
+gives the date of service, the averaging method, and either <em>as
+applied to test</em> or the changes still in preview.</p>
+<h2 id="invalid-breaths">Invalid breaths</h2>
+<p>A swallow, cough or sensor dropout can produce a breath with
+impossible gas exchange. Because VE/VO₂ and VE/VCO₂ are ratios, one such
+breath can reach values in the thousands and flatten a panel.</p>
+<p>Systole leaves out a breath when its VO₂ or VCO₂ is 0 or below, or
+when VE/VO₂ or VE/VCO₂ is above 80. The rule looks at each breath on its
+own, so high but real values (a VE/VCO₂ of 73, for example) and real
+patterns such as exertional oscillatory ventilation are kept.</p>
+<ul>
+<li>Left-out breaths are excluded from the plots and from every
+calculated value: Rest, AT, Peak and the VE/VCO₂ slopes.</li>
+<li>They are drawn faint on the VE/VO2 &amp; VE/VCO2 vs Time panel, so
+you can see what was removed. If one is too high to fit, the panel shows
+a note such as <em>↑ 3 artifacts off-scale</em>.</li>
+<li>The toolbar shows a warning such as <em>⚠ 12 invalid breaths
+excluded (3.4%)</em>.</li>
+</ul>
+<p>Breaths are left out only when Systole draws or calculates. None is
+changed or deleted from the test.</p>
+<h2 id="the-working-draft-and-apply-changes-to-test">The working draft
+and Apply Changes to Test</h2>
+<p>Everything you change on this tab (the averaging method, the AT, the
+exercise window) is a preview until you click <strong>Apply Changes to
+Test</strong> at the right of the panel title. The legend shows which
+method is <strong>Applied to test</strong> and which you are
+<strong>Previewing</strong>. The button stays greyed out while there is
+nothing to apply.</p>
+<p>What <strong>Apply Changes to Test</strong> writes depends on what
+you changed:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>You changed</th>
+<th>What changes on the test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only the AT (moved or cleared)</td>
+<td>Only the AT values: each is read from the plotted data at the new
+AT, or cleared, together with the VE/VCO₂ slope to AT and the AT time.
+Rest, Peak, Recovery and the slope to peak stay as they were, so
+correcting an imported AT does not change the cart's peak.</td>
+</tr>
+<tr>
+<td>The averaging method, its settings, or the exercise window</td>
+<td>The whole summary is calculated again: Rest, AT, Peak and Recovery
+values, both VE/VCO₂ slopes, exercise time, and the averaging method and
+window saved with the test.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If you leave the tab with changes not applied, Systole asks what to
+do:</p>
+<ul>
+<li><strong>Stay on tab</strong> cancels the switch.</li>
+<li><strong>Discard &amp; leave</strong> drops the preview.</li>
+<li><strong>Apply changes &amp; leave</strong> applies them, as the
+button does, then switches.</li>
+</ul>
+<p>Clicking <strong>Verify</strong> with changes not applied asks
+whether to apply them first (<strong>Apply &amp; Verify</strong>).</p>
+<p>On a verified test, click <strong>Amend</strong> before you change
+anything here (<a href="06-test-status.html">Test status and
+verification</a>).</p>
+<h2 id="averaging-method">Averaging method</h2>
+<p>The buttons after <strong>Averaging Method:</strong> choose how the
+breaths are averaged, for the plots and for the summary values. The line
+under them describes the settings in use. If the test was averaged with
+settings different from your site's, those settings are highlighted;
+<strong>Use Site Default</strong> previews the test with your site's
+settings, and <strong>Apply Changes to Test</strong> saves them. If the
+metabolic cart already averaged the data, the buttons are locked and the
+data is shown as exported.</p>
+<p>The methods, the settings and when to change them are explained in <a
+href="16-averaging.html">Averaging breath data</a>.</p>
+<h2 id="choosing-the-at">Choosing the AT</h2>
+<p>You set the AT on the <strong>V-Slope (VCO2 vs VO2)</strong>
+panel.</p>
+<ol type="1">
+<li>If the test has no AT yet, click <strong>Set AT</strong>. A line
+appears at the middle of exercise as a starting point.</li>
+<li>Drag the AT line. It snaps to the nearest plotted exercise breath,
+and all nine panels follow it.</li>
+<li>Click <strong>Apply Changes to Test</strong>.</li>
+</ol>
+<p><strong>Discard AT Changes</strong> puts the AT back where it was
+last applied. <strong>Clear AT</strong> removes it, for a test where no
+AT can be determined; apply to save that.</p>
+<p>Systole keeps both the VO₂ and the time of the AT. The time-down
+table uses the time to find the AT row, so an early breath with a
+similar VO₂ is not mistaken for it. An AT is only taken between Start
+Exercise and Start Recovery: if the AT time falls outside the exercise
+window, the test gets no AT values from the breath data.</p>
+<h2 id="exercise-window-markers">Exercise window markers</h2>
+<ol type="1">
+<li>Click <strong>Adjust Exercise Window</strong>. Two thick red
+vertical lines appear: Start Exercise and Start Recovery.</li>
+<li>Drag either line.</li>
+<li>Click <strong>Apply Changes to Test</strong>.</li>
+</ol>
+<p><strong>Discard Window Changes</strong> puts the markers back where
+they were last applied.</p>
+<p>The markers decide which breaths count as rest, exercise and
+recovery. That changes Rest, Peak, the 1-minute recovery values,
+exercise time, whether the AT falls inside exercise, and the VE/VCO₂
+slopes.</p>
+<h2 id="how-the-summary-values-are-picked">How the summary values are
+picked</h2>
+<p>Systole averages the breaths first, using the test's averaging
+method, and then reads each summary value from the averaged data. The
+markers and the AT decide where it looks.</p>
+<p><img src="img/diagrams/05-summary-points.svg" class="diagram"
+alt="A VO₂ trace over time with the Start Exercise and Start Recovery markers. Rest is the last full averaging window before Start Exercise. AT is at the AT time you set, only between the markers. Peak is the highest VO₂ between the markers. The 1-minute recovery heart rate and SpO₂ are one minute after Start Recovery. Exercise time runs from Start Exercise to Start Recovery." /></p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rest</td>
+<td>The last averaged value before Start Exercise whose breaths all come
+from before exercise: the last breath for Raw, the last 7 breaths for
+Mid5/7 and Median 7, the last full block for 8-breath, the last full
+window for the 10 to 30-second methods. If no full window fits before
+exercise, Rest is not calculated.</td>
+</tr>
+<tr>
+<td>AT</td>
+<td>The averaged value nearest the AT time you set. Only an AT time
+between Start Exercise and Start Recovery is used.</td>
+</tr>
+<tr>
+<td>Peak</td>
+<td>The averaged value with the highest VO₂ from Start Exercise to Start
+Recovery, including a value exactly on either marker. If two are equal,
+the earlier one. Peak HR, VE, RER and the other peak values are read at
+that same moment, so peak HR is the HR at peak VO₂, not the highest HR
+of the test.</td>
+</tr>
+<tr>
+<td>Peak work (cycle tests)</td>
+<td>The highest work rate reached during exercise. It is not averaged
+and can come later than peak VO₂.</td>
+</tr>
+<tr>
+<td>1-minute recovery HR and SpO₂</td>
+<td>One minute after Start Recovery. Your site's recovery setting
+decides whether the window is centered on that minute or ends at it (<a
+href="16-averaging.html">Averaging breath data</a>).</td>
+</tr>
+<tr>
+<td>VE/VCO₂ slopes</td>
+<td>A straight line fitted to VE against VCO₂ through the averaged
+values: from Start Exercise to the AT, and from Start Exercise to Start
+Recovery.</td>
+</tr>
+<tr>
+<td>Exercise time</td>
+<td>From Start Exercise to Start Recovery.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If a marker is missing, Rest is taken as if exercise started 60
+seconds into the recording, and Peak is searched for from the start or
+to the end of the recording.</p>
+<p>Peak is found again each time the summary is calculated. A shorter
+averaging window usually gives a higher peak VO₂, so compare tests
+averaged the same way. Systole does not use a peak marker saved by the
+cart, so its peak can differ from the cart's report.</p>
+<p>Some older tests were calculated with a different Rest rule. They
+keep it until you apply your site's averaging to them (<a
+href="16-averaging.html">Averaging breath data</a>).</p>
+<h2 id="the-time-down-table">The time-down table</h2>
+<p>The <strong>Breath-by-Breath Data</strong> table under the plot lists
+the averaged data from top to bottom in time.</p>
+<ul>
+<li>Column headings stay in place as you scroll.</li>
+<li><strong>START EXERCISE</strong> and <strong>START RECOVERY</strong>
+rows mark the exercise window, with their times.</li>
+<li>Labelled rows mark <strong>AT</strong> (purple) and <strong>PEAK
+VO₂</strong> (red).</li>
+<li>A <strong>REST</strong> row (dark blue) sits just above START
+EXERCISE, and the rows it was averaged from are shaded light blue.</li>
+<li>On cycle tests, a <strong>PEAK WORK</strong> row (orange) marks
+where the highest work rate was first reached, usually just before START
+RECOVERY. If no averaged row falls on that breath (with 8-breath, for
+example), it shows only the work.</li>
+<li>Cycle tests show work rate; treadmill tests show speed and
+grade.</li>
+</ul>
+<h3 id="rows-every-10-s-or-every-breath">Rows: every 10 s or every
+breath</h3>
+<p>With a 10, 15, 20 or 30-second method calculated at every breath, the
+table would have one row per breath. The <strong>Rows:</strong> control
+above the table chooses the view:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Every 10 s</strong> (the default; every 5 s with the 10s and
+15s methods)</td>
+<td>The data placed on a fixed time grid, with values interpolated
+between breaths. The AT and PEAK VO₂ rows are inserted at their own
+times (with a bar at the left edge), so their numbers are the ones the
+Exercise tab uses.</td>
+</tr>
+<tr>
+<td><strong>Every breath</strong></td>
+<td>Every averaged row, as the panels plot it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Systole remembers the choice on this computer for every test. The
+control is hidden when there is nothing to thin out: other methods,
+values calculated every 10 seconds, and data the cart already
+averaged.</p>
+<h3 id="when-the-table-and-the-exercise-tab-differ">When the table and
+the Exercise tab differ</h3>
+<p>The labelled rows follow the averaging method, markers and AT on
+screen, which is what <strong>Apply Changes to Test</strong> would save.
+If the Exercise tab holds a different Rest, AT, peak VO₂ or peak work, a
+note above the table says so. Either you have changes not yet applied,
+or the Exercise tab's values came from elsewhere (the cart's own
+summary, typed in, or <strong>Fill Missing from BxB</strong>).
+<strong>Recompute from BxB</strong> on the Exercise tab makes them match
+(<a
+href="04-entering-data.html#fill-missing-and-recompute-from-bxb">Entering
+CPET data</a>).</p>
+<h3 id="downloading-the-table">Downloading the table</h3>
+<p><strong>Download Time Down Data</strong> saves the rows shown in the
+table, in the current view and with the same columns, as a CSV file for
+a spreadsheet. The file is named from the patient and date of service,
+for example <code>Parker_Riley_2026-07-02_bxb-timedown.csv</code>. It
+adds:</p>
+<ul>
+<li>A <strong>Phase</strong> column: <em>pre-exercise</em>,
+<em>rest</em>, <em>exercise</em>, <em>at</em>, <em>peak</em>,
+<em>peak-work</em> or <em>recovery</em>. <em>rest</em> marks rows inside
+the rest window; the AT, Peak and Peak Work rows carry their own label.
+The REST row is included with Phase <em>rest-mean</em>, its window as
+the Time and an empty Time_sec.</li>
+<li>Time in two forms: <strong>Time</strong> (mm:ss, as shown) and
+<strong>Time_sec</strong> (seconds, to 0.1 s).</li>
+</ul>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="04-entering-data.html"><span class="pager-dir">Previous</span><span class="pager-title">Entering CPET data</span></a>
+
+      <a class="pager-next" href="06-test-status.html"><span class="pager-dir">Next</span><span class="pager-title">Test status and verification</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

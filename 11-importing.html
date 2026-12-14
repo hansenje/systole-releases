@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Importing tests · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page current"><a href="11-importing.html" aria-current="page"><span class="nav-num">11</span> Importing tests</a><div class="nav-sections"><ul>
+<li><a href="#what-systole-can-import"
+id="toc-what-systole-can-import">What Systole can import</a></li>
+<li><a href="#how-a-test-is-matched-to-a-patient"
+id="toc-how-a-test-is-matched-to-a-patient">How a test is matched to a
+patient</a></li>
+<li><a href="#importing-a-single-file"
+id="toc-importing-a-single-file">Importing a single file</a></li>
+<li><a href="#importing-from-medgraphics"
+id="toc-importing-from-medgraphics">Importing from MedGraphics</a></li>
+<li><a href="#bulk-import" id="toc-bulk-import">Bulk Import</a></li>
+<li><a href="#resolving-items-in-the-review-queue"
+id="toc-resolving-items-in-the-review-queue">Resolving items in the
+Review queue</a></li>
+</ul></div></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 11 · Managing records</p>
+
+    <h1 class="page-title">Importing tests</h1>
+<p>Most tests reach Systole from a file or straight from MedGraphics
+rather than being typed in.</p>
+<h2 id="what-systole-can-import">What Systole can import</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>File or connection</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Breeze CPET software</td>
+<td><code>.sum</code> file</td>
+<td>Summary values, and breath-by-breath data when the export includes
+it</td>
+</tr>
+<tr>
+<td>Systole</td>
+<td><code>.pedal</code> file (format 4.0 or 5.0)</td>
+<td>A test exported from Systole, at your site or another. Format 5.0
+also carries breath-by-breath and PFT data</td>
+</tr>
+<tr>
+<td>BreezeSuite (MedGraphics)</td>
+<td>Direct connection</td>
+<td>Available once a MedGraphics connection is set up in Settings (see
+<a href="17-maintenance.html">Backups, updates and
+troubleshooting</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A <code>.pedal</code> file from a newer Systole with a minor version
+change (such as 5.1) still imports, and anything it added is ignored. A
+file with a new major version (6.0) or one of the early development
+formats (1.0 to 3.0) is refused with an "Unsupported .pedal version"
+message.</p>
+<h2 id="how-a-test-is-matched-to-a-patient">How a test is matched to a
+patient</h2>
+<p>Every import, from any source, goes through the same checks.</p>
+<ol type="1">
+<li><strong>Patient.</strong> Systole looks for the patient by MRN. When
+the MRN and name both match a patient you already have (or the name
+matches a saved alternate spelling), the test is linked to that patient.
+MRNs that differ only in leading zeros count as the same. When the MRN
+matches but the name doesn't, or the name and date of birth match more
+than one patient, the test goes to the <strong>Review</strong> queue.
+Systole never links on MRN alone. When nothing matches, it creates a new
+patient.</li>
+<li><strong>Duplicate.</strong> Systole checks whether the test is
+already in Records, by the file's unique test ID or by the same patient
+and date of service. A single-file import sends a possible duplicate to
+<strong>Review</strong>.</li>
+<li><strong>Save.</strong> The test is saved as
+<em>Preliminary</em>.</li>
+<li><strong>Summary values.</strong> If the file has breath-by-breath
+data but no Rest, AT or Peak values, Systole calculates them using your
+site's averaging settings (see <a href="16-averaging.html">Averaging
+breath data</a>).</li>
+</ol>
+<p>If a file doesn't say how its breath data was averaged, Systole asks
+which averaging method to use. Tick <strong>Don't ask again. Always use
+the site default when a file doesn't state a method.</strong> to stop
+the question; the same choice is under <strong>Settings → Averaging
+Settings</strong>.</p>
+<h2 id="importing-a-single-file">Importing a single file</h2>
+<ol type="1">
+<li>Go to <strong>Records</strong>.</li>
+<li>Click <strong>Import</strong> on the bar at the top.</li>
+<li>Choose a <code>.sum</code> or <code>.pedal</code> file.</li>
+</ol>
+<p>The test opens on the <strong>Exercise</strong> tab. If it went to
+Review instead, a message says why ("patient matching needed" or
+"duplicate detected"); see <a
+href="#resolving-items-in-the-review-queue">Resolving items in the
+Review queue</a> below.</p>
+<p>The <strong>Import</strong> button takes one file at a time. For a
+folder or a batch of files, use Bulk Import.</p>
+<h2 id="importing-from-medgraphics">Importing from MedGraphics</h2>
+<p>When a MedGraphics connection is set up, a
+<strong>MedGraphics</strong> button appears on the Records bar next to
+<strong>Import</strong>.</p>
+<ol type="1">
+<li>Click <strong>MedGraphics</strong>. The <strong>Import from
+MedGraphics</strong> window lists recent tests from your site.</li>
+<li>Find the test:
+<ul>
+<li>Type an MRN in <strong>Search by MRN</strong> and click
+<strong>Search</strong>. Leading zeros don't matter:
+<code>45496181</code> and <code>045496181</code> find the same
+patient.</li>
+<li>Or type a name in <strong>Search by name</strong> (for example
+<code>smith</code>, <code>smith, j</code> or <code>john smith</code>)
+and click <strong>Search</strong>. Upper and lower case don't matter,
+and every word you type must appear in the patient's first or last name.
+Up to 50 results are shown, sorted by visit date.</li>
+<li>Click <strong>Show Recent</strong> to go back to the list of recent
+tests.</li>
+</ul></li>
+<li>Tick one or more tests.</li>
+<li>Click <strong>Import Selected</strong>.</li>
+</ol>
+<p>Tests come in as <em>Preliminary</em>, with their breath-by-breath
+data. A possible duplicate goes to Review. Rest, AT and Peak values are
+calculated from the breaths when MedGraphics has none.</p>
+<p>If you imported one test and it went in cleanly, the window closes
+and the test opens on the <strong>Exercise</strong> tab. If you imported
+several, or any went to Review, were skipped or failed, the window shows
+a summary and you close it yourself.</p>
+<p>The <strong>Status</strong> column shows whether each listed test is
+already in Records:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>Not imported yet</td>
+</tr>
+<tr>
+<td><strong>In database</strong></td>
+<td>Already imported, with breath-by-breath data</td>
+</tr>
+<tr>
+<td><strong>No BxB</strong></td>
+<td>Already imported, but without breath-by-breath data. You can add it
+(see below)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="prior-tests-and-missing-breath-data">Prior tests and missing
+breath data</h3>
+<p>After you import a test, Systole checks that patient's whole
+MedGraphics history. If there is something to add, the <strong>More
+tests available in MedGraphics</strong> window opens with two lists:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>List</th>
+<th>What happens to the tests you leave ticked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prior tests not in your database</strong></td>
+<td>Imported as <em>Historical</em>. They appear in trend charts and
+stay out of REDCap exports unless you include historical tests</td>
+</tr>
+<tr>
+<td><strong>Existing tests missing breath-by-breath data</strong></td>
+<td>The breath data is fetched from MedGraphics and added to the test
+you already have. Its values and status don't change. A verified test
+gains the breaths only; see <a
+href="12-bulk-import.html#merge-mode">Bulk Import in depth</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Everything starts ticked. Untick what you don't want, then click
+<strong>Import Selected</strong>, or click <strong>Skip</strong> to
+close the window. If MedGraphics returns a test with no breath data,
+that test is skipped and reported, and your test is left as it was. The
+window doesn't open when there is nothing more to offer.</p>
+<p>You can run the same check for a patient without importing first.
+Click <strong>Find Prior Tests in MedGraphics</strong> in the patient
+window (<strong>Edit Patient</strong>) or in the trend section of the
+<strong>Report</strong> tab. Systole searches by MRN, then by name, and
+opens the same window. If nothing new is found, a short message says
+so.</p>
+<h2 id="bulk-import">Bulk Import</h2>
+<p><strong>Bulk Import</strong>, on the <strong>Data Management</strong>
+tab, brings in a whole folder or many files at once.</p>
+<p><img src="img/08-data-management.png"
+alt="Data Management tab with the Bulk Import, .pedal File Download, REDCap CSV Export, Site Configuration and Protocol Mappings sections" /></p>
+<ol type="1">
+<li>Click <strong>Select Files</strong> or <strong>Select
+Folder</strong> (or <strong>MedGraphics</strong>, when a connection is
+set up). Systole picks up <code>.sum</code> and <code>.pedal</code>
+files and ignores everything else.</li>
+<li>Choose the <strong>Import Status</strong> for new tests
+(<em>Preliminary</em>, <em>Historical</em> or <em>Verified</em>) and
+what to do with <strong>Duplicates</strong> (<strong>Review</strong>,
+<strong>Skip</strong> or <strong>Overwrite</strong>).</li>
+<li>Click <strong>Dry Run</strong> to see what would happen to each file
+without saving anything.</li>
+<li>Click <strong>Start Import</strong>.</li>
+</ol>
+<p>Turn on <strong>Merge Mode</strong> when the files add data to tests
+you already have, such as a folder of breath-by-breath exports. <a
+href="12-bulk-import.html">Bulk Import in depth</a> describes the
+settings, what a merge may change, and how verified tests are
+protected.</p>
+<h2 id="resolving-items-in-the-review-queue">Resolving items in the
+Review queue</h2>
+<p>When an import needs a decision from you, Systole puts the test in
+the <strong>Review</strong> sub-tab of <strong>Records</strong>. That
+sub-tab appears only when something is waiting, with a count beside it.
+The bulk import results box has a <strong>Review Matches</strong> button
+that takes you there.</p>
+<p><img src="img/02-review-queue.png"
+alt="The Review sub-tab listing imported tests that need a decision, with action buttons on each row" /></p>
+<p>Each row shows the file, the patient, the MRN, the date of service
+and the issue. Click a row to compare the imported data with the
+existing record, with the differences highlighted.</p>
+<h3 id="patient-matches">Patient matches</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Choice</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A close match, or <em>n</em> patient matches</td>
+<td>**Link to #**<em>n</em></td>
+<td>Saves the test to that patient. If only the spelling of the name
+differs, Systole asks which spelling is current and keeps the other as a
+searchable alias. Cancel leaves the item in the queue</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>New Patient</strong></td>
+<td>Creates a new patient for the test</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Skip</strong></td>
+<td>Discards the imported test</td>
+</tr>
+<tr>
+<td><strong>Exact match found</strong> (a matching patient was added
+since the import)</td>
+<td>**Link to #**<em>n</em>, <strong>New Patient</strong> or
+<strong>Skip</strong></td>
+<td>As above</td>
+</tr>
+<tr>
+<td><strong>No matching patients</strong> (the candidates were changed
+or merged since the import)</td>
+<td><strong>New Patient</strong> or <strong>Skip</strong></td>
+<td>As above</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If linking a patient reveals that the test is already in Records,
+Systole offers to merge it.</p>
+<h3 id="duplicate-tests">Duplicate tests</h3>
+<p>The issue reads <strong>Duplicate test (GUID match)</strong> when the
+file's unique test ID matches a test you have, or <strong>Duplicate test
+(same DOS)</strong> when the patient and date of service match. A
+<strong>verified</strong> tag means the existing test is verified.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Merge</strong></td>
+<td>Fills the existing test's blank values from the import. Values it
+already has stay, and the import's other values are kept as extended
+values. A verified test gains only breath-by-breath data it lacks, and
+no value changes</td>
+</tr>
+<tr>
+<td><strong>Overwrite</strong></td>
+<td>Replaces the whole test with the import. The values it replaces are
+kept as extended values. On a verified test this is an amendment:
+Systole explains what will change, asks for your reason and marks the
+test <em>Amended</em></td>
+</tr>
+<tr>
+<td><strong>Keep as extended data</strong></td>
+<td>Changes nothing in the test and keeps the import's values as
+extended values, which you can see with <strong>Show extended
+data</strong></td>
+</tr>
+<tr>
+<td><strong>Skip</strong></td>
+<td>Discards the import and keeps the existing test as it is</td>
+</tr>
+<tr>
+<td><strong>Save</strong></td>
+<td>Offered when the matching test has been deleted since the import.
+Saves the import as a new test</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Extended values are explained in <a
+href="12-bulk-import.html#extended-data">Bulk Import in depth</a>.</p>
+<h3 id="a-test-that-belongs-to-another-patient">A test that belongs to
+another patient</h3>
+<p><strong>Patient mismatch (GUID)</strong> means the file's unique test
+ID matches a test filed under a different patient. The row names that
+patient.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Save for</strong> <em>name</em></td>
+<td>Saves the import as a new test for the imported patient</td>
+</tr>
+<tr>
+<td><strong>Overwrite</strong></td>
+<td>Replaces the existing test, which belongs to the other patient</td>
+</tr>
+<tr>
+<td><strong>Skip</strong></td>
+<td>Discards the import</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Discard All</strong>, above the list, empties the whole queue
+after you confirm.</p>
+<div class="note">
+<div class="title">
+<p>Note</p>
+</div>
+<p>The name-spelling question also appears outside imports. If you save
+or download a test that isn't linked to a patient yet, Systole looks for
+a match and shows <strong>Similar Patients Found</strong>.
+<strong>Link</strong> there asks the same question, and cancelling
+returns you to the patient list without saving. See <a
+href="10-patients.html">Patients</a>.</p>
+</div>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="10-patients.html"><span class="pager-dir">Previous</span><span class="pager-title">Patients</span></a>
+
+      <a class="pager-next" href="12-bulk-import.html"><span class="pager-dir">Next</span><span class="pager-title">Bulk Import in depth</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

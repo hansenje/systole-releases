@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Predicted values · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page current"><a href="07-predicted-values.html" aria-current="page"><span class="nav-num">7</span> Predicted values</a><div class="nav-sections"><ul>
+<li><a href="#what-systole-needs-before-it-predicts"
+id="toc-what-systole-needs-before-it-predicts">What Systole needs before
+it predicts</a></li>
+<li><a href="#the-eight-equations" id="toc-the-eight-equations">The
+eight equations</a></li>
+<li><a href="#reading-the-table" id="toc-reading-the-table">Reading the
+table</a></li>
+<li><a href="#the-detail-panel" id="toc-the-detail-panel">The detail
+panel</a></li>
+<li><a href="#choosing-the-reference-for-the-report"
+id="toc-choosing-the-reference-for-the-report">Choosing the reference
+for the report</a></li>
+<li><a href="#when-modality-or-race-isnt-recorded"
+id="toc-when-modality-or-race-isnt-recorded">When modality or race isn't
+recorded</a></li>
+<li><a href="#comparing-equations"
+id="toc-comparing-equations">Comparing equations</a></li>
+</ul></div></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 7 · Results</p>
+
+    <h1 class="page-title">Predicted values</h1>
+<p>The <strong>Reference</strong> tab compares the open test with eight
+published normative equations. For each one it shows the predicted peak
+VO₂ (oxygen uptake), the observed value as a percent of predicted, and a
+z-score where the equation provides one. Use it to see which equations
+suit the patient and to choose the one the clinical report uses.</p>
+<p><img src="img/05-reference-tab.png"
+alt="The Reference tab: all eight equations with status dots, predicted VO₂, percent predicted, z-scores and the Report column" /></p>
+<h2 id="what-systole-needs-before-it-predicts">What Systole needs before
+it predicts</h2>
+<p>Predictions appear by themselves once the test has these values, all
+within range:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Accepted range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Age</td>
+<td>6 to 100 years</td>
+</tr>
+<tr>
+<td>Height</td>
+<td>100 to 250 cm</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>15 to 300 kg</td>
+</tr>
+<tr>
+<td>Sex</td>
+<td>Male or Female</td>
+</tr>
+<tr>
+<td>Modality</td>
+<td>Any modality recorded on the Exercise tab</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If any value is missing or out of range, the Reference tab, the
+Report tab and the trend charts show no predictions. The Reference tab
+lists what is wrong under "Predictions can't be calculated for this
+test", with a <strong>Go to Exercise</strong> button. A height typed in
+inches (64 instead of 163) is the usual cause. If the table is
+unexpectedly empty, check height, weight, age and sex first.</p>
+<p>No equation is offered for a child under 6, because none is validated
+below that age.</p>
+<h2 id="the-eight-equations">The eight equations</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Equation</th>
+<th>Validated ages</th>
+<th>Modality</th>
+<th>What it predicts</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jones</strong> (1985)</td>
+<td>15 to 71</td>
+<td>Cycle and treadmill</td>
+<td>Peak VO₂</td>
+<td>Treadmill prediction is the cycle value plus 8%</td>
+</tr>
+<tr>
+<td><strong>Hansen/Wasserman</strong> (1984)</td>
+<td>30 and older; 18 to 29 with caution</td>
+<td>Cycle and treadmill</td>
+<td>Peak VO₂</td>
+<td>Separate equations for underweight men, normal or overweight men,
+and women. Ages under 30 are calculated as 30. Treadmill adds 11%</td>
+</tr>
+<tr>
+<td><strong>Cooper</strong> (1984)</td>
+<td>Under 18</td>
+<td>Cycle and treadmill</td>
+<td>Peak VO₂</td>
+<td>Chooses a variant: short stature (under 130 cm), tall and thin (BMI
+under 19), or the standard height-based equation. Treadmill adds 8%
+(short or thin variants) or 7.5% (standard)</td>
+</tr>
+<tr>
+<td><strong>FRIEND</strong> (2018)</td>
+<td>20 to 85; 18 and 19 with caution</td>
+<td>Cycle and treadmill</td>
+<td>Peak VO₂</td>
+<td>From a large US fitness cohort. Ages under 20 are calculated as
+20</td>
+</tr>
+<tr>
+<td><strong>Burstein</strong> (2021)</td>
+<td>6 to 18; up to 21 with caution</td>
+<td>Cycle</td>
+<td>Peak VO₂ and other CPET variables</td>
+<td>Separate coefficients for White, Black and Other (Hispanic is
+calculated as Other). Ages over 18 are calculated as 18</td>
+</tr>
+<tr>
+<td><strong>Blanchard</strong> (2018)</td>
+<td>12 to 18; 10, 11 and up to 21 with caution</td>
+<td>Cycle</td>
+<td>Peak VO₂ and other CPET variables, with z-scores</td>
+<td>Uses a corrected weight when BMI is above the 85th percentile. Ages
+are calculated as 12 to 18</td>
+</tr>
+<tr>
+<td><strong>Fernie</strong> (2024)</td>
+<td>6 to 18; up to 21 with caution</td>
+<td>Cycle and treadmill</td>
+<td>Peak VO₂ and other CPET variables</td>
+<td>Separate cycle and treadmill equations, adjusted for ethnicity
+(White, Hispanic, Other). Ages over 18 are calculated as 18</td>
+</tr>
+<tr>
+<td><strong>Amedro</strong> (2023)</td>
+<td>6 to 18; 19 to 21 with caution</td>
+<td>Cycle</td>
+<td>Peak VO₂ and other CPET variables, with z-scores</td>
+<td>From an international pediatric cohort. Ages over 18 are calculated
+as 18</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img src="img/diagrams/07-equation-ages.svg" class="diagram"
+alt="Bar chart of the ages each equation covers, from 6 to 100 years. Burstein, Blanchard and Amedro are cycle only; Fernie, Cooper, Jones, FRIEND and Hansen/Wasserman cover cycle and treadmill. Burstein and Fernie: validated 6 to 18, caution to 21. Blanchard: caution at 10 and 11, validated 12 to 18, caution to 21. Amedro: validated 6 to 18, caution 19 to 21. Cooper: under 18. Jones: 15 to 71. FRIEND: caution at 18 and 19, validated 20 to 85. Hansen/Wasserman: caution 18 to 29, validated 30 and older." /></p>
+<p>Equations that are cycle only (Burstein, Blanchard, Amedro) still
+calculate for a treadmill test, but show yellow (caution).</p>
+<h2 id="reading-the-table">Reading the table</h2>
+<p>All eight equations are listed in one table, green first, then
+yellow, then red.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status dot</td>
+<td>Whether the equation suits this patient (see below)</td>
+</tr>
+<tr>
+<td><strong>Equation</strong></td>
+<td>The equation's name</td>
+</tr>
+<tr>
+<td><strong>Pred VO₂</strong></td>
+<td>Predicted peak VO₂ in mL/min and mL/kg/min</td>
+</tr>
+<tr>
+<td><strong>%Pred</strong></td>
+<td>Observed peak VO₂ as a percent of predicted, when the test has an
+observed peak VO₂</td>
+</tr>
+<tr>
+<td><strong>Z</strong></td>
+<td>Z-score for peak VO₂ (Blanchard and Amedro only)</td>
+</tr>
+<tr>
+<td><strong>Note</strong></td>
+<td>Which variant was used and any adjustment, such as "Age adjusted to
+18 years"</td>
+</tr>
+<tr>
+<td><strong>Report</strong></td>
+<td>The equation the clinical report uses</td>
+</tr>
+<tr>
+<td><strong>i</strong></td>
+<td>The formula, citation, age range and modality</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If <strong>Show extended data</strong> is on and the test has no peak
+VO₂ of its own, %Pred uses the extended value and marks it. See <a
+href="04-entering-data.html">Entering CPET data</a> for extended
+data.</p>
+<h3 id="status-colors">Status colors</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green (appropriate)</td>
+<td>The patient is inside the population the equation was built
+from</td>
+<td>A 14-year-old on a cycle: Blanchard is green</td>
+</tr>
+<tr>
+<td>Yellow (caution)</td>
+<td>Near the edge of the range, so the age was adjusted, or a cycle-only
+equation used for a treadmill test</td>
+<td>A 20-year-old: Burstein is calculated at age 18 and shows
+yellow</td>
+</tr>
+<tr>
+<td>Red (not appropriate)</td>
+<td>Outside the population</td>
+<td>An 8-year-old: Jones is red</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A red row still shows its predicted value. Don't use it for
+interpretation.</p>
+<div class="warning">
+<div class="title">
+<p>Warning</p>
+</div>
+<p>If an equation predicts a peak VO₂ that is zero or negative, Systole
+marks it red with the note "Predicted peak VO2 is not physiologic for
+these inputs; check height and weight units" and calculates no percent
+predicted from it.</p>
+</div>
+<h2 id="the-detail-panel">The detail panel</h2>
+<p><img src="img/05-reference-detail.png"
+alt="The detail panel for Blanchard: status badge, predicted and observed peak VO₂ side by side, the predicted variables grouped by phase, and the Show Cross-Equation Comparison button" /></p>
+<p>Click a row to open its details below the table. Opening another row
+closes the first. The panel shows:</p>
+<ul>
+<li>the equation's name, its status and the <strong>i</strong>
+button</li>
+<li>the full note, and for a yellow or red row the reason</li>
+<li><strong>Predicted Peak VO₂</strong> beside <strong>Observed Peak
+VO₂</strong>, with percent predicted and, for Blanchard and Amedro, the
+z-score</li>
+<li>for Burstein, Blanchard, Fernie and Amedro, every variable the
+equation predicts, grouped by phase (Rest, Anaerobic Threshold, Peak
+Exercise), with the observed value, percent predicted and z-score where
+available</li>
+</ul>
+<h2 id="choosing-the-reference-for-the-report">Choosing the reference
+for the report</h2>
+<p>The <strong>Report</strong> column chooses the equation the <a
+href="08-report.html">clinical report</a> uses. The choice also sets the
+predicted peak VO₂ line on the 9-panel plot, and it is saved with the
+test.</p>
+<ol type="1">
+<li>Open the test and click the <strong>Reference</strong> tab.</li>
+<li>In the equation's row, click the button in the
+<strong>Report</strong> column.</li>
+</ol>
+<p>The Report tab updates at once. You can change the choice at any time
+while the test can be edited.</p>
+<h3 id="the-site-default">The site default</h3>
+<p>Until you choose, Systole uses your site's default for the patient's
+age and modality, set in <strong>Settings</strong> under <strong>Default
+Normative References</strong> (see <a href="15-site-setup.html">Setting
+up your site</a>). The Report tab then shows the name followed by "(site
+default)". Unless your site changed them, the defaults are:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Age (completed years)</th>
+<th>Cycle</th>
+<th>Treadmill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 to 18</td>
+<td>Blanchard</td>
+<td>Cooper</td>
+</tr>
+<tr>
+<td>19 and older</td>
+<td>Hansen/Wasserman</td>
+<td>Hansen/Wasserman</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Recumbent Cycle and Other take the cycle default. A test with no
+explicit choice follows the setting, so it changes when your site
+changes the default.</p>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>When you verify a test, Systole saves the reference in use at that
+moment, including one that came from the site default. A verified test
+keeps that reference even if the site default changes later. To change
+it, amend the test first (see <a href="06-test-status.html">Test status
+and verification</a>).</p>
+</div>
+<h3 id="which-equation-to-consider">Which equation to consider</h3>
+<p>These are starting points, and your lab's practice decides.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Patient</th>
+<th>Equations to consider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Child or adolescent, cycle</td>
+<td>Blanchard (12 to 18, BMI-corrected, z-scores); Amedro (6 to 18,
+z-scores, international cohort); Burstein (6 to 18, race-specific)</td>
+</tr>
+<tr>
+<td>Child or adolescent, treadmill</td>
+<td>Fernie (6 to 18, separate treadmill equations, ethnicity-adjusted);
+Cooper</td>
+</tr>
+<tr>
+<td>Adult</td>
+<td>Hansen/Wasserman (accounts for body habitus, +11% on treadmill);
+Jones (cycle reference); FRIEND (both modalities, large US cohort)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="when-modality-or-race-isnt-recorded">When modality or race isn't
+recorded</h2>
+<p>Modality is required. Every equation depends on it, so a test without
+one gets no predictions. The Reference tab shows "Select the test's
+modality to calculate predictions" and a <strong>Go to Exercise</strong>
+button instead. Removing the modality removes the predictions, and
+choosing one calculates them again. Recumbent Cycle and Other count as
+recorded and are predicted as cycle ergometry.</p>
+<p>Race is not required. If race isn't recorded, Systole calculates as
+if the patient were White/Caucasian and says so in the note of each
+equation that uses race, for example: "Female equation, White/Caucasian,
+Cycle ergometry (race not recorded; White/Caucasian assumed)". Only
+Burstein and Fernie use race.</p>
+<p>The assumed race is used for the calculation only. It is not saved to
+the test or the patient. The REDCap export leaves race blank (ethnicity
+exports as Unknown), and an exported <code>.pedal</code> file doesn't
+carry a race nobody recorded. Record the real race with <strong>Edit
+Patient</strong> and the predictions are calculated again (see <a
+href="10-patients.html">Patients</a>).</p>
+<h2 id="comparing-equations">Comparing equations</h2>
+<p>To see the multi-variable equations (Burstein, Blanchard, Fernie,
+Amedro) side by side:</p>
+<ol type="1">
+<li>Click a row to open the detail panel.</li>
+<li>Click <strong>Show Cross-Equation Comparison</strong>. A table of
+variables appears, colored by type (Hemodynamic, Oxygen Consumption,
+Ventilation, Spirometry).</li>
+<li>Click an equation's column header to expand its predicted values,
+z-scores and percent predicted.</li>
+<li>Click <strong>Reset Table</strong> to collapse the columns again, or
+<strong>Hide Cross-Equation Comparison</strong> to close the table.</li>
+</ol>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="06-test-status.html"><span class="pager-dir">Previous</span><span class="pager-title">Test status and verification</span></a>
+
+      <a class="pager-next" href="08-report.html"><span class="pager-dir">Next</span><span class="pager-title">The clinical report</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

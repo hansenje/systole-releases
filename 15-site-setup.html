@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Setting up your site · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">12</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page current"><a href="15-site-setup.html" aria-current="page"><span class="nav-num">15</span> Setting up your site</a><div class="nav-sections"><ul>
+<li><a href="#application-mode" id="toc-application-mode">Application
+mode</a></li>
+<li><a href="#license" id="toc-license">License</a></li>
+<li><a href="#pedal-site-id" id="toc-pedal-site-id">PEDAL Site
+ID</a></li>
+<li><a href="#mrn-digit-length" id="toc-mrn-digit-length">MRN digit
+length</a></li>
+<li><a href="#protocol-mappings" id="toc-protocol-mappings">Protocol
+mappings</a></li>
+<li><a href="#default-normative-references"
+id="toc-default-normative-references">Default normative
+references</a></li>
+</ul></div></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 15 · Settings</p>
+
+    <h1 class="page-title">Setting up your site</h1>
+<p>These are the settings a site sets once, usually when Systole is
+installed, and revisits rarely. Most are on the
+<strong>Settings</strong> tab. The PEDAL Site ID, MRN digit length and
+protocol mappings are on the <strong>Data Management</strong> tab,
+beside the REDCap export they feed.</p>
+<p><img src="img/09-settings.png"
+alt="Settings tab, showing the Application Mode, License, Default Normative References, averaging, Database Management, Troubleshooting, Software Updates, Auto-Backup and MedGraphics Connection sections" /></p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Where</th>
+<th>Needed before</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#application-mode">Application mode</a></td>
+<td>Settings</td>
+<td>Entering real patients</td>
+</tr>
+<tr>
+<td><a href="#license">License</a></td>
+<td>Settings</td>
+<td>Creating, importing and exporting tests</td>
+</tr>
+<tr>
+<td><a href="#pedal-site-id">PEDAL Site ID</a></td>
+<td>Data Management → Site Configuration</td>
+<td>Any REDCap export</td>
+</tr>
+<tr>
+<td><a href="#mrn-digit-length">MRN digit length</a></td>
+<td>Data Management → Site Configuration</td>
+<td>Importing tests, if your MRNs have leading zeros</td>
+</tr>
+<tr>
+<td><a href="#protocol-mappings">Protocol mappings</a></td>
+<td>Data Management → Protocol Mappings</td>
+<td>A REDCap export with every protocol coded</td>
+</tr>
+<tr>
+<td><a href="#default-normative-references">Default normative
+references</a></td>
+<td>Settings</td>
+<td>Reports on tests with no reference chosen</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Settings for averaging breath data are explained in <a
+href="16-averaging.html">Averaging breath data</a>.</p>
+<h2 id="application-mode">Application mode</h2>
+<p>Systole keeps two separate sets of records:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Holds</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clinical</strong></td>
+<td>Your real patients and tests</td>
+<td>Clinical work and PEDAL registry submissions</td>
+</tr>
+<tr>
+<td><strong>Demo</strong></td>
+<td>A bundled set of fictional patients</td>
+<td>Exploring Systole and training staff</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To switch:</p>
+<ol type="1">
+<li>On the <strong>Settings</strong> tab, under <strong>Application
+Mode</strong>, choose <strong>Demo</strong> or <strong>Clinical</strong>
+next to <strong>Current Mode</strong>.</li>
+<li>Click <strong>Switch &amp; Restart</strong> in the
+confirmation.</li>
+</ol>
+<p>Systole restarts in the other mode. Switching does not move, merge or
+delete the records of either mode. While you are in Demo mode, a banner
+at the top of the window says so, with a <strong>Switch to Clinical
+Mode</strong> link that opens this section.</p>
+<p>In Demo mode, <strong>Reset Demo Data</strong> discards every change
+you made to the demo records and restores the bundled set. Systole asks
+first, then restarts. The button does not appear in Clinical mode.</p>
+<h2 id="license">License</h2>
+<p>Systole is licensed per site. The PEDAL coordinating center supplies
+the key.</p>
+<ol type="1">
+<li>On the <strong>Settings</strong> tab, under
+<strong>License</strong>, paste the key into <strong>License
+Key</strong>.</li>
+<li>Click <strong>Verify &amp; Apply</strong>. The status changes to
+<strong>Licensed</strong>.</li>
+</ol>
+<p>The key is checked on this computer, without connecting to the
+internet.</p>
+<p>Without a valid key the status reads <strong>Not licensed</strong>
+(or <strong>Expired</strong>, <strong>Invalid</strong> or
+<strong>Unreadable</strong>), and an amber banner at the top of the
+window counts down a 14-day grace period. Everything works during the
+grace period. After it ends, you can no longer start a new test, import,
+or export .pedal files or a REDCap file. Your records stay readable and
+are not deleted.</p>
+<p>The key is kept on this computer, not with your records. It does not
+travel with an exported copy of your records (<strong>Export
+Database</strong>), so enter it again when you move Systole to a new
+computer. <strong>Remove License</strong> clears the stored key. You
+will rarely need it.</p>
+<h2 id="pedal-site-id">PEDAL Site ID</h2>
+<p>The PEDAL data coordinating center assigns each site an ID. It is the
+first part of every REDCap record ID Systole creates, in the form
+<em>site</em>-<em>PEDAL ID</em>-<em>visit</em>. With Site ID
+<code>396</code>, a patient with PEDAL ID <code>4567</code> and their
+first visit, the REDCap record ID is <code>396-4567-1</code>.</p>
+<ol type="1">
+<li>On the <strong>Data Management</strong> tab, under <strong>Site
+Configuration</strong>, type your ID into <strong>PEDAL Site
+ID</strong>.</li>
+<li>Click <strong>Save Site ID</strong>.</li>
+</ol>
+<p>The REDCap export stays locked until a Site ID is saved.</p>
+<h2 id="mrn-digit-length">MRN digit length</h2>
+<p>Many hospitals use MRNs of a fixed length with leading zeros, such as
+<code>045496181</code>. Older records or other systems may drop the
+zeros (<code>45496181</code>), and then Systole would treat them as two
+different patients. <strong>MRN Digit Length</strong> pads shorter MRNs
+with leading zeros to the length you set, so both forms match.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (default)</td>
+<td>MRNs are stored and matched exactly as entered.</td>
+</tr>
+<tr>
+<td>9 (common at Epic sites)</td>
+<td><code>45496181</code> is stored and matched as
+<code>045496181</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Padding applies when a patient is created or edited, when an imported
+test is matched to a patient, and when you look a patient up by MRN.
+Patients already in your records are not changed. When padding is on, a
+lookup also compares MRNs with their leading zeros removed, so older
+unpadded records still match.</p>
+<p>To set it, type the length into <strong>MRN Digit Length</strong>
+under <strong>Data Management → Site Configuration</strong> and click
+<strong>Save</strong> on that row.</p>
+<h2 id="protocol-mappings">Protocol mappings</h2>
+<p>Breeze and other CPET systems record the protocol as free text, for
+example "Godfrey Cycle 15W/min". REDCap needs a protocol code from the
+PEDAL data dictionary. The protocol mappings on the <strong>Data
+Management</strong> tab translate each of your local protocol names into
+a code, once, for every test that uses it.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local Protocol Name</strong></td>
+<td>The protocol name as your CPET system writes it. Filled in for you
+from imported tests.</td>
+</tr>
+<tr>
+<td><strong>Modality</strong></td>
+<td>Cycle, Treadmill, Recumbent or Other. The same name can have one
+mapping per modality.</td>
+</tr>
+<tr>
+<td><strong>REDCap Protocol</strong></td>
+<td>The code from the PEDAL data dictionary. The list shows the
+treadmill protocols for Treadmill and the cycle protocols for the other
+modalities.</td>
+</tr>
+<tr>
+<td><strong>Watts</strong> (cycle)</td>
+<td>The work-rate increment, for Cycle and Recumbent. Systole fills it
+in when the name contains a number followed by "W" or "watt". Check
+it.</td>
+</tr>
+<tr>
+<td><strong>Description</strong> (if Other)</td>
+<td>Appears when you choose 88 – Other. Describe the protocol.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each change is saved as you make it. Click <strong>✕</strong> to
+remove a mapping.</p>
+<h3 id="setting-up-your-mappings">Setting up your mappings</h3>
+<ol type="1">
+<li>On the <strong>Data Management</strong> tab, go to <strong>Protocol
+Mappings</strong>. Protocols from tests you have imported are already
+listed, and each new protocol name is added on import.</li>
+<li>Click <strong>Scan Database</strong> to pick up any protocol in your
+records that is not listed yet. The button briefly shows how many were
+added, or <strong>No new protocols</strong>.</li>
+<li>Click <strong>+ Add Mapping</strong> to add a protocol you have not
+imported yet, and type its name.</li>
+<li>For each row, choose the <strong>Modality</strong> and the
+<strong>REDCap Protocol</strong>, and check <strong>Watts</strong> for
+cycle protocols.</li>
+</ol>
+<p>A row with no REDCap code is highlighted in amber. When you export to
+REDCap, the export lists any unmapped protocol among the selected tests,
+so you can map it first.</p>
+<h3 id="example">Example</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Local Protocol Name</th>
+<th>Modality</th>
+<th>REDCap Protocol</th>
+<th>Watts</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Godfrey Cycle 15W/min</td>
+<td>Cycle</td>
+<td>3 – Godfrey (120-150cm)</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>Ramp 20W</td>
+<td>Cycle</td>
+<td>1 – Generic Ramp</td>
+<td>20</td>
+<td></td>
+</tr>
+<tr>
+<td>Bruce</td>
+<td>Treadmill</td>
+<td>9 – Bruce (standard protocol)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Arm ergometer 10W</td>
+<td>Other</td>
+<td>88 – Other</td>
+<td></td>
+<td>Arm crank, 10 W/min</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="default-normative-references">Default normative references</h2>
+<p>The report and the trend charts use one prediction equation per test.
+When nobody has chosen one for a test (the button in the
+<strong>Report</strong> column of the Reference tab), Systole uses the
+site default for the patient's age at the test and the modality. See <a
+href="07-predicted-values.html">Predicted values</a> for the equations
+themselves.</p>
+<p>The defaults as installed:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Age group</th>
+<th>Cycle</th>
+<th>Treadmill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–18 years</td>
+<td>Blanchard 2018</td>
+<td>Cooper 1984</td>
+</tr>
+<tr>
+<td>19 and older</td>
+<td>Hansen/Wasserman 1984</td>
+<td>Hansen/Wasserman 1984</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Age groups use completed years: a patient aged 18 years and 7 months
+falls in "0–18 years".</li>
+<li>Recumbent cycle and Other modalities use the <strong>Cycle</strong>
+default.</li>
+</ul>
+<p>To change a default, choose another equation in that cell. The change
+is saved at once.</p>
+<h3 id="changing-the-age-groups">Changing the age groups</h3>
+<ol type="1">
+<li>Click <strong>Edit Age Groups</strong>. The upper age of each group
+becomes editable, and each row gets its own buttons.</li>
+<li>Type a new upper age to move a boundary. The next group starts one
+year later.</li>
+<li>Click <strong>Split</strong> to divide a group in two, or
+<strong>✕</strong> to remove one. There must be at least two groups, and
+the last has no upper age limit.</li>
+<li>Click <strong>Done</strong>.</li>
+</ol>
+<p><strong>Reset to Defaults</strong> restores the two groups and
+equations in the table above.</p>
+<h3 id="which-tests-a-change-affects">Which tests a change affects</h3>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>Changing a default changes the reference shown for every preliminary,
+historical and amended test that has no reference chosen. It does not
+change verified tests: when a test is verified, Systole saves the
+reference in use at that moment with the test, so the verified
+interpretation stays as it was signed. To use a different reference on a
+verified test, amend it first (<a href="06-test-status.html">Test status
+and verification</a>).</p>
+</div>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="14-data-repairs.html"><span class="pager-dir">Previous</span><span class="pager-title">Data repairs</span></a>
+
+      <a class="pager-next" href="16-averaging.html"><span class="pager-dir">Next</span><span class="pager-title">Averaging breath data</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>

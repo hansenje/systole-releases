@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Bulk Import in depth · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">6</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">7</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">8</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">9</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">10</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">11</span> Importing tests</a></li><li class="nav-page current"><a href="12-bulk-import.html" aria-current="page"><span class="nav-num">12</span> Bulk Import in depth</a><div class="nav-sections"><ul>
+<li><a href="#importing-new-tests"
+id="toc-importing-new-tests">Importing new tests</a></li>
+<li><a href="#what-happens-to-each-file"
+id="toc-what-happens-to-each-file">What happens to each file</a></li>
+<li><a href="#merge-mode" id="toc-merge-mode">Merge Mode</a></li>
+<li><a href="#extended-data" id="toc-extended-data">Extended
+data</a></li>
+<li><a href="#recalculating-summaries-for-tests-already-in-systole"
+id="toc-recalculating-summaries-for-tests-already-in-systole">Recalculating
+summaries for tests already in Systole</a></li>
+<li><a href="#correcting-records-from-a-spreadsheet"
+id="toc-correcting-records-from-a-spreadsheet">Correcting records from a
+spreadsheet</a></li>
+<li><a href="#resolving-what-systole-couldnt-decide"
+id="toc-resolving-what-systole-couldnt-decide">Resolving what Systole
+couldn't decide</a></li>
+<li><a href="#situation-by-situation"
+id="toc-situation-by-situation">Situation by situation</a></li>
+<li><a href="#tips" id="toc-tips">Tips</a></li>
+</ul></div></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">13</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">14</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">15</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">16</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">17</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">18</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">19</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.5</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 12 · Managing records</p>
+
+    <h1 class="page-title">Bulk Import in depth</h1>
+<p><strong>Bulk Import</strong>, on the <strong>Data Management</strong>
+tab of Systole, brings in many test files at once. Systole handles each
+file with the same rules it uses for a single import, and sends a test
+to Review when it needs your decision.</p>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p><strong>A verified test's values change only through an
+amendment.</strong> Bulk Import may add breath-by-breath data to a
+verified test that has none, but it never changes the test's summary, AT
+or PFT values, and never amends a test for you. To change a verified
+test, open it, click <strong>Amend</strong> and give a reason.</p>
+</div>
+<h2 id="importing-new-tests">Importing new tests</h2>
+<ol type="1">
+<li>Go to <strong>Data Management</strong> and find <strong>Bulk
+Import</strong>.</li>
+<li>Click <strong>Select Files</strong> or <strong>Select
+Folder</strong>. When a MedGraphics connection is set up there is also a
+<strong>MedGraphics</strong> button, which lets you pick tests from
+BreezeSuite. Systole picks up Breeze <code>.sum</code> files and Systole
+<code>.pedal</code> files and ignores everything else. It counts what it
+found, for example "42 files selected (40 .sum, 2 .pedal)".</li>
+<li>Choose the settings in the table below.</li>
+<li>Click <strong>Dry Run</strong> to check what the settings will do
+(see below).</li>
+<li>Click <strong>Start Import</strong>. A progress bar follows each
+file. <strong>Cancel</strong> stops after the current file; tests
+already imported stay imported.</li>
+</ol>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Import Status</strong></td>
+<td>Preliminary</td>
+<td>The status new tests get. Use <em>Historical</em> for old data you
+want only for trends, and <em>Verified</em> only for tests already
+signed off elsewhere</td>
+</tr>
+<tr>
+<td><strong>Use status from file</strong></td>
+<td>On</td>
+<td>If a <code>.pedal</code> file carries its own status
+(<em>Preliminary</em>, <em>Historical</em> or <em>Verified</em>), that
+status wins over <strong>Import Status</strong>. The test's history
+records that the status came from the file, with the verifier's name
+when the file has one. A <code>.pedal</code> file of an amended test
+carries <em>Preliminary</em>. A file with no status, or one Systole
+doesn't recognize, gets <strong>Import Status</strong></td>
+</tr>
+<tr>
+<td><strong>Duplicates</strong></td>
+<td>Review</td>
+<td>What happens when the test is already in Systole: send it to
+<strong>Review</strong>, <strong>Skip</strong> it, or
+<strong>Overwrite</strong> the existing test. A verified test goes to
+Review instead of being overwritten</td>
+</tr>
+<tr>
+<td><strong>Merge Mode</strong></td>
+<td>Off</td>
+<td>Add the file's data to the matching test instead of treating it as a
+duplicate. See <a href="#merge-mode">Merge Mode</a></td>
+</tr>
+<tr>
+<td><strong>Recalculate summaries from merged breath data</strong></td>
+<td>Off</td>
+<td>Available with Merge Mode. See <a
+href="#recalculating-summaries-during-a-merge">Recalculating summaries
+during a merge</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If a file doesn't say how its breath data was averaged, Systole asks
+which method to use. It asks once per import, and your answer covers
+every such file in that import. Tick <strong>Don't ask again. Always use
+the site default when a file doesn't state a method.</strong> to stop
+the question (the same setting is under <strong>Settings → Averaging
+Settings</strong>).</p>
+<h3 id="dry-run">Dry Run</h3>
+<p><strong>Dry Run</strong> shows what your settings would do to each
+file: new test, merge, skip, overwrite, sent to Review, or error, and
+whether a summary would be recalculated. It runs the real import and
+then undoes it, so its report matches what <strong>Start Import</strong>
+will do. Nothing is saved. Your file selection is kept, so you can
+change a setting, run it again, and then import.</p>
+<h3 id="the-results-box">The results box</h3>
+<p>When the import finishes, a results box lists:</p>
+<ul>
+<li>tests imported, skipped and overwritten</li>
+<li>merges, on three lines that add up to the number of files merged
+(test updated, test unchanged but extended values kept, nothing new to
+add)</li>
+<li>patients created or linked</li>
+<li>breath data added to verified tests, and verified tests sent to
+Review</li>
+<li>items needing review, with a <strong>Review Matches</strong> button
+that takes you to them</li>
+<li>errors, under <strong>Error details</strong></li>
+</ul>
+<h2 id="what-happens-to-each-file">What happens to each file</h2>
+<p><img src="img/diagrams/12-bulk-import-flow.svg" class="diagram"
+alt="Flow chart. Is the test already in Systole, by the file&#39;s test ID or by MRN and date of service? If not, it becomes a new test with the chosen status. If it is and Merge Mode is on, the file is merged value by value, except that when both have breath data the Duplicates setting decides first. If Merge Mode is off, the Duplicates setting decides: Review, Skip or Overwrite. Either way, a verified test goes to Review instead of being overwritten or having its breath data replaced." /></p>
+<p>Systole makes these decisions in order for every file:</p>
+<ol type="1">
+<li><strong>Match the patient.</strong> A clear match links the test, a
+close match goes to Review, and no match creates a new patient. The
+rules are in <a href="#matching-the-patient">Matching the
+patient</a>.</li>
+<li><strong>Is the test already in Systole?</strong> Systole looks first
+for the file's unique test ID, then for the same patient and date of
+service. If there is no match, the file is saved as a new test with the
+chosen status, even in Merge Mode.</li>
+<li><strong>Does the match belong to a different patient?</strong> Then
+the file always goes to Review, whatever you chose.</li>
+<li><strong>Merge Mode on:</strong> the file is merged into the test
+value by value. Only when both the test and the file have
+breath-by-breath data does <strong>Duplicates</strong> decide first:
+<strong>Skip</strong> skips the file, <strong>Review</strong> sends it
+to Review, <strong>Overwrite</strong> lets the merge replace the breath
+data. A verified test always goes to Review in that case.</li>
+<li><strong>Merge Mode off:</strong> <strong>Duplicates</strong>
+decides. <strong>Review</strong> sends the file to Review,
+<strong>Skip</strong> skips it, <strong>Overwrite</strong> replaces the
+existing test. An overwrite of a verified test goes to Review
+instead.</li>
+</ol>
+<h2 id="merge-mode">Merge Mode</h2>
+<p>Turn on <strong>Merge Mode</strong> when the files are extra data for
+tests you already have, such as a folder of breath-by-breath exports.
+Every file that matches a test is merged, including a file with summary
+values only. Systole compares the test and the file one value at a time,
+and the result depends on which side already has the value.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Test empty, file has it</th>
+<th>Both have it</th>
+<th>Test has it, file empty</th>
+<th>Both empty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Breath-by-breath data</strong></td>
+<td>Added. A verified test gets the breaths and nothing else</td>
+<td><strong>Duplicates</strong> decides first. If the merge goes ahead,
+the file's breaths replace the old set whole. A verified test goes to
+Review instead</td>
+<td>Kept</td>
+<td>Stays empty</td>
+</tr>
+<tr>
+<td><strong>Summary values</strong> (Rest, AT, Peak)</td>
+<td>Filled from the file. On a verified test, kept as an extended value
+instead</td>
+<td>Test's value kept; the file's kept as an extended value</td>
+<td>Kept</td>
+<td>Stays blank. Merge Mode never calculates a summary unless you turn
+on <strong>Recalculate summaries from merged breath data</strong></td>
+</tr>
+<tr>
+<td><strong>PFT values</strong></td>
+<td>Filled. On a verified test, kept as an extended value instead</td>
+<td>Test's value kept; the file's kept as an extended value</td>
+<td>Kept</td>
+<td>Stays blank</td>
+</tr>
+<tr>
+<td><strong>Slopes and other derived values</strong> (VE/VCO₂ slope,
+OUES, VO₂/work slope)</td>
+<td>Filled. On a verified test, kept as an extended value instead</td>
+<td>Test's value kept; the file's kept as an extended value</td>
+<td>Kept</td>
+<td>Stays blank</td>
+</tr>
+<tr>
+<td><strong>Exercise protocol</strong></td>
+<td>Filled, except on a verified test</td>
+<td>Test's protocol kept</td>
+<td>Kept</td>
+<td>Stays blank</td>
+</tr>
+<tr>
+<td><strong>Exercise time</strong></td>
+<td>Filled from the file's reported time, or from its exercise and
+recovery markers if it reports none; not on a verified test</td>
+<td>Test's value kept</td>
+<td>Kept</td>
+<td>Stays blank</td>
+</tr>
+<tr>
+<td><strong>Patient details, diagnosis, prescription, report text, test
+status</strong></td>
+<td>Never changed</td>
+<td>Never changed</td>
+<td>Never changed</td>
+<td>Never changed</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Merge Mode never corrects a value the test already has. To replace
+values, use <strong>Overwrite</strong> (a verified test goes to Review,
+where Overwrite asks for your reason and marks the test
+<em>Amended</em>).</p>
+<p>A Breeze file whose summary was already averaged in Breeze is used as
+it is to fill blanks, and is not averaged again.</p>
+<h3 id="merging-onto-a-verified-test">Merging onto a verified test</h3>
+<p>A merge onto a verified test that has no breath data adds the breaths
+and nothing else. The test stays <em>Verified</em>, with no amendment.
+Its summary, AT and PFT values stay as verified, blanks included,
+because a blank AT may be the reader's decision. The file's other values
+are kept as extended values.</p>
+<p>The file's exercise and recovery markers and its AT time are held,
+not applied. They take effect only when you amend the test and click
+<strong>Fill Missing from BxB</strong> or <strong>Recompute from
+BxB</strong> on the Exercise tab (see <a
+href="04-entering-data.html">Entering CPET data</a> in the guide). Until
+then the AT stays as verified.</p>
+<p>If the verified test already has breath data, the file goes to Review
+and nothing changes.</p>
+<h3 id="recalculating-summaries-during-a-merge">Recalculating summaries
+during a merge</h3>
+<p>Normally a merge adds breath data without touching summary values the
+test already has, so a summary typed in or imported earlier can end up
+describing different data from what the test now holds.</p>
+<p>With <strong>Recalculate summaries from merged breath data</strong>
+on, whenever a merge adds or replaces breath data on a
+<em>Preliminary</em> or <em>Historical</em> test, Systole recalculates
+its Rest, AT and Peak values from the breaths, as <strong>Recompute from
+BxB</strong> would. It recalculates every value the breath data can
+give, not only the blanks. Values the breath data can't produce (blood
+pressure, anything typed in) are left alone. Verified and amended tests
+are never recalculated. <strong>Dry Run</strong> shows which tests would
+be recalculated.</p>
+<h3 id="combinations-to-watch">Combinations to watch</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What you get</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Summary-only test, breath-by-breath file (the usual merge)</td>
+<td>The breaths are added; the summary stays as it was unless
+recalculation is on</td>
+<td>Recalculate afterwards with <a
+href="#recalculating-summaries-for-tests-already-in-systole">Recalculate
+Summaries from Breath Data</a>, or open the test and click
+<strong>Recompute from BxB</strong> (on a verified test, click
+<strong>Amend</strong> first)</td>
+</tr>
+<tr>
+<td>Summary partly filled</td>
+<td>Blanks are filled from the file; entered values stay. One test can
+hold values from two sources, or two averaging methods</td>
+<td>Check these tests before you verify them</td>
+</tr>
+<tr>
+<td>Both sides have breath data</td>
+<td>With <strong>Review</strong> (the default) the test goes to Review;
+a verified test always does. If you let the merge go ahead, the old
+breaths are replaced but the summary stays</td>
+<td>Recalculate the summary, or check it describes the new data</td>
+</tr>
+<tr>
+<td>The file disagrees with the test</td>
+<td>The file's value is kept as an extended value, not applied</td>
+<td>Use <strong>Overwrite</strong> to replace the test's values</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="common-questions">Common questions</h3>
+<p><strong>Is a verified test marked <em>Amended</em>, skipped, or
+changed without a history entry when a merge adds data to it?</strong>
+None of these. It stays <em>Verified</em> with no amendment. If it has
+no breath data, the breaths are added and nothing else changes; timing
+and AT time are held until an amendment. If it already has breath data,
+the file goes to Review.</p>
+<p><strong>If only some summary values are blank, does Systole calculate
+only those?</strong> In Merge Mode, only when <strong>Recalculate
+summaries from merged breath data</strong> is on, and then it
+recalculates every value the breaths can give. Otherwise a summary is
+calculated only when a file imports as a new test or overwrites one,
+never for a test imported as <em>Verified</em>, and only if peak VO₂ is
+blank. It then fills every blank it can and keeps the rest. The
+exception is a new <em>Preliminary</em> test whose file summary was not
+averaged (every MedGraphics test): its summary is replaced with one
+using your site's averaging. The device's original values are kept with
+the test.</p>
+<p><strong>Does the results box show values that weren't applied because
+the test already had them?</strong> They are kept with the test as
+extended values. <strong>Dry Run</strong> marks each file that would
+keep some, and the results line <strong>Merged: extended values kept,
+test unchanged</strong> counts them. Open a test and click
+<strong>Extended data (n)</strong> to see each value, where it came
+from, and the test's own value.</p>
+<p><strong>Can existing summary values be recalculated from newly merged
+breath data?</strong> Yes, in three ways: turn on <strong>Recalculate
+summaries from merged breath data</strong> while importing; afterwards,
+for many tests, use <strong>Recalculate Summaries from Breath
+Data</strong>; or, for one test, click <strong>Fill Missing from
+BxB</strong> (blanks only) or <strong>Recompute from BxB</strong> (every
+value the breaths can give) on the Exercise tab. A verified test must be
+amended first, and if a merge added breaths to it, the first click also
+applies the held timing and AT time.</p>
+<h2 id="extended-data">Extended data</h2>
+<p>A merge never changes a value the test already has, and never fills a
+verified test's blanks. Each file value the merge didn't apply is kept
+with the test as an <strong>extended value</strong>, along with the file
+it came from. An <strong>Overwrite</strong> keeps the values it replaces
+in the same way.</p>
+<p>Extended values are kept apart from the test. They are not sent to
+REDCap or used for predicted values, and they enter the test only when
+you apply them.</p>
+<p>An <strong>Unaveraged</strong> Breeze export reports single breaths,
+which are too noisy to use. Its Rest, AT and Peak values are
+recalculated from the file's breaths with your site's averaging
+settings, both for filling blanks and for extended values. If the file
+has no breaths, those values are left out. If the file has no AT time,
+its AT values are left out too.</p>
+<h3 id="when-the-at-values-dont-fit">When the AT values don't fit</h3>
+<p>If a test has its own AT VO₂, Systole checks that the AT values
+waiting to fill its blanks fit it. If no point in the breath data has
+that VO₂ with those values (within ±1.5%, averaged as the test's summary
+was), the <strong>Extended data</strong> window says so and the results
+box counts the test. A reader may have overread the AT by hand without
+moving it in Breeze. Remeasure the AT on the 9-panel plot, or disregard
+the warning if you're satisfied with the AT. The warning doesn't block
+anything.</p>
+<h3 id="seeing-extended-values">Seeing extended values</h3>
+<p>Click <strong>Show extended data</strong> at the top right. Blank
+boxes then show their extended value in purple with a dashed border, and
+hovering shows where it came from. It is off until you turn it on, and
+the choice is saved on this computer only. In Records, the <strong>Has
+extended data</strong> filter lists the tests that have some.</p>
+<h3 id="applying-them-to-one-test">Applying them to one test</h3>
+<ol type="1">
+<li>Open the test and click <strong>Extended data (n)</strong> in the
+summary bar (<em>n</em> is the number of fields).</li>
+<li>The window lists every field with an extended value next to the
+test's own value, including values that disagree with the test. Blank
+fields start selected. On a verified test nothing starts selected, and
+only <strong>Discard selected</strong> is available until you amend
+it.</li>
+<li>Choose the value to fill. Where two files disagree, pick one.</li>
+<li>Click <strong>Apply selected</strong>.</li>
+</ol>
+<p>Only blanks are filled. A value the test already has is shown for
+reference and doesn't change. Any field can be selected and removed with
+<strong>Discard selected</strong>. VO₂/kg, O₂ pulse and peak METs aren't
+listed when the test has the values they're calculated from.</p>
+<h3 id="applying-them-to-many-tests">Applying them to many tests</h3>
+<ol type="1">
+<li>On <strong>Data Management</strong>, find <strong>Apply Extended
+Data</strong> and click <strong>Preview</strong>. It shows how many
+tests and values would be filled.</li>
+<li>Click <strong>Apply</strong> and give one reason.</li>
+</ol>
+<p>Only blanks are filled. Verified tests are amended with your reason,
+filled and verified again, so each test's history shows it.</p>
+<h2
+id="recalculating-summaries-for-tests-already-in-systole">Recalculating
+summaries for tests already in Systole</h2>
+<p><strong>Recalculate Summaries from Breath Data</strong>, on
+<strong>Data Management</strong>, recalculates Rest, AT and Peak from
+breath-by-breath data for many tests at once, the same as
+<strong>Recompute from BxB</strong> on each one. Use it after merging
+breath data without the recalculation option, or after changing your
+averaging settings.</p>
+<ol type="1">
+<li>Under <strong>Include</strong>, tick <strong>Preliminary
+tests</strong>, <strong>Historical tests</strong> or both. Verified and
+amended tests are never included.</li>
+<li>Click <strong>Preview</strong>. Systole lists every eligible test
+with breath data and what would change (for example, peak VO₂ 2150 →
+2238) without changing anything.</li>
+<li>Click <strong>Recalculate N tests</strong> and confirm. Only the
+tests in the preview change.</li>
+</ol>
+<p>Each test keeps its own averaging method (the one chosen on its
+9-panel plot, otherwise the site default). Data already averaged in
+Breeze is used as it is and not averaged again. The AT is taken at the
+test's saved AT time. Values the breath data can't produce are left
+alone. A test open with unsaved changes is skipped. Tests already sent
+to REDCap are marked to be sent again.</p>
+<div class="warning">
+<div class="title">
+<p>Warning</p>
+</div>
+<p>This replaces summary values, including ones typed by hand. For a
+single test, <strong>Fill Missing from BxB</strong> on the Exercise tab
+fills only blanks.</p>
+</div>
+<h2 id="correcting-records-from-a-spreadsheet">Correcting records from a
+spreadsheet</h2>
+<p><strong>Patch Records from a Spreadsheet</strong>, on <strong>Data
+Management</strong>, fills in or corrects details on patients and tests
+you already have, from a CSV file. Use it for network IDs, or for
+medications and diagnoses gathered in a chart review.</p>
+<h3 id="what-it-can-change">What it can change</h3>
+<p>The columns use the names and codes of Systole's REDCap export, so
+you can edit an export and use it as it is. Any other column, modality
+included, is listed as ignored and changes nothing.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>On the patient</th>
+<th>On a test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CNU networks (<code>cnuid___1</code> to <code>cnuid___6</code>)</td>
+<td>Diagnosis (<code>pedal_dx</code> and its sub-type columns)</td>
+</tr>
+<tr>
+<td>ACTION, NPC-QIC, FON, PC4 Family and SV-ONE IDs
+(<code>action_id</code>, <code>npcqic_id</code>, <code>fon_id</code>,
+<code>cnu_id</code>, <code>svone_id</code>)</td>
+<td>On cardiac medications (<code>cardmeds_yn_1</code>: 1 Yes, 0
+No)</td>
+</tr>
+<tr>
+<td>Sex (<code>sex</code>: 1 male, 2 female)</td>
+<td>Medication classes (<code>medication_1___1</code> to
+<code>medication_1___88</code>, 1 = ticked)</td>
+</tr>
+<tr>
+<td>Gender identity (<code>gender_idn</code>,
+<code>gender_idn_other</code>)</td>
+<td>Other medication (<code>medication_1_oth</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="which-record-a-row-is-for">Which record a row is for</h3>
+<ul>
+<li>A test: <code>record_id</code> from a REDCap export, or
+<code>mrn</code> together with <code>dos_1</code> (the test date). If a
+patient has two tests on the same date, use <code>record_id</code>.</li>
+<li>A patient: <code>mrn</code> (or <code>patient_id</code>) on its own.
+Such a row can change only patient details.</li>
+</ul>
+<h3 id="steps">Steps</h3>
+<ol type="1">
+<li><p>Choose the CSV file and click <strong>Preview</strong>. Nothing
+changes yet. For each row the preview shows every field the file gives,
+what the record has now, and what the file has:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Preview says</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fill blank</strong></td>
+<td>The record has no value, so the file's value will be used</td>
+</tr>
+<tr>
+<td><strong>Already matches</strong></td>
+<td>Nothing to do</td>
+</tr>
+<tr>
+<td><strong>Replace?</strong></td>
+<td>The record has a different value. It is replaced only if you tick
+<strong>Replace</strong></td>
+</tr>
+<tr>
+<td><strong>Not applied</strong></td>
+<td>The row matches no record, or two rows give the same field different
+values</td>
+</tr>
+</tbody>
+</table>
+</div></li>
+<li><p>Tick the values you want replaced.</p></li>
+<li><p>If a change amends a verified test, type a reason. A change of
+sex counts, because sex is carried onto every test of that
+patient.</p></li>
+<li><p>Click <strong>Apply N changes</strong> and confirm.</p></li>
+</ol>
+<p>A blank cell never clears a value. Verified tests are amended with
+your reason, changed, and verified again under the same verifier, so
+each test's history shows it. Changed records are marked to be sent to
+REDCap again. Systole keeps a log of every value a patch changed and the
+value it replaced.</p>
+<h2 id="resolving-what-systole-couldnt-decide">Resolving what Systole
+couldn't decide</h2>
+<p>Anything set aside goes to the <strong>Review</strong> sub-tab in
+<strong>Records</strong>, which appears only when something is waiting.
+Click a row to see the imported data next to the existing record, with
+the differences highlighted. The full list of choices is in <a
+href="11-importing.html#resolving-items-in-the-review-queue">Importing
+tests</a> in the guide.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Set aside because</th>
+<th>Your choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The patient partly matches someone already in Systole</td>
+<td>Link to that patient, create a <strong>New Patient</strong>, or
+<strong>Skip</strong></td>
+</tr>
+<tr>
+<td>The test looks like one already in Systole</td>
+<td><strong>Merge</strong> fills the existing test's blanks and keeps
+every value it has; on a verified test it adds only breath data the test
+lacks. <strong>Overwrite</strong> replaces the whole test and keeps the
+replaced values as extended values; on a verified test it explains what
+will change and asks for your reason. <strong>Keep as extended
+data</strong> changes nothing in the test. <strong>Skip</strong>
+discards the import</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>If the only difference is a name spelled two ways, linking asks which
+spelling is current. The other is kept as a searchable alias.
+<strong>Discard All</strong> empties the whole queue after you
+confirm.</p>
+<h2 id="situation-by-situation">Situation by situation</h2>
+<h3 id="matching-the-patient">Matching the patient</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What Systole does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MRN and name both match a patient</td>
+<td>Links the test to that patient</td>
+</tr>
+<tr>
+<td>MRN matches; the name matches a saved alternate spelling</td>
+<td>Links the test</td>
+</tr>
+<tr>
+<td>MRN matches, but the name is different</td>
+<td>Sends it to Review. Never links on MRN alone</td>
+</tr>
+<tr>
+<td>The MRN has extra or missing leading zeros</td>
+<td>Treats it as the same MRN</td>
+</tr>
+<tr>
+<td>No MRN match, but name and date of birth match exactly one
+patient</td>
+<td>Links the test</td>
+</tr>
+<tr>
+<td>Name and date of birth match more than one patient</td>
+<td>Sends it to Review</td>
+</tr>
+<tr>
+<td>Nothing matches</td>
+<td>Creates a new patient</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="tests-already-in-systole">Tests already in Systole</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What Systole does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same file test ID, or same patient and date of service</td>
+<td>Follows your <strong>Duplicates</strong> choice</td>
+</tr>
+<tr>
+<td>The matching test belongs to a different patient</td>
+<td>Sends it to Review, whatever you chose</td>
+</tr>
+<tr>
+<td>You chose <strong>Overwrite</strong> and the existing test is
+verified</td>
+<td>Sends it to Review. Nothing changes until you choose
+<strong>Overwrite</strong> there, which asks for your reason and marks
+the test <em>Amended</em></td>
+</tr>
+<tr>
+<td>Merge Mode, and both the test and the file have breath data</td>
+<td>Follows your <strong>Duplicates</strong> choice before replacing the
+breaths. A verified test always goes to Review</td>
+</tr>
+<tr>
+<td>Merge Mode, and the file has summary values only</td>
+<td>Merges it: fills the test's blanks and changes nothing it already
+has. Never overwrites</td>
+</tr>
+<tr>
+<td>Merge Mode, and no matching test</td>
+<td>Imports the file as a new test</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="status-and-summary-values">Status and summary values</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What Systole does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You import as <em>Verified</em></td>
+<td>Saves each test as the file has it, with no summary calculated from
+its breaths, and records "Imported as finalized" in its history</td>
+</tr>
+<tr>
+<td>A <code>.pedal</code> file says <em>Verified</em> and <strong>Use
+status from file</strong> is on</td>
+<td>The same as importing as <em>Verified</em>. The history reads
+"Imported as finalized — verified by <em>name</em>, from file" (or "—
+status from file" when the file names no verifier)</td>
+</tr>
+<tr>
+<td>A new test has breath data but no summary values</td>
+<td>Calculates Rest, AT and Peak with your site's averaging settings,
+unless it is imported as <em>Verified</em></td>
+</tr>
+<tr>
+<td>Merge Mode adds breath data to a <em>Preliminary</em> or
+<em>Historical</em> test with recalculation on</td>
+<td>Recalculates its summary; values the breaths can't produce are
+kept</td>
+</tr>
+<tr>
+<td>A Breeze file was already averaged in Breeze</td>
+<td>Keeps Breeze's summary and does not average it again</td>
+</tr>
+<tr>
+<td><strong>Dry Run</strong></td>
+<td>Runs the whole import, reports it file by file, then undoes it.
+Nothing is saved</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="stopping-and-errors">Stopping and errors</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What Systole does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You click <strong>Cancel</strong> partway through</td>
+<td>Stops after the current file. Tests already imported stay</td>
+</tr>
+<tr>
+<td>A file is damaged or unreadable</td>
+<td>Skips it, carries on, and lists it under <strong>Error
+details</strong></td>
+</tr>
+<tr>
+<td>The folder holds other kinds of file</td>
+<td>Ignores them</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="tips">Tips</h2>
+<ul>
+<li>To bring in old data, import it as <em>Historical</em>. Those tests
+appear in trend charts but stay out of REDCap exports unless you tick
+<strong>Include historical tests</strong> when exporting.</li>
+<li>If you're not sure what a setting will do, click <strong>Dry
+Run</strong>.</li>
+<li>If you're not sure about duplicates, leave
+<strong>Duplicates</strong> on <strong>Review</strong>. You decide each
+case afterwards.</li>
+<li>With <strong>Skip</strong> or <strong>Review</strong> you can run
+the same folder again: tests already in Systole aren't imported
+twice.</li>
+<li>Back up before you choose <strong>Overwrite</strong>. It can't be
+undone in Systole.</li>
+<li>If the Review sub-tab is missing, nothing is waiting in it.</li>
+</ul>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="11-importing.html"><span class="pager-dir">Previous</span><span class="pager-title">Importing tests</span></a>
+
+      <a class="pager-next" href="13-exporting.html"><span class="pager-dir">Next</span><span class="pager-title">Exporting and REDCap</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
