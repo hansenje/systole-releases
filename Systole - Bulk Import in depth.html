@@ -447,8 +447,8 @@ change a setting, run it again, and then import.</p>
 <ul>
 <li>tests imported, skipped and overwritten</li>
 <li>merges, on three lines that add up to the number of files merged
-(test updated, test unchanged but extended values kept, nothing new to
-add)</li>
+(test updated, file kept as a source with the test unchanged, nothing
+new to add)</li>
 <li>patients created or linked</li>
 <li>breath data added to verified tests, and verified tests sent to
 Review</li>
@@ -510,25 +510,24 @@ Review instead</td>
 </tr>
 <tr>
 <td><strong>Summary values</strong> (Rest, AT, Peak)</td>
-<td>Filled from the file. On a verified test, kept as an extended value
-instead</td>
-<td>Test&#39;s value kept; the file&#39;s kept as an extended value</td>
+<td>Filled from the file. On a verified test, not filled</td>
+<td>Test&#39;s value kept</td>
 <td>Kept</td>
 <td>Stays blank. Merge Mode never calculates a summary unless you turn
 on <strong>Recalculate summaries from merged breath data</strong></td>
 </tr>
 <tr>
 <td><strong>PFT values</strong></td>
-<td>Filled. On a verified test, kept as an extended value instead</td>
-<td>Test&#39;s value kept; the file&#39;s kept as an extended value</td>
+<td>Filled. On a verified test, not filled</td>
+<td>Test&#39;s value kept</td>
 <td>Kept</td>
 <td>Stays blank</td>
 </tr>
 <tr>
 <td><strong>Slopes and other derived values</strong> (VE/VCO₂ slope,
 OUES, VO₂/work slope)</td>
-<td>Filled. On a verified test, kept as an extended value instead</td>
-<td>Test&#39;s value kept; the file&#39;s kept as an extended value</td>
+<td>Filled. On a verified test, not filled</td>
+<td>Test&#39;s value kept</td>
 <td>Kept</td>
 <td>Stays blank</td>
 </tr>
@@ -557,18 +556,19 @@ status</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Merge Mode never corrects a value the test already has. To replace
-values, use <strong>Overwrite</strong> (a verified test goes to Review,
-where Overwrite asks for your reason and marks the test
-<em>Amended</em>).</p>
-<p>A Breeze file whose summary was already averaged in Breeze is used as
-it is to fill blanks, and is not averaged again.</p>
+<p>In every case, the whole file is also kept with the test as a source,
+so every value it offered can be compared later (see <a href="#other-sources">Other sources</a>). Merge Mode never corrects a
+value the test already has. To replace values, use
+<strong>Overwrite</strong> (a verified test goes to Review, where
+Overwrite asks for your reason and marks the test <em>Amended</em>).</p>
+<p>A <code>.sum</code> file whose summary was already averaged in Breeze
+is used as it is to fill blanks, and is not averaged again.</p>
 <h3 id="merging-onto-a-verified-test">Merging onto a verified test</h3>
 <p>A merge onto a verified test that has no breath data adds the breaths
 and nothing else. The test stays <em>Verified</em>, with no amendment.
 Its summary, AT and PFT values stay as verified, blanks included,
-because a blank AT may be the reader&#39;s decision. The file&#39;s other values
-are kept as extended values.</p>
+because a blank AT may be the reader&#39;s decision. The whole file is kept
+as a source.</p>
 <p>The file&#39;s exercise and recovery markers and its AT time are held,
 not applied. They take effect only when you amend the test and click
 <strong>Fill Missing from BxB</strong> or <strong>Recompute from
@@ -624,8 +624,9 @@ breaths are replaced but the summary stays</td>
 </tr>
 <tr>
 <td>The file disagrees with the test</td>
-<td>The file&#39;s value is kept as an extended value, not applied</td>
-<td>Use <strong>Overwrite</strong> to replace the test&#39;s values</td>
+<td>The test&#39;s value stays. The file is kept as a source</td>
+<td>Compare it on the Sources tab and copy the values you want, or use
+<strong>Overwrite</strong> to replace the whole test</td>
 </tr>
 </tbody>
 </table>
@@ -648,12 +649,12 @@ averaged (every MedGraphics test): its summary is replaced with one
 using your site&#39;s averaging. The device&#39;s original values are kept with
 the test.</p>
 <p><strong>Does the results box show values that weren&#39;t applied because
-the test already had them?</strong> They are kept with the test as
-extended values. <strong>Dry Run</strong> marks each file that would
-keep some, and the results line <strong>Merged: extended values kept,
-test unchanged</strong> counts them. Open a test and click
-<strong>Extended data (n)</strong> to see each value, where it came
-from, and the test&#39;s own value.</p>
+the test already had them?</strong> The whole file is kept with the test
+as a source, so nothing it offered is lost. The results line
+<strong>Merged: file kept as a source, test unchanged</strong> counts
+the merges that changed nothing in the test. Open a test and use its
+<strong>Sources</strong> tab to see each of the file&#39;s values next to
+the test&#39;s own.</p>
 <p><strong>Can existing summary values be recalculated from newly merged
 breath data?</strong> Yes, in three ways: turn on <strong>Recalculate
 summaries from merged breath data</strong> while importing; afterwards,
@@ -663,61 +664,37 @@ BxB</strong> (blanks only) or <strong>Recompute from BxB</strong> (every
 value the breaths can give) on the Exercise tab. A verified test must be
 amended first, and if a merge added breaths to it, the first click also
 applies the held timing and AT time.</p>
-<h2 id="extended-data">Extended data</h2>
+<h2 id="other-sources">Other sources</h2>
 <p>A merge never changes a value the test already has, and never fills a
-verified test&#39;s blanks. Each file value the merge didn&#39;t apply is kept
-with the test as an <strong>extended value</strong>, along with the file
-it came from. An <strong>Overwrite</strong> keeps the values it replaces
-in the same way.</p>
-<p>Extended values are kept apart from the test. They are not sent to
-REDCap or used for predicted values, and they enter the test only when
-you apply them.</p>
-<p>An <strong>Unaveraged</strong> Breeze export reports single breaths,
-which are too noisy to use. Its Rest, AT and Peak values are
+verified test&#39;s blanks. Instead, the whole file is kept with the test as
+a <em>source</em>, along with its name and how it was averaged. An
+<strong>Overwrite</strong> keeps the test&#39;s earlier values as a source
+in the same way, and <strong>Keep as source</strong> in the Review queue
+keeps a duplicate file without changing the test.</p>
+<p>A source is kept apart from the test. It isn&#39;t sent to REDCap, used
+for predicted values or shown in the test&#39;s boxes. Its values enter the
+test only when you copy them on the test&#39;s <strong>Sources</strong> tab,
+which compares one source with the test and copies whole groups of
+values (all the AT values together, for example), with a reason and a
+new verification on a verified test. Other sources for a test in the
+guide explains the tab. In Records, the <strong>Has other
+sources</strong> chip lists the tests that have one.</p>
+<p>An <strong>Unaveraged</strong> <code>.sum</code> file reports single
+breaths, which are too noisy to use. Its Rest, AT and Peak values are
 recalculated from the file&#39;s breaths with your site&#39;s averaging
-settings, both for filling blanks and for extended values. If the file
-has no breaths, those values are left out. If the file has no AT time,
-its AT values are left out too.</p>
-<h3 id="when-the-at-values-dont-fit">When the AT values don&#39;t fit</h3>
-<p>If a test has its own AT VO₂, Systole checks that the AT values
-waiting to fill its blanks fit it. If no point in the breath data has
-that VO₂ with those values (within ±1.5%, averaged as the test&#39;s summary
-was), the <strong>Extended data</strong> window says so and the results
-box counts the test. A reader may have overread the AT by hand without
-moving it in Breeze. Remeasure the AT on the 9-panel plot, or disregard
-the warning if you&#39;re satisfied with the AT. The warning doesn&#39;t block
-anything.</p>
-<h3 id="seeing-extended-values">Seeing extended values</h3>
-<p>Click <strong>Show extended data</strong> at the top right. Blank
-boxes then show their extended value in purple with a dashed border, and
-hovering shows where it came from. It is off until you turn it on, and
-the choice is saved on this computer only. In Records, the <strong>Has
-extended data</strong> filter lists the tests that have some.</p>
-<h3 id="applying-them-to-one-test">Applying them to one test</h3>
-<ol type="1">
-<li>Open the test and click <strong>Extended data (n)</strong> in the
-summary bar (<em>n</em> is the number of fields).</li>
-<li>The window lists every field with an extended value next to the
-test&#39;s own value, including values that disagree with the test. Blank
-fields start selected. On a verified test nothing starts selected, and
-only <strong>Discard selected</strong> is available until you amend
-it.</li>
-<li>Choose the value to fill. Where two files disagree, pick one.</li>
-<li>Click <strong>Apply selected</strong>.</li>
-</ol>
-<p>Only blanks are filled. A value the test already has is shown for
-reference and doesn&#39;t change. Any field can be selected and removed with
-<strong>Discard selected</strong>. VO₂/kg, O₂ pulse and peak METs aren&#39;t
-listed when the test has the values they&#39;re calculated from.</p>
-<h3 id="applying-them-to-many-tests">Applying them to many tests</h3>
-<ol type="1">
-<li>On <strong>Data Management</strong>, find <strong>Apply Extended
-Data</strong> and click <strong>Preview</strong>. It shows how many
-tests and values would be filled.</li>
-<li>Click <strong>Apply</strong> and give one reason.</li>
-</ol>
-<p>Only blanks are filled. Verified tests are amended with your reason,
-filled and verified again, so each test&#39;s history shows it.</p>
+settings, both for filling blanks and for the source. If the file has no
+breaths, those values are left out. If the file has no AT time, its AT
+values are left out too.</p>
+<h3 id="when-the-at-doesnt-match">When the AT doesn&#39;t match</h3>
+<p>If the test has its own AT VO₂, Systole checks the file&#39;s AT VO₂
+against it. If they differ by more than 1.5%, the results box counts the
+test under <strong>Tests where the file&#39;s AT matches no point in the
+test&#39;s breaths (compare on the Sources tab)</strong>. A reader may have
+overread the AT by hand without moving it in Breeze, so the file&#39;s AT
+values come from another moment. Compare the source&#39;s AT on the Sources
+tab, where you can also show it on the 9-panel plot, or disregard the
+warning if you&#39;re satisfied with the test&#39;s AT. The warning doesn&#39;t
+block anything.</p>
 <h2 id="recalculating-summaries-for-tests-already-in-systole">Recalculating
 summaries for tests already in Systole</h2>
 <p><strong>Recalculate Summaries from Breath Data</strong>, on
@@ -868,10 +845,10 @@ tests in the guide.</p>
 <td><strong>Merge</strong> fills the existing test&#39;s blanks and keeps
 every value it has; on a verified test it adds only breath data the test
 lacks. <strong>Overwrite</strong> replaces the whole test and keeps the
-replaced values as extended values; on a verified test it explains what
-will change and asks for your reason. <strong>Keep as extended
-data</strong> changes nothing in the test. <strong>Skip</strong>
-discards the import</td>
+test&#39;s earlier values as a source; on a verified test it explains what
+will change and asks for your reason. <strong>Keep as source</strong>
+changes nothing in the test and keeps the file as a source.
+<strong>Skip</strong> discards the import</td>
 </tr>
 </tbody>
 </table>
@@ -1045,8 +1022,8 @@ undone in Systole.</li>
 <li>If the Review sub-tab is missing, nothing is waiting in it.</li>
 </ul>
 <hr />
-<p><em>A single-page copy of chapter 12 of the Systole User Guide, made
-2026-12-14 for Systole 1.3.0-beta.6. The full guide is under Help in
+<p><em>A single-page copy of chapter 13 of the Systole User Guide, made
+2026-12-14 for Systole 1.3.0-beta.7. The full guide is under Help in
 Systole. © 2026 The Regents of the University of Michigan.</em></p>
 </body>
 </html>

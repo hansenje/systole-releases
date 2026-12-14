@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="pandoc (Systole guide build)">
+<title>Other sources for a test · Systole User Guide</title>
+<link rel="icon" type="image/svg+xml" href="img/brand/systole-icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="search-index.js" defer></script>
+<script src="search.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the page</a>
+
+<header class="topbar">
+  <button type="button" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Show the contents">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="topbar-brand" href="index.html"><img src="img/brand/systole-icon.svg" alt=""> Systole User Guide</a>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="index.html">
+    <img src="img/brand/systole-icon.svg" alt="">
+    <span class="brand-text"><span class="brand-name">Systole</span><span class="brand-sub">User Guide</span></span>
+  </a>
+  <div class="pulse-rule" aria-hidden="true"></div>
+  <div id="guide-search-mount" class="search-mount"></div>
+  <nav class="book-nav" aria-label="Contents">
+<ol class="nav-list"><li class="nav-page nav-home"><a href="index.html">Home</a></li><li class="nav-part"><span class="nav-part-title">Getting started</span><ol><li class="nav-page"><a href="01-welcome.html"><span class="nav-num">1</span> Welcome to Systole</a></li><li class="nav-page"><a href="02-quick-start.html"><span class="nav-num">2</span> Quick start</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Working with a test</span><ol><li class="nav-page"><a href="03-records.html"><span class="nav-num">3</span> Finding patients and tests</a></li><li class="nav-page"><a href="04-entering-data.html"><span class="nav-num">4</span> Entering CPET data</a></li><li class="nav-page"><a href="05-breath-data.html"><span class="nav-num">5</span> Breath-by-breath data</a></li><li class="nav-page current"><a href="21-sources.html" aria-current="page"><span class="nav-num">6</span> Other sources for a test</a><div class="nav-sections"><ul>
+<li><a href="#what-a-source-is" id="toc-what-a-source-is">What a source
+is</a></li>
+<li><a href="#the-notice-under-the-summary-bar"
+id="toc-the-notice-under-the-summary-bar">The notice under the summary
+bar</a></li>
+<li><a href="#the-sources-tab" id="toc-the-sources-tab">The Sources
+tab</a></li>
+<li><a href="#copying-values-into-the-test"
+id="toc-copying-values-into-the-test">Copying values into the
+test</a></li>
+<li><a href="#comparing-a-sources-at-on-the-9-panel"
+id="toc-comparing-a-sources-at-on-the-9-panel">Comparing a source's AT
+on the 9-panel</a></li>
+<li><a href="#discarding-a-source"
+id="toc-discarding-a-source">Discarding a source</a></li>
+<li><a href="#finding-tests-that-have-sources"
+id="toc-finding-tests-that-have-sources">Finding tests that have
+sources</a></li>
+</ul></div></li><li class="nav-page"><a href="06-test-status.html"><span class="nav-num">7</span> Test status and verification</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Results</span><ol><li class="nav-page"><a href="07-predicted-values.html"><span class="nav-num">8</span> Predicted values</a></li><li class="nav-page"><a href="08-report.html"><span class="nav-num">9</span> The clinical report</a></li><li class="nav-page"><a href="09-prescription.html"><span class="nav-num">10</span> Exercise prescription</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Managing records</span><ol><li class="nav-page"><a href="10-patients.html"><span class="nav-num">11</span> Patients</a></li><li class="nav-page"><a href="11-importing.html"><span class="nav-num">12</span> Importing tests</a></li><li class="nav-page"><a href="12-bulk-import.html"><span class="nav-num">13</span> Bulk Import in depth</a></li><li class="nav-page"><a href="13-exporting.html"><span class="nav-num">14</span> Exporting and REDCap</a></li><li class="nav-page"><a href="14-data-repairs.html"><span class="nav-num">15</span> Data repairs</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Settings</span><ol><li class="nav-page"><a href="15-site-setup.html"><span class="nav-num">16</span> Setting up your site</a></li><li class="nav-page"><a href="16-averaging.html"><span class="nav-num">17</span> Averaging breath data</a></li><li class="nav-page"><a href="17-maintenance.html"><span class="nav-num">18</span> Backups, updates and troubleshooting</a></li></ol></li><li class="nav-part"><span class="nav-part-title">Reference</span><ol><li class="nav-page"><a href="18-glossary.html"><span class="nav-num">19</span> Glossary</a></li><li class="nav-page"><a href="19-whats-new.html"><span class="nav-num">20</span> What's new</a></li></ol></li></ol>
+  </nav>
+  <p class="sidebar-foot">For Systole 1.3.0-beta.7</p>
+</aside>
+
+<div class="page">
+  <main id="content" class="chapter">
+    <p class="part-label">Chapter 6 · Working with a test</p>
+
+    <h1 class="page-title">Other sources for a test</h1>
+<p>Sometimes a second file arrives for a test you already have: a merge,
+an overwrite, or a duplicate you chose not to apply. Systole keeps that
+file whole, beside the test, as a <em>source</em>. The
+<strong>Sources</strong> tab compares it with the test, and you copy
+from it only the values you choose.</p>
+<h2 id="what-a-source-is">What a source is</h2>
+<p>Every screen in Systole shows the test's own values: the Exercise,
+BxB, Reference, Report and Prescription tabs, the trends, Records and
+every export. A source is kept apart from them. It holds everything one
+file offered for the test, as it arrived: the values, how they were
+averaged, the file's AT time, and whether it had breath-by-breath data.
+Systole never edits a source.</p>
+<p>A test gets a source in these ways:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>How it arrived</th>
+<th>What the source holds</th>
+<th>What happens to the test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A merge (Bulk Import's Merge Mode, or <strong>Merge</strong> in the
+Review queue)</td>
+<td>The whole file</td>
+<td>Blanks are filled on an unverified test. A verified test gains only
+breath data it lacks</td>
+</tr>
+<tr>
+<td><strong>Overwrite</strong> (Bulk Import or the Review queue)</td>
+<td>The test's values from before the overwrite, named <em>Earlier
+values</em>. Kept only when the overwrite removed or changed
+something</td>
+<td>Replaced by the file</td>
+</tr>
+<tr>
+<td><strong>Keep as source</strong> in the Review queue</td>
+<td>The whole file</td>
+<td>Nothing changes</td>
+</tr>
+<tr>
+<td>A <code>.pedal</code> file that carries sources</td>
+<td>Each source in the file</td>
+<td>Nothing changes</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Importing the same file with the same values again adds nothing. <a
+href="11-importing.html">Importing tests</a> and <a
+href="12-bulk-import.html">Bulk Import in depth</a> explain merges,
+overwrites and the Review queue.</p>
+<p>A source is named by its file type and file name, then the date it
+arrived, for example <em>.sum file · exercise_0301.sum ·
+2026-05-02</em>. An overwrite's earlier values are named <em>Earlier
+values</em> with the date.</p>
+<p>Nothing else in Systole reads a source. It isn't sent to REDCap, and
+it isn't used by the report, the exercise prescription or the predicted
+values. A source's values reach the test only when you copy them. A
+<code>.pedal</code> export of the test carries its sources in a separate
+part of the file, so another Systole installation keeps them as sources
+too.</p>
+<h2 id="the-notice-under-the-summary-bar">The notice under the summary
+bar</h2>
+<p>When a source has values that differ from the test, or values for
+fields the test leaves blank, a notice appears under the summary bar,
+for example: <em>.sum file · exercise_0301.sum · 2026-05-02 has 6 values
+that differ from or fill this test.</em> On a verified test it adds that
+the test changes only through <strong>Amend and Copy</strong>.</p>
+<p>Click <strong>Compare in Sources</strong> to open the Sources tab. If
+several sources differ, the notice names the one with the most
+differences.</p>
+<h2 id="the-sources-tab">The Sources tab</h2>
+<p>The <strong>Sources</strong> tab appears only when the open test has
+a source. Its label gives the number, for example <strong>Sources
+(2)</strong>.</p>
+<p>The left column, <em>Compare this test with</em>, lists the sources.
+Each shows its name, how it arrived (for example <em>merged into this
+test</em> or <em>kept from Review</em>), whether it had breath data or a
+summary only, and how many of its values differ or fill blanks. The tab
+opens on the source that differs most. Click another to compare it
+instead. You compare one source at a time.</p>
+<p>The right side shows the selected source next to the test. A line
+under its name says how it arrived, how its values were averaged, and
+whether its breaths are this test's breath data.</p>
+<h3 id="reading-the-comparison">Reading the comparison</h3>
+<p>Values are grouped. Each group has a table with the field, the value
+in <strong>This test</strong>, the value in <strong>This
+source</strong>, and one of three marks:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>same</em></td>
+<td>The test already has this value</td>
+</tr>
+<tr>
+<td><em>differs</em></td>
+<td>The test has a different value</td>
+</tr>
+<tr>
+<td><em>fills a blank</em></td>
+<td>The test has no value here</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Only fields the source has a value for are listed. VO₂/kg, O₂ pulse
+and peak METs are left out when the test has the values they are
+calculated from: Systole recalculates them from the test's weight after
+a copy.</p>
+<h3 id="why-values-are-grouped">Why values are grouped</h3>
+<p>Values measured at the same moment belong together. Copying one alone
+would make the test disagree with itself: an AT VCO₂ from one file with
+the AT VO₂ from another gives an RER, a VE/VCO₂ and an AT that describe
+neither recording. So you copy a whole group or nothing.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rest, AT, Peak</td>
+<td>Every value read at that moment: VO₂, VCO₂, RER, VE, breathing rate,
+end-tidal gases, ventilatory equivalents, heart rate, O₂ pulse, SpO₂,
+work rate and the like</td>
+</tr>
+<tr>
+<td>Recovery (1 min)</td>
+<td>Heart rate and SpO₂ one minute into recovery</td>
+</tr>
+<tr>
+<td>Slopes</td>
+<td>Both VE/VCO₂ slopes, OUES and the VO₂/work slope, which are fitted
+from the same breaths</td>
+</tr>
+<tr>
+<td>Exercise time</td>
+<td>The exercise time</td>
+</tr>
+<tr>
+<td>Single values</td>
+<td>Blood pressure, spirometry (PFT), ECG findings, FiO₂, chronotropic
+index, EOV, breathing reserve and the protocol. Each is measured
+separately, so each can be copied alone</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Beside each group's name Systole notes <em>this test has breath
+data</em> (the group can be recalculated from the test's own breaths),
+<em>measured together</em>, or <em>single value</em>, with how many
+values differ or fill blanks. A group whose values were copied earlier
+shows <em>Copied from</em> or <em>Entered from</em> and the source's
+name.</p>
+<h2 id="copying-values-into-the-test">Copying values into the test</h2>
+<p>There are two ways to copy.</p>
+<ul>
+<li><strong>Copy selected</strong> copies the groups you tick. Tick a
+group's box (a group with nothing to change can't be ticked); the button
+then shows how many are ticked.</li>
+<li><strong>Fill blanks from this source</strong> copies every group and
+single value whose only changes fill blanks. A group with a value that
+differs is left for you to choose, so a fill never mixes two files in
+one group.</li>
+</ul>
+<p>Either button first saves any change you were making to the test,
+then opens the copy dialog. The dialog lists each value that will
+change, with the test's current value (or <em>blank</em>) and what it
+becomes. If a copied group has a value the source lacks, the dialog
+names it: the test keeps its own.</p>
+<ol type="1">
+<li>Click <strong>Copy selected</strong> or <strong>Fill blanks from
+this source</strong>.</li>
+<li>Read the list of changes and any caution in the dialog.</li>
+<li>If the dialog asks for a reason, type one.</li>
+<li>Click the confirm button. It reads <strong>Copy</strong>,
+<strong>Replace</strong> when the copy replaces values the test already
+has, <strong>Copy anyway</strong> when the breath-data caution applies,
+or <strong>Amend and Copy</strong> on a verified test.</li>
+</ol>
+<p>Systole records each copied value with the value it replaced, marks
+the test to be sent to REDCap again, and recalculates its predicted
+values. The source itself does not change, so you can compare it again
+afterwards.</p>
+<h3 id="what-each-status-needs">What each status needs</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>The test is</th>
+<th>What a copy does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preliminary or Historical</td>
+<td>Copies the values. No reason is asked</td>
+</tr>
+<tr>
+<td>Amended</td>
+<td>Copies the values. A reason is required</td>
+</tr>
+<tr>
+<td>Verified</td>
+<td>The dialog is titled <strong>Amend and Copy</strong>. Type one
+reason, and Systole amends the test, copies the values and verifies it
+again under the same verifier's name</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="important">
+<div class="title">
+<p>Important</p>
+</div>
+<p>A verified test changes only through <strong>Amend and Copy</strong>.
+The reason you give is kept in the test's history with the amendment and
+the new verification. See <a href="06-test-status.html">Test status and
+verification</a>.</p>
+</div>
+<h3 id="values-the-test-calculates-from-its-breaths">Values the test
+calculates from its breaths</h3>
+<p>When the test has breath-by-breath data, its Rest, AT, Peak, Recovery
+and Slopes groups can be recalculated from those breaths. Copying one of
+them enters the source's numbers instead. The dialog says so before you
+confirm, and the confirm button reads <strong>Copy anyway</strong>.</p>
+<p>The group is then marked <em>entered from source</em>, and the
+Sources tab shows <em>Entered from</em> and the source's name beside it,
+so anyone reviewing the test knows those values don't come from its own
+breaths.</p>
+<p>For AT, setting the AT on the breath data is usually better than
+copying numbers. See the next section.</p>
+<h2 id="comparing-a-sources-at-on-the-9-panel">Comparing a source's AT
+on the 9-panel</h2>
+<p>When you copy an AT group onto a test with breath data, Systole looks
+for the source's AT in the test's own breaths, averaged as the test's
+summary was (or with your site's averaging, if the test records none),
+between the exercise markers. It uses the source's AT VO₂, and its AT
+heart rate and work rate when it has them.</p>
+<p>The dialog then shows one of two messages:</p>
+<ul>
+<li>The values match the test's breaths at a time such as 6:40, with the
+small differences listed. Setting the AT there recalculates the whole AT
+group from the breaths, which keeps the test consistent with its own
+data.</li>
+<li>No point matches. The dialog gives the closest time and how far VO₂,
+heart rate and work rate are from the source's values.</li>
+</ul>
+<p>To look at it on the plot:</p>
+<ol type="1">
+<li>In the copy dialog, click <strong>Show on 9-panel</strong>. The BxB
+tab opens.</li>
+<li>The source's AT appears as a dashed purple point on the panels
+plotted by value (V-Slope, VO2 vs Work Rate, VE/VCO2 Slope), and as a
+dashed line at the closest point on the panels plotted against time. A
+banner above the plot names the source and says whether it matched.</li>
+<li>Choose one of the banner's buttons:
+<ul>
+<li><strong>Use 6:40 as AT</strong> (with the time shown) puts that time
+into the working draft as the AT. Click <strong>Apply Changes to
+Test</strong> to recalculate the AT values from the breaths. On a
+verified test, click <strong>Amend</strong> first.</li>
+<li><strong>Copy source values anyway</strong> returns to the copy
+dialog.</li>
+<li><strong>Close comparison</strong> removes the point and the
+banner.</li>
+</ul></li>
+</ol>
+<p>Nothing changes in the test until you choose. The comparison is
+cleared when you open another test. The working draft and <strong>Apply
+Changes to Test</strong> are explained in <a
+href="05-breath-data.html">Breath-by-breath data</a>.</p>
+<h2 id="discarding-a-source">Discarding a source</h2>
+<p><strong>Discard source</strong> removes the selected source from the
+test after you confirm. The test itself doesn't change, and values you
+already copied from the source stay in the test.</p>
+<h2 id="finding-tests-that-have-sources">Finding tests that have
+sources</h2>
+<p>In Records, the <strong>Has other sources</strong> chip on the Tests
+sub-tab lists every test with a source. See <a
+href="03-records.html#filter-chips">Finding patients and tests</a>.</p>
+    <nav class="pager" aria-label="Previous and next pages">
+      <a class="pager-prev" href="05-breath-data.html"><span class="pager-dir">Previous</span><span class="pager-title">Breath-by-breath data</span></a>
+
+      <a class="pager-next" href="06-test-status.html"><span class="pager-dir">Next</span><span class="pager-title">Test status and verification</span></a>
+
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="pulse-rule" aria-hidden="true"></div>
+    <p>© 2026 The Regents of the University of Michigan. All rights reserved.<br>
+    Systole is developed for the <a href="https://pedalnetwork.org">PEDAL Network</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
